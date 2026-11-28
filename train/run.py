@@ -127,10 +127,37 @@ def device():
 def save_ckpt(path, model, opt, sched_step, extra):
     tmp = path + ".tmp"
     torch.save({"model": model.state_dict(), "opt": opt.state_dict() if opt else None, "step": sched_step, "cfg": model.cfg, **extra}, tmp)
-    os.replace(tmp, path)
+    # Windows: OneDrive, antivirus or the search indexer can hold the old file open for a moment. Retry, then
+    # fall back to copying; if even that fails, keep the .tmp (it is picked up on the next start) and carry on.
+    for attempt in range(40):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    try:
+        import shutil
+        shutil.copyfile(tmp, path)
+        os.remove(tmp)
+    except OSError as e:
+        print(f"  (couldn't update {os.path.basename(path)}: {e}; the latest save is kept in {os.path.basename(tmp)})")
+
+
+def newest_ckpt(path):
+    """The checkpoint to resume from: the .tmp left by a save that couldn't be renamed, if it is newer."""
+    tmp = path + ".tmp"
+    if os.path.exists(tmp) and (not os.path.exists(path) or os.path.getmtime(tmp) > os.path.getmtime(path)):
+        try:
+            torch.load(tmp, map_location="cpu", weights_only=False)
+            return tmp
+        except Exception:
+            pass
+    return path
 
 
 def load_model(path, dev=None):
+    if not path.endswith(".tmp"):
+        path = newest_ckpt(path)
     ck = torch.load(path, map_location="cpu", weights_only=False)
     cfg = ck["cfg"]
     m = im.make_model(cfg["nvocab"], d=cfg["d"], layers=cfg["layers"], heads=cfg["heads"], ff=cfg["ff"])
@@ -202,8 +229,9 @@ def train(ds, vocab, ckpt, hours, max_frames=48000, peak_lr=1e-3, warm=2000, wor
     The learning rate warms up over `warm` steps, then follows a cosine over the time budget."""
     dev = device()
     elapsed = 0.0
-    if os.path.exists(ckpt):
-        model, ck = load_model(ckpt, dev)
+    src = newest_ckpt(ckpt)
+    if os.path.exists(src):
+        model, ck = load_model(src, dev)
         opt = torch.optim.AdamW(model.parameters(), lr=peak_lr, weight_decay=0.01)
         if ck.get("opt"):
             opt.load_state_dict(ck["opt"])
