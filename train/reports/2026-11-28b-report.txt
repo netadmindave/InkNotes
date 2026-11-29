@@ -1,0 +1,1591 @@
+Before tuning on your writing: 64.6% of 113 practice formulas exactly right, token errors 11.7%
+  ✗ 3y                                       got 3_{y   conf 0.65
+  ✓ 10^{6}                                   got 10^{6}   conf 0.61
+  ✗ a_{1}                                    got {,   conf 0.66
+  ✓ x^{2}                                    got x^{2}   conf 0.74
+  ✓ 2x                                       got 2x   conf 0.81
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✗ e^{x}                                    got e^{X}   conf 0.53
+  ✓ dx                                       got dx   conf 0.78
+  ✗ 3y                                       got 3_{\gamma}   conf 0.73
+  ✓ a_{1}                                    got a_{1}   conf 0.48
+  ✗ x^{2}                                    got \chi2   conf 0.68
+  ✓ \pi r                                    got \pi r   conf 0.98
+  ✓ e^{x}                                    got e^{x}   conf 0.69
+  ✗ 3y                                       got \}_{Y}   conf 0.47
+  ✗ a_{1}                                    got a,   conf 0.76
+  ✗ e^{x}                                    got e^{\chi}   conf 0.40
+  ✓ e^{x}                                    got e^{x}   conf 0.56
+  ✓ e^{x}                                    got e^{x}   conf 0.80
+  ✓ e^{x}                                    got e^{x}   conf 0.65
+  ✗ n_{p0}-J_{s}                             got n_{po0}-J_{s}   conf 0.69
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.77
+  ✓ x\le 5                                   got x\leq5   conf 0.77
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ 2x+3y                                    got 2x+3y   conf 1.00
+  ✓ x^{2}+1                                  got x^{2}+1   conf 0.96
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}}-J_{s}   conf 0.45
+  ✓ x-y                                      got x-y   conf 0.99
+  ✗ a_{1}+a_{2}                              got a_{1}+u_{2}   conf 0.72
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 0.60
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}}-J_{s}   conf 0.60
+  ✓ x-y                                      got x-y   conf 0.85
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.58
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 0.59
+  ✗ \Delta n=1.2\times 10^{-5}               got \Delta_{n}=1.2\times10^{-5}   conf 0.76
+  ✓ y=mx+b                                   got y=mx+b   conf 0.99
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 0.98
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.77
+  ✓ F=ma                                     got F=ma   conf 0.93
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.75
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 0.90
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 0.81
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.57
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.94
+  ✗ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dt}=1.2\times10^{-5}   conf 0.69
+  ✗ n_{p0}-J_{s}+\frac{2\pi}{k_{b}T}         got n_{p_{0}-J_{s}+\frac{2\pi}{k_{3}T}   conf 0.58
+  ✓ \int_{0}^{1}xdx                          got \int_{0}^{1}xdx   conf 1.00
+  ✓ \frac{a+b}{c-d}                          got \frac{a+b}{c-d}   conf 0.65
+  ✓ \sqrt{2}+1                               got \sqrt{2}+1   conf 0.99
+  ✓ \frac{1}{2}                              got \frac{1}{2}   conf 0.90
+  ✗ \sum_{n=1}^{N}\frac{1}{n^{2}}            got \sum_{n=1}{N}\frac{1n{2}}   conf 0.46
+  ✓ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dT}=1.2\times10^{-5}   conf 0.49
+  ✗ \theta                                   got \Theta   conf 0.95
+  ✗ x                                        got \times   conf 0.55
+  ✓ +                                        got +   conf 0.79
+  ✓ \infty                                   got \infty   conf 1.00
+  ✓ \alpha                                   got \alpha   conf 0.42
+  ✓ =                                        got =   conf 1.00
+  ✓ 2                                        got 2   conf 0.99
+  ✓ \pi                                      got \pi   conf 0.85
+  ✓ y                                        got y   conf 0.60
+  ✓ \lambda                                  got \lambda   conf 1.00
+  ✗ \theta                                   got \Theta   conf 0.93
+  ✗ \alpha                                   got \propto   conf 0.42
+  ✓ 10^{6}                                   got 10^{6}   conf 0.77
+  ✗ e^{x}                                    got e^{\chi}   conf 0.82
+  ✓ x^{2}                                    got x^{2}   conf 0.88
+  ✓ 2x                                       got 2x   conf 1.00
+  ✗ a_{1}                                    got a,,   conf 0.40
+  ✗ 3y                                       got 3_{y}   conf 0.98
+  ✗ dx                                       got d_{x   conf 0.50
+  ✓ x^{2}                                    got x^{2}   conf 0.81
+  ✗ \pi r                                    got \Pi r   conf 0.53
+  ✓ dx                                       got dx   conf 0.65
+  ✓ x^{2}                                    got x^{2}   conf 0.62
+  ✓ x\le 5                                   got x\leq5   conf 0.55
+  ✓ x^{2}+1                                  got x^{2}+1   conf 0.79
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}}-J_{s}   conf 0.82
+  ✓ 2x+3y                                    got 2x+3y   conf 0.99
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✗ a_{1}+a_{2}                              got a_{,}+a_{2}   conf 0.72
+  ✗ x-y                                      got -x   conf 0.66
+  ✗ n_{p0}-J_{s}                             got n_{p_{o}-J_{s}   conf 0.50
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✗ a_{1}+a_{2}                              got a_{1}+u_{2}   conf 0.73
+  ✗ F=ma                                     got F=m{c   conf 0.58
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.78
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 0.97
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.90
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.73
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.97
+  ✓ y=mx+b                                   got y=mx+b   conf 0.78
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 0.93
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 0.98
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 0.65
+  ✗ \Delta n=1.2\times 10^{-5}               got An=1.2\times10}^{-5}   conf 0.45
+  ✗ F=ma                                     got F=n\varsigma   conf 0.65
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.97
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.91
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.79
+  ✓ F=ma                                     got F=ma   conf 0.53
+  ✗ \theta=\phi+\psi                         got \theta=0+4   conf 0.59
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 1.00
+  ✓ y=mx+b                                   got y=mx+b   conf 0.43
+  ✗ P=\sigma AT^{4}                          got P=\sigma A^{4}   conf 0.54
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.88
+  ✗ \Delta n=1.2\times 10^{-5}               got \Delta_{n}=1.2\times10^{-5}   conf 0.50
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.72
+
+Before tuning on your writing: 13.2% of 425 homework lines exactly right, token errors 35.9%
+  ✗ \frac{1240eV\cdot\mu m}{2\mu m}\Rightarrow0.62eV got \frac{\frac}{}{2}{\nu}{m}{^eV\cdot\mu m}}=30.62eV   conf 0.26
+  ✗ N_{neff}=1.012\times10^{16}-0.0012\times10^{16}=1\times10^{16}cm^{-3} got N_{neft}=101\times0^{16}-0.02\times\cdot0^{16}=1x10^{6}n^-3}   conf 0.23
+  ✗ E_{F}-E_{V}=0.178eV                      got E_{\rho}-E_{\nu}=0.178eV   conf 0.68
+  ✗ W=\sqrt{\frac{2\epsilon_{s}}{e}(\frac{N_{D}+N_{A}}{N_{D}N_{A}})(V_{bi}+V_{r})} got \omega=\sqrt{\frac{2}{e{e{e^}{}}({_{}{_{}N{N{}^N})(V_{\epsilon_i}}+v_{r})}   conf 0.20
+  ✗ N_{A}=1.2\times10^{20}m^{-3}             got N_{d}=1.2\times10^{20}m^{-3}   conf 0.55
+  ✗ V_{bi}=1.1-0.178-0.321=0.601V            got V_{31}=L_01.0.178-0.321=0.601v   conf 0.40
+  ✗ \frac{x_{n}}{x_{p}}=\frac{N_{neff}}{N_{d}}\Rightarrow\frac{x_{n}}{x_{p}}=\frac{1\times10^{16}}{1.2\times10^{14}}\Rightarrow\frac{x_{n}}{x_{p}}=83.3 got \frac{c}{}=\frac{N{N{}\frac{}{}{}\frac{}{}{}{}{}{}\frac{}{}=3.3   conf 0.15
+  ✗ n=3.5                                    got n=3.9   conf 0.84
+  ✓ k=0.02                                   got k=0.02   conf 1.00
+  ✗ R=(\frac{1-n}{1+n})^{2}\Rightarrow R=(\frac{-2.5}{4.5})^{2}\Rightarrow R=0.350 got R=(\frac{1{1}I_{})^{2}\Rightarrow R=(\frac{c}{}{29}{9})^{}\geq ZR0.350   conf 0.24
+  ✗ P_{T}=(1-R)P_{inc}=(0.650)(1mW)=0.65mW   got P_{p}=(1\cdot R)P_{in{}=(0.650)(1mw)=0.65mW   conf 0.34
+  ✗ k=0.02                                   got k=0,02   conf 0.52
+  ✗ \alpha=\frac{4\pi k}{\lambda}\Rightarrow\alpha=\frac{4\pi(0.02)}{640\times10^{-9}m}\Rightarrow\alpha=393\times10^{3}m^{-1}\Rightarrow0.393\mu m^{-1} got \alpha=\frac{4}{}=\alpha{4\pi}{}{}{}{}4=34^{^{1}0.3\mu^{-4}   conf 0.13
+  ✗ P_{(z)}=P_{T}e^{-\alpha z}\Rightarrow P_{(z)}=0.65mWe^{-(0.393\cdot2.5)}\Rightarrow P_{(z)}=0.243mW got P_{(E)}=P_{}e{-z}\Rightarrow P_{(z)}=0.5we^{(0.3232\cdot5)\Rightarrow P_{zJ}=.24mW   conf 0.16
+  ✗ P_{abs}=P_{T}-P_{(z)}\Rightarrow P_{abs}=0.65mW-0.243mW\Rightarrow P_{abs}=0.407mW got P_{as}=P_{p}-P(z)=P_{abs}=0.65mw0\cdot24mw=P_{ns=0.4\theta\neg W   conf 0.22
+  ✗ R=\frac{0.213mA}{1mW}=0.213A/W           got R=\frac{0.2}\frac{1{1}_m}m{}=0.213^{A}/{w   conf 0.32
+  ✗ W=\sqrt{V_{bi}+V_{r}}                    got W=\sqrt{V_{bi}}{V_{r}}   conf 0.49
+  ✗ \frac{W_{new}}{W_{old}}=\frac{\sqrt{2}}{\sqrt{0.5}}=2 got \frac{\omega}{w_{}{}^{}}={}{}}{3}}}=2   conf 0.23
+  ✗ W=2.5\mu m\Rightarrow5\mu m              got W=2.5\mu m}\rightarrow5\mu_{m}   conf 0.64
+  ✗ 22\%GaAs                                 got 22\%{G_{a}A_{s}   conf 0.76
+  ✗ \Delta E_{g}=2.1eV-1.65eV=0.45eV         got DE_{9}=2.1eV-1.65eV=0.45eV   conf 0.70
+  ✗ E_{f_{n}}=-0.25eV                        got E_{S_{n}}=-0.25eV   conf 0.72
+  ✗ \Delta E_{c}=(0.5)(0.45)=0.225eV         got \Delta E_{c}=(0.1)(0.45)=0.225eV   conf 0.49
+  ✗ E_{f_{p}}=-2.1eV+0.25eV=-1.85eV          got E_{8p}=-2.1ev+0.25eV=-1.85eV   conf 0.43
+  ✗ V_{bi}=(-0.25)-(-1.85)=1.6eV             got v_{3i}=(-\theta.25)-(-l.85)=l_.6eV   conf 0.53
+  ✗ \theta=sin^{-1}(\frac{1}{3.6})\Rightarrow\theta=16.13^{\circ} got \theta=sin^{-1}(\frac{3}{3}6})=\theta=16.13^{\circ}   conf 0.54
+  ✗ \Omega=\pi\theta^{2}\Rightarrow\Omega=\pi(0.281)^{2}\Rightarrow\Omega=0.249 got \Omega=\pi\theta^{2}\Rightarrow\Omega=\pi(0.281)^{2}\Rightarrow\Omega=\theta0.24\Sigma   conf 0.48
+  ✗ frac=\frac{0.249}{4\pi}=0.0198           got f_rc}=\frac{}{\frac{2}}{4}^{49}=0.0198   conf 0.34
+  ✗ 1.98\%                                   got 1.98\%\%   conf 0.78
+  ✗ \frac{1240}{635}=1.953eV=3.129\times10^{-19}J got \frac{23}3}{4}=1.953eV=3.129\times010^{-19}   conf 0.26
+  ✗ \frac{0.170J/s}{3.129\times10^{-19}J}=543.4\times10^{15}s^{-1} got \frac{10{}{}{\\0005155}=543.410^{15}\delta^{-1}   conf 0.15
+  ✗ N_{e}=\frac{0.350C/s}{1.602\times10^{-19}C}=2.185\times10^{18}s^{-1} got N_{e=\frac{1}{}{}{}{2}2{0}}{{i}cc}=2.185a_{0^18}s^{-1}   conf 0.17
+  ✗ \eta_{ext}=\frac{543.4\times10^{15}}{2.185\times10^{18}}=0.249\approx25\% got n_{ext}=\frac{5}{}{}{}}^{5}=0.24925\%   conf 0.19
+  ✗ \Delta E=\frac{(1240eV\cdot nm)(15nm)}{(635nm)^{2}}\Rightarrow46.13meV got \Delta E=\frac{2}{}{}{}03}{}}_{}a}n}^{mtx}(5nm)=\forall4.13meV   conf 0.12
+  ✗ k_{B}T=(8.617\times10^{-5})(292)=25.16meV got k_{3}T=(8.617\times_{60}^{-5})(292\rangle=25.66meV   conf 0.40
+  ✗ \frac{\Delta E}{k_{B}T}=\frac{46.13}{25.16}=1.83kT got \frac{A}{_{}}=\frac{}{}{}{}{}}}^{}=1.83\pi\tau   conf 0.16
+  ✗ I_{max}=0.97                             got E_{max}=0.97   conf 0.60
+  ✓ (0.97)(0.5)=0.485                        got (0.97)(0.5)=0.485   conf 0.99
+  ✗ |567nm-578nm|=11nm                       got |5b6Z_{nm}-578_{mm}|=11_{nm}   conf 0.51
+  ✗ \Delta E=\frac{1240}{567}-\frac{1240}{578}=41.62meV got \Delta E=\frac{1{}{}{}^{}^{0}-\frac{12}{5}}{8}{8}=4.62meV   conf 0.21
+  ✗ \frac{\Delta E}{k_{B}T}=\frac{41.62}{25.16}=1.65k_{B}T got \frac{\Delta}{_{1}}{{2}}=\frac{}{}_{}^{}=15k_{}J   conf 0.14
+  ✗ E(t)=E_{0}exp[-(1-ia)(\frac{t}{\tau_{s}})^{2}] got E(t)=E_{0}exp[-(-(1-ia)(\frac{\overline{}_{}}{s}})]^{2}   conf 0.33
+  ✗ exp[\frac{-\tau_{s}^{2}\omega^{2}}{4(1+ia)}]\Rightarrow exp[\frac{-\tau_{s}^{2}\omega^{2}}{4(1+a^{2})}]exp[\frac{-ia\tau_{s}^{2}\omega^{2}}{4(1+a^{2})}] got exp[\frac{_{}{}{}{}{}{}{}{}]e[{}{}{}{}{}{}^{}e[{[{}{}{}{}{}{}{}{}{2}]   conf 0.12
+  ✗ E_{OUT}(\omega)=E_{in}(\omega)H(\omega)=cexp[-\beta\omega^{2}] got E_{\partial ou}(\omega)=E_{iy}(w)}H{()=Cep[-\beta w^{2}]   conf 0.27
+  ✗ E_{OUT}(\omega)=Cexp[-(\frac{\tau_{g}^{2}\omega^{2}}{4(1+a^{2})}+\frac{\omega^{2}}{F^{2}})-(\frac{ia\tau_{g}^{2}\omega^{2}}{4(1+a^{2})})] got E_{o\sigma}(\omega)=ep[({}^}{}{}{^{2}\frac{}{2})({}^}{}{}^2})]   conf 0.15
+  ✗ A_{real}                                 got A_{\dot{r}eul}   conf 0.56
+  ✗ A_{i}                                    got A_{i}}   conf 0.80
+  ✗ C=\frac{E_{0}\sqrt{\pi}\tau_{s}}{\sqrt{1+ia}} got C=\frac{I}{_{1}}{_{}{}{}\tau_{g}}   conf 0.24
+  ✗ F^{-1}[e^{-\beta\omega^{2}}]=\sqrt{\frac{\pi}{\beta}}exp[-\frac{t^{2}}{4\beta}] got J^{-1}[e^{-\beta\omega^{2}}]=\sqrt{\frac{\pi}{\beta}}exp[-{4{2}^{\beta}}]   conf 0.37
+  ✗ \beta=A_{real}-iA_{i}                    got \beta=A_{recl}-iA_{i}   conf 0.47
+  ✗ \frac{1}{4\beta}=\frac{1}{4(A_{real}-iA_{i})}=\frac{A_{real}-iA_{i}}{4(A_{real}^{2}-A_{i}^{2})}\Rightarrow\frac{A_{real}}{4|A|^{2}}+\frac{iA_{i}}{4|A|^{2}} got \frac{}\beta}=\frac{}{}{}iA_{i}=\frac{}_{}{}{A{_{}{}\frac{}{}{}{}}\frac}{}{2}   conf 0.17
+  ✗ E_{OUT}(t)=C^{\prime}exp[\frac{-A_{real}t^{2}}{4|A|^{2}}]exp[\frac{-iA_{i}t^{2}}{4|A|^{2}}] got E_{oT}(t)=C^{l}ex[\frac{}{}{}{}{2{2}t^{2}]exp[{i_{_{}{}{}{}{2}^{2}]   conf 0.20
+  ✗ I_{OUT}(t)=|E_{OUT}(t)|^{2}=|C^{\prime}|^{2}exp[\frac{-A_{real}t^{2}}{2|A|^{2}}] got \Psi_{o\tau}(t)=|E_{Oo\tau}(t)}|^{2}=|^{\prime}|^{2}exp[\frac{2}{}_{}^}{}{}{}E^{2}]   conf 0.17
+  ✗ \alpha=\frac{A_{real}}{2|A|^{2}}         got \alpha=\frac{A_{}{}{}{}_{2}}   conf 0.24
+  ✗ \Delta t_{OUT}=2\sqrt{\frac{ln2}{\alpha}}=2\sqrt{\frac{2ln(2)|A|^{2}}{A_{real}}} got D\epsilon_{oT}=2\sqrt{\frac{n{}^{2}}}=2\sqrt{\frac{2lnl}}{}{_{}{}{_{}{}|A|{2}}   conf 0.21
+  ✗ \Delta t_{OUT}^{2}=8ln2\frac{|A|^{2}}{A_{real}}\Rightarrow8ln2(\frac{A_{real}^{2}+A_{i}^{2}}{A_{real}}) got \Delta\tau_{o0+}^{2}=8ln2\frac{_1}{}{}{2}\Rightarrow81n2\frac{re{}^{}{A_{}_{}^{})   conf 0.22
+  ✗ A_{real}=\frac{\tau_{s}^{2}}{4(1+a^{2})}+\frac{1}{F^{2}} got A_{real}=\frac{\tau_{}{}{a^{2}+\frac{12}{F}   conf 0.23
+  ✓ A_{i}=                                   got A_{i}=   conf 0.74
+  ✗ \frac{a\tau_{s}^{2}}{4(1+a^{2})}         got \frac{\tau{2{}{}{(})}   conf 0.21
+  ✗ R=\frac{\tau_{s}^{2}}{4(1+a^{2})}        got R=\frac{_{_}{}^{}{}}2}a^{2})}   conf 0.20
+  ✗ S=\frac{1}{F^{2}}                        got S=\frac{td}{F}   conf 0.29
+  ✗ \Delta t_{OUT}^{2}=8ln2[(R+S)+\frac{(aR)^{2}}{(R+S)}] got \Delta\epsilon_{ort}^{2}=8l2[R+s)+\frac{C_{}a{}^{}{}{}^{a}}]   conf 0.20
+  ✗ g(S)=(R+S)+\frac{(aR)^{2}}{(R+S)}\Rightarrow\frac{dg}{dS}=1-\frac{(aR)^{2}}{(R+S)^{2}} got g(s)=R+)\frac{C_{}{}^{}{}{}{}{}}\frac{d{s{}=-\frac{}{}{}{}{}{}{}^{2}   conf 0.20
+  ✓ (aR)^{2}=(R+S)^{2}\Rightarrow aR=R+S     got (aR)^{2}=(R+S)^{2}\Rightarrow aR=R+S   conf 0.76
+  ✗ S=(a-1)R\Rightarrow\frac{1}{F^{2}}=(a-1)\frac{\tau_{s}^{2}}{4(1+a^{2})} got s=(a-)R=\frac{1}{}{}=(a-1\frac{1}{}{}{}{2}{2})}   conf 0.21
+  ✗ F=\sqrt{\frac{4(1+a^{2})}{(a-1)\tau_{s}^{2}}} got F=\sqrt{\frac{4}{c}{^{^}{^{}{}{}^{2}}}   conf 0.20
+  ✗ a\geq1                                   got q\supseteq1   conf 0.51
+  ✗ aR=R+S                                   got aR=R+s   conf 0.63
+  ✗ \Delta t_{OUT}^{2}=8ln2[aR+\frac{(aR)^{2}}{aR}]\Rightarrow16ln2aR got \Delta t_{or}^2}=8n2[anR+\frac{c\frac{c{}{2}^{2}}]\Rightarrow16ln2aR   conf 0.27
+  ✗ \Delta t_{OUT}=4\sqrt{ln2aR}\Rightarrow4\sqrt{\frac{ln2a\tau_{s}^{2}}{4(1+a^{2})}} got At_{0}=4\sqrt{1n\frac\overline{2}{R}}=4\sqrt{\frac{}{_}{}{}{}{}{}{}{_{s}{}2}}   conf 0.21
+  ✗ \Delta\omega_{OUT}=\sqrt{\frac{2ln2}{aR}} got \Delta\omega_{oT\tau}=\sqrt{\frac{2}{a}{{}{}{}{2}2}}   conf 0.26
+  ✗ \Delta t_{OUT}\Delta\omega_{OUT}=(4\sqrt{ln2aR})(\sqrt{\frac{2ln2}{aR}}) got \Delta\epsilon_{cOT}\Delta\omega_{Ot}=(4\sqrt{l1\sqrt{22}{R})(\sqrt{\frac{2}{}{}{}}}})   conf 0.17
+  ✗ \Delta t_{OUT}\Delta\omega_{OUT}=4\sqrt{2}ln2= got D\epsilon_{ot}}D_{\omega_{00T}=4\sqrt{2}ln2=   conf 0.50
+  ✓ 3.92                                     got 3.92   conf 1.00
+  ✗ \frac{kT}{e}=25.85mV                     got \frac{1}{e}=25.85mV   conf 0.78
+  ✗ V_{bi}=\frac{kT}{e}ln\frac{N_{c}N_{d}}{n_{i}^{2}}\Rightarrow V_{bi}=(25.85mV)ln(\frac{10^{32}}{2.25\times10^{20}}) got V_{bi}=kT_{e}ln\frac{}{}{^{}N}d}=V_{}=(25n)ln(\frac{}{}{}{}20^{20})   conf 0.14
+  ✗ V_{bi}=(0.02585)(ln(4.44\times10^{11}))\Rightarrow V_{bi}=0.693V got V_{_{i}}=(0.25)(l{n(4{_{1}^{\prime1})\Rightarrow V_{y_{i}}=0.69\vee V   conf 0.21
+  ✗ L_{n}=\sqrt{D_{n}\tau_{n}}\Rightarrow L_{n}=\sqrt{(25)(5\times10^{-7})}\Rightarrow L_{n}=35.4\mu m got C_{n}=\sqrt{_{n}\psi_{n}}=2\psi_{n}=\sqrt{(25)(5x_{10}{-7})=Z_{n}=35.4\mu_{n}   conf 0.31
+  ✗ L_{p}=\sqrt{D_{p}\tau_{p}}\Rightarrow L_{p}=\sqrt{(10)(5\times10^{-7})}\Rightarrow L_{p}=22.4\mu m got L_{p}=\sqrt{D_{p}\tau_p}}=2L_{p}=\sqrt{(10)(5_0}^{})^{}}\geq L_{p}=22.4\mu_{m}   conf 0.23
+  ✗ n_{p0}=\frac{n_{i}^{2}}{N_{a}}=2.25\times10^{4}cm^{-3} got n_{p0}=\frac{_{}{{}{N}}=2.25\times10^{4}cm^{-3}   conf 0.25
+  ✗ \frac{eV_{a}}{kT}=\frac{25.8}{25.85}=0.998 got \frac{e{}}{{}=\frac{}{}2}{}8{8}}=0.98   conf 0.24
+  ✗ n_{p}(0)=(2.25\times10^{4})(1.713)(1)+(2.25\times10^{4})=6.1\times10^{4}cm^{-3} got n_{p}(0)=(2.510^{4})(1.713)(1)+(2.2510^{4})=6.10{4}cw^{3}   conf 0.38
+  ✗ n_{p}(0)=0                               got n_{P}(0)=0   conf 0.56
+  ✗ E_{c}-E_{F}=1.10-0.25=0.85eV             got E_{c}-\overline E_{F}=L.10-0.25=0-85eV   conf 0.31
+  ✗ \phi_{s}=\chi+0.85=4.01+0.85=4.86eV      got \phi_{5}=\lambda+0.85=4.01+0.85=4.86eV   conf 0.26
+  ✗ \frac{1}{f}=\frac{1}{100}+\frac{1}{100}\Rightarrow\frac{1}{f}=\frac{1}{50}\Rightarrow f=50mm got \frac{\prime}{}=_{0}0{}+\frac{0}{}0\frac\Rightarrow}{1{1=0}0\geq=0m   conf 0.16
+  ✗ \frac{1}{f}=(n-1)(\frac{1}{R_{1}}-\frac{1}{R_{2}})\Rightarrow\frac{1}{f}=0.3(\frac{1}{50})\Rightarrow\frac{1}{0.006} got \frac{1}{}(-1)\frac{}{R},n{}{2})=\frac{=}{=03\frac{}{5})2\frac{\frac{0}{}}   conf 0.15
+  ✓ f=166.667mm                              got f=166.667mm   conf 0.72
+  ✗ \frac{1}{f}=(0.3)(-\frac{1}{50})\Rightarrow f=-166.667mm got \frac{1}{}=(0.3)(-\frac{1}{}{5})\Rightarrow f=166.667mm   conf 0.42
+  ✗ \frac{1}{166.667}=(0.3)(\frac{2}{R})\Rightarrow R=(0.3)(2)(166.667) got 16{}67}{6}=(0.3)(\frac{}{2}{2}})\Rightarrow R=(0.3)(2)(666.667)   conf 0.31
+  ✗ R=100mm                                  got \mathbb{R}=100mm   conf 0.65
+  ✗ \theta_{1}=sin^{-1}(\frac{n_{2}}{n_{1}}) got \theta_{2}=sin^{-1l}(\frac{n_{2}^{n}})   conf 0.33
+  ✗ \theta_{1}=48.75^{\circ}                 got \theta_{r}=48.21^{\circ}   conf 0.86
+  ✗ \theta_{1}=sin^{-1}(\frac{1}{1.82})      got {\theta}_{1}=sin^{-6}(\frac{2{}12})   conf 0.39
+  ✗ \theta_{1}=33.33^{\circ}                 got \theta_{0}=31.33^{\circ}   conf 0.90
+  ✓ 1.2)                                     got 1.2)   conf 1.00
+  ✗ A=\frac{RT(n^{2}-1)}{3P}\Rightarrow\sqrt{\frac{3PA}{RT}+1}=n got A=\frac{\frac{R{}{}{2{})}=2\sqrt{\frac{}{{}{2}+1}=n   conf 0.14
+  ✗ P_{low}=99kPa                            got p_{wow}=qq{kP_{G}   conf 0.64
+  ✗ P_{High}=103kPa                          got P_{tlios{h}}\geq103kP_{a}   conf 0.55
+  ✗ n=\sqrt{(5.77E-9)(99E3)+1}=              got n=\sqrt{(5}7_{E}-9)(99_{E}3)+1}=   conf 0.45
+  ✗ 1.000281                                 got 1.000286   conf 1.00
+  ✗ n=\sqrt{(5.77E-9)(103kPa)+1}=1.000297    got n=\sqrt{(5.7{7-9)(103kP_{a}+1}}=1.00297   conf 0.38
+  ✗ \Delta n=11.54E-6                        got \Delta n=11.54_{5-6   conf 0.42
+  ✗ \theta_{1}=sin^{-1}(\frac{1}{1.52})=41.14^{\circ} got \theta_{1}=sin^{-1}({1}1{1}{1})=41.14^{\circ}   conf 0.28
+  ✗ \theta_{1}=sin^{-1}(\frac{1.49}{1.51})=80.66 got \theta_{l}=sin^{-}(\frac{1}{1\frac}}}{6}{9})=80.66   conf 0.30
+  ✗ \theta_{0}=sin^{-1}(\frac{\sqrt{n_{1}^{2}-n_{2}^{2}}}{n_{0}}) got \theta_{0}=\delta_{ir^{-6}(\sqrt{n_{1}^{n_}n_{2}n_{2}^{2}})   conf 0.28
+  ✗ \theta_{0}=sin^{-1}(0.2449)              got \theta_{0}=sin^{-}(\theta,2449)   conf 0.50
+  ✓ \theta_{0}=14.179^{\circ}                got \theta_{0}=14.179^{\circ}   conf 0.59
+  ✗ \theta_{0}\geq90                         got \theta_{o}>q_{0   conf 0.37
+  ✗ 1.7)\theta_{c}=sin^{-1}(\frac{1}{1.52})\Rightarrow41.14^{\circ} got l,\gamma)\theta_{c}=\delta i\gamma^{28_{0}}({\frac{5}{6})\approx4.14^{\circ}   conf 0.13
+  ✗ at\theta=0                               got u\overline{j}\theta=0   conf 0.53
+  ✗ 45^{\circ}>41.14^{\circ}=TIR             got 45^{\circ}>41.14^{\circ}=TR   conf 0.51
+  ✗ 45^{\circ}-41.14^{\circ}=3.86^{\circ}    got 43^{0}-41.14^{\circ}=3.86^{\circ}   conf 0.48
+  ✗ \theta_{max}=sin^{-1}(1.52sin(3.86))\Rightarrow sin^{-1}(0.1023) got \Theta_{max}=sin^{-1}(1.52\delta in(3.86))\Rightarrow5sin^{-1}(0.1023)   conf 0.39
+  ✓ \theta_{max}=5.87^{\circ}                got \theta_{max}=5.87^{\circ}   conf 0.70
+  ✗ OPL(r)=OPL(0)                            got OPL_{(r)}=OPL(0)   conf 0.76
+  ✗ OPL(r)                                   got OoP_{G_(r)}   conf 0.53
+  ✗ Grin(r)+air(r)                           got G_{ri\gamma}(r)+ain(r)   conf 0.50
+  ✗ \Delta OPL\equiv Grin(r)-Grin(0)=air(0)-air(r) got DOPC\equiv EG{rin}(p)-G_{in(o)=adr(0)-ain()   conf 0.24
+  ✗ air(r)=n\sqrt{x^{2}+r^{2}}               got \dot{a}}_r}(r)=n\sqrt{x^{2}+r^{2}}   conf 0.35
+  ✗ air(0)=nx                                got a_{i}r(\theta)\geq nQ   conf 0.46
+  ✗ \Delta OPL\equiv Grin(r)-Grin(0)=n(x-\sqrt{x^{2}+r^{2}}) got \Delta OPL\leq=G_{rn}(n)-G\cdot(0)=n(x-\sqrt{\lambda^2}\sqrt{+r^{2})   conf 0.25
+  ✗ E(t)=Aexp[-at^{2}]exp[i(\omega_{0}t+\beta t^{2})] got E_{(t_{)}}=Aexp[-aE^{2}]exp[i(\omega_{a}\overline c}+\beta\overline{l}^{2})]   conf 0.54
+  ✗ [g(\omega)]^{2}=exp[g_{0}(1-\Omega^{2}T_{2}^{2})] got [g(\omega)]^{2}=exp[s\circ(1-\Omega^{2}TI_{2}^{2})]   conf 0.31
+  ✓ FT                                       got FT   conf 0.99
+  ✗ E_{1}(\omega)=A\sqrt{\frac{\pi}{a-i\beta}}exp[-\frac{(\omega-\omega_{0})^{2}}{4(a-i\beta)}] got E_{l}(w)=A\sqrt{\frac{\frac{}{}{}}}exp}[-\frac{\omega}{}{}{}{}{}_{}{}_{}^{2}}]   conf 0.19
+  ✗ E_{2}(\omega)=e^{g_{0}}AR_{1}\sqrt{\frac{\pi}{a-i\beta}}exp[-(\omega-\omega_{0})^{2}Q] got E_{2}(w)=e^{g_}AR_{1}\sqrt{a{{^{2}}exp[-(\omega-\omega_{0})^{2}Q]   conf 0.16
+  ✓ FT^{-1}                                  got FT^{-1}   conf 0.82
+  ✗ E_{2}(t)=e^{g_{0}}AR_{1}\sqrt{\frac{\pi}{a-i\beta}}\sqrt{\frac{\pi}{Q}}exp[-\frac{t^{2}}{4Q}]e^{i\omega t} got E_{2}(t)}=e^{s\cdot AR_{}\sqrt\frac{a_{i}}{}}{}{}}exp[\frac{}{_{}}{2}}]e^{i\omega t}   conf 0.20
+  ✓ AM                                       got AM   conf 1.00
+  ✗ E_{3}(t)=e^{g_{0}}AR_{1}R_{2}\sqrt{\frac{\pi}{a-i\beta}}\sqrt{\frac{\pi}{Q}}exp[-(\frac{1}{4Q}+2\delta^{2}\pi^{2}\Delta\nu_{a}^{2})t^{2}+i\omega_{0}t] got I_{3}ctJ=e^{s}AR,R_{z}\sqrt\frac{\frac{}_{}}\sqrt{\Phi}ep[({}\pi\delta^{2}\pi^{2}\Delta_{}^{2})^{2}+v_{}t]   conf 0.12
+  ✗ E_{3}(t)=E_{1}(t)                        got \hat{E}_{3}(t)=F_{1}(t)   conf 0.47
+  ✗ a-i\beta=\frac{1}{4Q}+2\delta^{2}\pi^{2}\Delta\nu_{a}^{2} got a-i\beta=\frac{1}{Q}+2\delta^{2}\pi^{2}\Delta v_{q}^{2}   conf 0.61
+  ✓ \beta=0                                  got \beta=0   conf 1.00
+  ✗ a^{2}-2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}a-\frac{\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2g_{0}T_{2}^{2}}=0 got a^{2}-2\delta^{2}\pi\Delta_{}^{2}a\frac{\delta{2^{}{}{}{_}{}{\Delta{}_va}^{2}=0   conf 0.22
+  ✗ \tau_{rms}=-1/\sqrt{a}                   got \tau_{rms}-Y\sqrt{a}   conf 0.38
+  ✗ \tau_{p}=2\sqrt{2ln2}\tau_{rms}          got \tau_{p}=2\sqrt{2ln2}}\sigma_{rms}   conf 0.42
+  ✗ a^{2}-2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}a-\frac{\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2g_{0}T_{2}^{2}}=0 got a^{2}-2\delta^{2}\pi^{2}\Delta_{}^{2}a-\frac{_{}^{}{}{^}{2}{}\Delta^{}{_{a}^{2}=0   conf 0.21
+  ✗ g_{0}=\frac{-\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2aT_{2}^{2}(2\delta^{2}t^{2}\Delta\nu_{a}^{2}-a)} got g_{0}=\frac{}{}{}{}{}{}{}^{}{2\Delta\gamma_{}^{2-a)}   conf 0.17
+  ✗ FM                                       got TM   conf 0.76
+  ✗ a-i\beta=\frac{1}{4Q}\pm i\delta4\pi^{2}\Delta\nu_{a}^{2} got a-i\beta=\frac{T}{Q}=i\delta4\pi^{2}\Delta\nu_{a}^{2}   conf 0.25
+  ✗ a-i\beta=\frac{a-i\beta}{1+4g_{0}T_{2}^{2}(a-i\beta)}\pm i\delta4\pi^{2}\Delta\nu^{2} got a=i^\prime\beta}=\frac{1{^}{\epsilon_{s}^{i{}{_{2}^{2}(ai\beta}i\delta4\pi\tau^{2}\Delta n\nu^{2}   conf 0.23
+  ✗ (a-i\beta)^{2}\pm i(4\pi^{2}\delta\Delta\nu_{a}^{2})(a-i\beta)+\frac{\pi^{2}\delta\Delta\nu_{a}^{2}}{g_{0}T_{2}^{2}}=0 got (a-i\beta)^2}\mapsto i^{\prime}(^{2}\delta\Delta_{}^{2}(-^{})\frac{\tau{}^{}\frac{_{}{}^2}{}^2}=0   conf 0.22
+  ✗ \theta_{c}=sin^{-1}(\frac{n_{air}}{n})\Rightarrow\theta_{c}=sin^{-1}(\frac{1}{n}) got \theta_{c}=s,n^{-1}(\frac{n}{n^{air})\Rightarrow\theta_{c}=s_n^{1}(\frac{1}{n})   conf 0.28
+  ✓ \Rightarrow sin(\frac{1}{n})=\frac{1}{n} got \Rightarrow sin(\frac{1}{n})=\frac{1}{n}   conf 0.57
+  ✗ \Omega_{c}=2\pi(1-cos\theta_{c})\Rightarrow2\pi(\frac{1}{2}\theta_{c}^{2})=\pi\theta_{c}^{2} got \Omega=2\pi(1-cos\theta_{c})\Rightarrow2({2}{}\theta_{c}^{2})=\pi\theta_{c}^{2}   conf 0.60
+  ✗ \Omega_{c}=\frac{\pi}{n^{2}}             got \Omega_0=\frac{12}{n}   conf 0.24
+  ✗ \frac{\Omega_{c}}{4\pi}=\frac{1}{4n^{2}} got \frac{\frac}{}{\pi}=\frac1}{4{n}}   conf 0.38
+  ✗ T=\frac{4n}{(n+1)^{2}}                   got T=\frac{(\frac{}{}{}^{2}}   conf 0.25
+  ✗ \eta_{ext}=(\frac{4n}{(n+1)^{2}})(\frac{1}{4n^{2}})\Rightarrow\eta_{ext}=\frac{1}{n(n+1)^{2}} got \eta_{ex1}=(\frac{}{}{}{}{^{2}})({n}^{2})=\eta_{e1t}\frac{n{1)^{2}}   conf 0.13
+  ✗ \eta_{ext}=\frac{1}{n(n+1)^{2}}=\frac{1}{3.5(3.5+1)^{2}}=0.0141\Rightarrow1.41\% got \eta_{ex}={n({1{1)^{2}{3.53}351)^{2}=014171.414   conf 0.13
+  ✓ \lambda=300\mu m                         got \lambda=300\mu m   conf 0.91
+  ✓ n_{g}=3.4                                got n_{g}=3.4   conf 0.88
+  ✗ \alpha_{i}=40cm^{-1}                     got \alpha_{i}=40cm^{-l}   conf 0.56
+  ✓ n=3.3                                    got n=3.3   conf 1.00
+  ✓ \tau=2ns                                 got \tau=2ns   conf 0.67
+  ✓ G=G_{N}(N-N_{0})                         got G=G_{N}(N-N_{0})   conf 0.60
+  ✗ \frac{\alpha_{i}}{G_{n}}+N_{0}=N_{th}\Rightarrow\frac{40cm^{-1}}{8E3s^{-1}}+1.2E8 got \frac{\alpha}{G_{n}^{2}+_{0}=N_{\pi i}=\frac{_}{}{40^}{}{}{}_{.1}12.8   conf 0.17
+  ✗ N_{th}=1.20000005E8                      got N_{T4}=1.20000005F8   conf 0.42
+  ✗ C(\alpha_{i}+\alpha_{m})                 got C_{(\alpha_{i}+\alpha_{m})}   conf 0.55
+  ✗ \alpha_{m}=\frac{1}{L}ln(\frac{1}{R_{1}R_{2}}) got \alpha_{m}=\frac{1}{l}ln(\frac{1}R_{1}^{}R_{2}})   conf 0.42
+  ✓ R_{1}=R_{2}=0.32                         got R_{1}=R_{2}=0.32   conf 0.74
+  ✗ \alpha_{m}=\frac{1}{3E-4}ln(\frac{1}{(0.32)^{2}})=7596m^{-1} got \alpha_{m}=\frac{1{=-4}^{3}dn(\frac{}{0.32)^{2}})=1596m^{-1}   conf 0.31
+  ✓ 3.4                                      got 3.4   conf 1.00
+  ✗ c)G_{th}=\alpha_{i}+\alpha_{m}           got c)G_{+h}=\alpha_{i}+\alpha_{m}   conf 0.58
+  ✗ \Rightarrow G_{th}=40cm^{-1}+75.96cm^{-1} got \Rightarrow G_{5h}=40{cm^{+}}+75.96m^{-1}}   conf 0.38
+  ✗ G_{th}=115.96cm^{-1}                     got G_{54}=113.96cm^{-1}   conf 0.37
+  ✗ d)I=2I_{th}                              got d)\tau=2I_{th}   conf 0.56
+  ✗ E=h\nu=\frac{hc}{\lambda}=\frac{(6.626E-34)(3E8)}{1.3E-6}=152.9E-21J got E=h\nu=\frac{_}{}{C}=\frac{(6}_{3}3_{}^{4}{6}{(38}152._{}-21}   conf 0.16
+  ✗ \frac{h\nu}{q}=\frac{152.9E-21}{1.6E-19}=0.9557V got \frac{h{q^{}=\frac{1}{}2{2{2}6_}}}^{1}^{52}=.9552V   conf 0.23
+  ✗ \eta_{d}=\frac{\alpha_{m}}{\alpha_{m}+\alpha_{i}}=\frac{75.96}{75.96+40}=0.655 got n_{d}=\frac{_{}{}\alpha_{i}=\frac}{355566}5}{5}=0.653   conf 0.25
+  ✗ \frac{0.655}{2}=0.328                    got \frac{065}{2}=0.328   conf 0.62
+  ✗ P_{OUT}=\eta_{d}(I-I_{th})\frac{h\nu}{q}=(0.328)(2I_{th}-I_{th})0.9557 got P_{o\tau}=\Lambda_{d}(I-_{5t})\frac{k{q}^{\gamma}(0.328)(2I_{1}-I_{T4})0.9552   conf 0.25
+  ✗ P_{OUT}=0.3135I_{th}                     got P_{0u^{-}}-0.3135_{\tau n}   conf 0.51
+  ✗ e)                                       got ej   conf 0.80
+  ✓ R(\lambda)                               got R(\lambda)   conf 0.99
+  ✗ \frac{\eta\cdot q}{hc}\lambda=\frac{(0.8)(1.602E-19)\lambda}{(6.626E-34)(3E8)}=644.7E3\lambda got \frac{n}{}{}=\frac{=}{}{}{}{}{}{}{}{^{}^}{}c{}{}{}8}{}^{2}=64.73\lambda   conf 0.15
+  ✓ R(\lambda)\propto\lambda                 got R(\lambda)\propto\lambda   conf 0.99
+  ✗ i_{shot}=\sqrt{2qIB}                     got i_{shoT}=\sqrt{2qIB}   conf 0.54
+  ✗ I_{avg}=R\cdot P_{0}=(0.9)(5E-6)=4.5E-6A got E_{ag}=R\cdot\%_{{0}=(0.9)(5_{E}-6)=4.5E-6A   conf 0.33
+  ✗ I_{total}=I_{avg}+I_{D}=4.5E-6+0.01E-6=4.51E-6A got F_{Total}=F_{cog}{_{D}=4.5E6+0.01E}-6=4.51_{E}.6A   conf 0.20
+  ✗ i_{shot}=\sqrt{2(1.602E-19)(4.51E-6)(5E6)}=\sqrt{7.23E-18} got i_{SbT}=\sqrt{(1.602E\cdot9)}{(4.51_{E-6)(5{E6)}=\sqrt{2.23+18}   conf 0.32
+  ✗ i_{shot}=2.69E-9A                        got e_{soT}=2.691E-9A   conf 0.50
+  ✗ i_{T}=\sqrt{\frac{4kTB}{R_{L}}}=\sqrt{\frac{4(1.38E-23)(300)(5E6)}{1E4}}=\sqrt{8.28E-18} got i_{1}=\sqrt{4{1{}{}{2}=\sqrt{(413{}1{2}{}{}3(30)5\pm56)}=\sqrt{8.28E+18}   conf 0.17
+  ✗ i_{T}=2.88E-9A                           got i_{\tau}=2.88I-9A   conf 0.71
+  ✗ B)P(t)=P_{0}[1+0.5cos(\omega_{m}t)]      got B)P(t)}=J_{0}[1+0.5cos(\omega_{n}t)]   conf 0.46
+  ✗ P(t)_{AC}=0.5P_{0}=2.5\mu W              got P(t)_{AC}=0.5P_{0=2.5\mu\omega   conf 0.41
+  ✗ i_{noise}=\sqrt{i_{shot}^{2}+i_{T}^{2}}=\sqrt{(2.69E-9)^{2}+(2.88E-9)^{2}} got i_{note}=\sqrt{i_{b,It}^{2}i_r}^{2}=\sqrt{(2.69_{I}-)^{2}{2.8_{\tau}-q)^{2}}   conf 0.16
+  ✓ i_{noise}=3.94E-9A                       got i_{noise}=3.94E-9A   conf 0.24
+  ✗ SNR=\frac{Rms}{i_{noise}}=               got SNR=\frac{1}{}{}{}_isie}^{s}\tau   conf 0.17
+  ✗ \frac{1.59\mu A}{3.94E-9A}=403.6         got \frac{\frac{}{\frac{}{}{}{}{}{}^{}}{}=403.6   conf 0.13
+  ✗ c)\sqrt{2qIB}=\sqrt{\frac{4kTB}{R_{L}}}  got c_{\sqrt{2q__B}}=\sqrt{\frac{4{1}{}{_{}B}}   conf 0.22
+  ✗ I=\frac{2kT}{R_{L}q}=\frac{(2)(1.38E-23)(300)}{(10^{4})(1.602E-19)}= got I=\frac{k_{}^{2}{^{}{^{}=\frac{_{}{}{^}{}{}{}{}{}{}{}^{}{^{}^{}{^{}{}^{30)}=   conf 0.16
+  ✗ \frac{8.28E-21}{1.602E-15}               got \frac{8}{812{^{2{}{8}{^{2}I{2}{}1}   conf 0.18
+  ✗ I=5.169E-6A                              got \tau=5.169E-6A   conf 0.53
+  ✗ P=\frac{I}{R}=\frac{5.169E-6}{0.9}=5.743E-6=5.743\mu W got P=\frac{1}{2{2}=\frac{5}{}{6}{}-6}=5.43-6=5.743\mu\omega   conf 0.18
+  ✗ T_{r}=\frac{0.35}{B}                     got \tau_{r}=\frac{0{3}{3}   conf 0.37
+  ✗ 70mHz=\frac{0.35}{70E6}=5ns              got 20.mH_z=\frac{0\frac{36}=5ns   conf 0.27
+  ✗ T_{r_{total}}=\sqrt{5^{2}+2.92^{2}+3.5^{2}+2.5^{2}}=\sqrt{52.03} got r_{r_{o}l}=\sqrt{5^{2}+2.52^{2}+3.5^{2}\sqrt{2.5^2}}=\sqrt{52.03}   conf 0.26
+  ✓ =7.21ns                                  got =7.21ns   conf 0.96
+  ✗ B=\frac{0.35}{7.21E-9}=48.5MHz           got B=\frac{0}{7.2\frac^\frac{3}{15}=48.5MmHz   conf 0.33
+  ✗ \frac{1240eVnm}{560nm}=2.21eV            got \frac{}{}{}{2}{6}\frac{}c{_{{ennm}}=2.21eV   conf 0.23
+  ✗ k=0.0006                                 got k=0.0008   conf 1.00
+  ✓ \lambda=560nm                            got \lambda=560nm   conf 0.92
+  ✗ \alpha=\frac{4\pi k}{\lambda}=\frac{4\pi(0.0008)}{560\times10^{-9}}=17.95\times10^{3}m^{-1} got a=\frac{\pi}{\pi}\pi}=\frac{1{}{}{_}{0{}{}0}0}0}{0}{^{}=17.95\times10^{3}m^{-1}   conf 0.18
+  ✗ d_{1/e}=\frac{1}{\alpha}=55.7\mu m       got d_{1/e}=\frac{1}{a}=55.7\mu^{m}   conf 0.61
+  ✓ 2.31eV                                   got 2.31eV   conf 0.65
+  ✗ \frac{1240}{2.31}=536.8nm                got \frac{4}{}{23{4201}=536.8nm   conf 0.30
+  ✓ k=0.002                                  got k=0.002   conf 0.81
+  ✗ k_{B}T=(8.617\times10^{-5}eV/K)(293K)=25.25meV got k_{53}\tau J=(8.617r0^{-5}eV}{4})(293k)=25.25meV   conf 0.28
+  ✗ n_{i}^{2}=n_{0}p_{0}\Rightarrow          got {n_{i}^{2}=n_{0}p_{0}\Rightarrow   conf 0.54
+  ✗ p_{0}=\frac{n_{i}^{2}}{n_{0}}            got p_{0}=\frac{n}{}{}}   conf 0.23
+  ✓ E_{c}                                    got E_{c}   conf 0.89
+  ✗ E_{v}                                    got EV   conf 0.70
+  ✗ T=300K                                   got J{J}=300k   conf 0.59
+  ✗ n_{i}^{2}=45.2\times10^{18}cm^{-6}       got n_{l}^{2}=45\cdot2\times10^{18}cm^{-6}   conf 0.57
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[-(1+ia)(\frac{t}{\tau_{g}})^{2}]e^{i\omega_{0}t}e^{-i\omega t}dt got [(\omega)E_{0}\int_{\infty}\infty^{}xp[-[1+iq)(\frac{E}L_{s}})^{2}]e^{i\omega_{c}t}e^{-i\omega t}dt   conf 0.33
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[\frac{-(1+ia)}{\tau_{g}^{2}}t^{2}+i(\omega_{0}-\omega)t]dt got E_{(\omega)}=E_{0-\infty}\int^{\infty}exp}[\frac{1}{cH+}{l}{a}}t^{1}+}i(_{i}-w))]dt   conf 0.22
+  ✗ b)I(t)=|E(t)|^{2}                        got b){}(t)=|E(t)}|^{2}   conf 0.45
+  ✗ \Rightarrow E(t)E(t)^{*}                 got \Rightarrow E(t){E(t)}^{*}   conf 0.43
+  ✗ I(t)=E_{0}^{2}exp[-2(\frac{t}{\tau_{s}})^{2}] got I(e)=E_{0}^{2}exp[-2(t}c_{s}})^{2}]   conf 0.30
+  ✗ I(0)=E_{0}^{2}                           got \tilde(0)=F_{0}}^{2}   conf 0.32
+  ✗ \frac{1}{2}=exp[-2(\frac{t_{1/2}}{\tau_{s}})^{2}] got \frac{i}{2}=exp[-2({\frac{t}{\frac{}{g}})^{2}]   conf 0.36
+  ✗ ln(\frac{1}{2})=-2(\frac{t_{1/2}}{\tau_{s}})^{2}\Rightarrow t_{1/2}=\tau_{s}\sqrt{\frac{ln2}{2}} got ln(\frac{2})=-2(\frac{t}{}{2}})^{}\longrightarrow t_{x_{2}=\tau_{g}\sqrt{\frac{1{}{2}}2}}   conf 0.21
+  ✗ \tau_{p}=2t_{1/2}\Rightarrow             got \tau_{p}=2t_{Y_{2}\Rightarrow   conf 0.55
+  ✗ \tau_{p}=2\tau_{s}\sqrt{\frac{ln2}{2}}   got \tau_{p}=2t_{g}\sqrt{\frac{1_{2}^{2}}}   conf 0.42
+  ✗ c)                                       got ()   conf 0.90
+  ✗ I(\omega)=|E(\omega)|^{2}=\frac{E_{0}^{2}\pi\tau_{s}^{2}}{\sqrt{1+a^{2}}}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})}] got E(w)=|(w)}|^{}\frac{}{}{}{}{}{}{}e[\frac{\omega}{}{}{}{}{}{}{}{}{}^{2}]   conf 0.17
+  ✗ \frac{1}{2}I_{0}=I_{0}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})}] got \overline{2}{}I_{0}=It_{0}exp[\frac{}{2{}{}_}{}{}{})}{}^{2}t_{s^{}}]   conf 0.19
+  ✗ ln(2)=\frac{(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})} got L_{n}(2)=\frac{}{}{}{}^{^}^{2}{c_{s}^{2}   conf 0.17
+  ✗ \sqrt{\frac{2ln(2)(1+a^{2})}{\tau_{s}^{2}}}=\Delta\omega got \sqrt{\frac{2nn(\frac{2}{}{s^}{}(1+\cdot u^{2}}=\Delta\omega   conf 0.32
+  ✗ \tau_{p}=100ps                           got \tau_{p}=100p_{s}   conf 0.60
+  ✓ \Delta\lambda=100nm                      got \Delta\lambda=100nm   conf 1.00
+  ✗ \Delta\nu=\frac{c}{\lambda_{0}^{2}}\Delta\lambda got \Delta\nu=\frac{C}{}{_{0}^{2}}\Delta\lambda   conf 0.30
+  ✗ \Delta\nu=\frac{(3E8m/s)(100nm)}{800nm^{2}} got \Delta\nu=\frac{3{}{}{}{}{}{}{n{}}}^{}{0nm)}   conf 0.14
+  ✓ \Delta\nu=46.875E12Hz                    got \Delta\nu=46.875E12Hz   conf 0.65
+  ✗ a)TBP=\Delta\tau\cdot\Delta\nu           got q)^{TBP=\Delta t\cdot\Delta\nu}   conf 0.71
+  ✗ TBP=(100ps)(46.875THz)                   got TBP\tau(100\rho s)(46.875THz)   conf 0.49
+  ✗ b)                                       got b{)}   conf 0.67
+  ✗ TBP=\frac{2ln2}{\pi}\sqrt{1+a^{2}}       got TBP=\frac{2n^{2}}{}{}{H\pi}\sqrt{1+a^{2}}   conf 0.36
+  ✗ (\frac{(TBP)(\pi)}{2ln2})^{2}=1+a^{2}    got (\frac({T_{}^{Pp})_{2}(\pi)^{2}=1+a^{2}   conf 0.22
+  ✗ (\frac{(4688)(\pi)}{2ln2})^{2}=1+a^{2}   got (\frac{(4}{6{{8{}{422})^{2}=1+a^{2}   conf 0.24
+  ✓ 112.866E6=1+a^{2}                        got 112.866E6=1+a^{2}   conf 0.50
+  ✗ \Delta\nu=4.687E12Hz                     got \Delta_{\gamma=4.687\iff12Hz   conf 0.38
+  ✓ F=29.45E12rad/s                          got F=29.45E12rad/s   conf 0.89
+  ✗ \tau_{s}=\frac{\tau_{p}}{\sqrt{2ln2}}=84.93E-12 got \tau_{}=\frac{{{\sqrt{2}}=84.93E-12   conf 0.22
+  ✗ \tau_{p_{out}}=2(\frac{x^{2}+y^{2}}{x})^{1/2} got \tau_{P_00}=2(\frac{\chi^{2}\chi{}^2})^{1/2}   conf 0.26
+  ✗ x=\frac{\tau_{s}^{2}F^{2}+4(1+a^{2})}{F^{2}4(1+a^{2})}= got x=\frac{\tau_{}^{}{\tau}{}{}{}^{}{}2}2}^{1+a^{2})}=   conf 0.18
+  ✗ 1.169E-27                                got 1.169-27   conf 0.65
+  ✗ y=\frac{a\tau_{s}^{2}}{4(1+a^{2})}=      got Y=\frac{_{4}{g_{1}^2}z}{2}}=   conf 0.19
+  ✗ 169.8E-27                                got 164.8F-27   conf 0.42
+  ✗ d)F=\frac{2}{\tau_{s}}\sqrt{a}\Rightarrow(\frac{2}{84.93E-12})\sqrt{10623} got dJF=\frac{\frac{2}{l_{5}}\sqrt{a}\Rightarrow(\frac{28__{93I-12})\sqrt{1062}   conf 0.26
+  ✗ F=(23.55E9)(103.07)                      got F=(23.55{\pm9)(103.07)   conf 0.53
+  ✗ F=2.427E12rad/s                          got F=2.427_{E12r_{a}d_{S}   conf 0.46
+  ✗ F_{(\nu)}=381.3E9Hz                      got F_{(w)}=38603=9Hz   conf 0.33
+  ✗ \Delta\lambda=\frac{\lambda_{0}^{2}}{c}F_{(\omega)}\Rightarrow\frac{(800E-9)^{2}(386.3E9)}{3E8} got \Delta c]=\frac{C}{0}^{2I_{(\omega)}\frac{}{(800}-{}^})^{}}2}}{8}\cdot386.379)   conf 0.21
+  ✗ f)TBP=\tau_{p_{out}}F\Rightarrow(1.16E-12)(386.3E9) got f)TBP=\tau_{p_{o0}}F\Rightarrow>(1.1612)(386.3_{E}9)   conf 0.34
+  ✗ c)L_{p}=ct=(3E8)(50E-15)                 got c)L_{p}=ct=(3_{E}8)(50_E}-15)   conf 0.41
+  ✓ d)\Delta\nu\Delta\tau=0.441              got d)\Delta\nu\Delta\tau=0.441   conf 0.83
+  ✗ \Delta\nu=\frac{c}{\lambda^{2}}\Delta\lambda=\frac{(3E8m/s)(100E-9)}{(800E-9)^{2}} got \Delta\nu=\frac{c}{2^{2}}\Delta=\frac{31}}}}}{}{}{}{}{}{_{}\frac{}_{}0o}IE-)}   conf 0.18
+  ✓ \Delta\nu=46.875E12                      got \Delta\nu=46.875E12   conf 0.76
+  ✗ z=1E-3\gamma=1W^{-1}km^{-1}              got z=1I\hat{\kappa}3\gamma=IW^{-1}km^{-1}   conf 0.28
+  ✗ P_{p}=\frac{1}{(100E6)\cdot(1E-12)}=10E3 got P_{p}={(100{E6)!_(1{E}-12}}=0_{E}3   conf 0.43
+  ✗ \Delta\omega_{0}=(10E3W)(1W^{-1}km^{-1})(1E-3km) got \Delta_{\circ}=(10_{E}3)(\cdot\dot{w^{-1}km^{-})(1_{}^{-3}k_m})   conf 0.28
+  ✗ 3)                                       got b)   conf 0.54
+  ✗ \Delta\nu=\frac{0.441}{1ps}=441E9Hz      got \Delta\nu=\frac{4\frac{{p}=441EqH_\overline{z}   conf 0.33
+  ✗ 10\cdot\Delta\nu=4.41E12Hz               got 10.\cdot\Delta V=4.41E12Hz   conf 0.57
+  ✗ \Delta\lambda=\frac{(800E-9)^{2}(4.41E12)}{3E8}=9.41nm got {\lambda2=\frac{(8^}3}3{}{}{}{2}_8}^{4.41*12.)}\approx9.4lnm   conf 0.17
+  ✗ \frac{d\tau}{d\lambda}=                  got \frac{d}{d}d{}}=   conf 0.50
+  ✗ \frac{1ps}{9.41nm}=0.106\frac{ps}{nm}    got \frac{\frac{}{_{}{_nm}=0.106\frac{P}{^{}_{n}   conf 0.20
+  ✗ c)(3.39E-24)(0.0106)=3.59E-26s^{2}       got C)(3.39_{}-24)(0.0106)=3.59F^{-}6S^{2}   conf 0.50
+  ✗ d)TBP=\Delta\nu\Delta\tau=0.441          got d)JBP=\Delta\nu\Delta\tau=0.441   conf 0.66
+  ✗ \frac{0.441}{1E12}=441E-15\Rightarrow441fs got \frac{d\%{}{{2}=4415=441s   conf 0.33
+  ✗ \frac{1}{\Delta\nu}=\frac{1}{4.01E12}=249E-15s got \hat{A}^{}=\frac{1}{4001F/2}=249E-15s   conf 0.40
+  ✗ 4ps                                      got 4Ps   conf 0.83
+  ✗ \tau_{s_{in}}=\frac{441fs}{\sqrt{2ln2}}=374.6fs got t_{sin}=\frac{{{}{2}=374.65   conf 0.24
+  ✗ 1cy=600nm                                got I_{_Cy}=600nm   conf 0.47
+  ✗ e)\tau_{p}=\tau_{s}\Delta t=(100)(40E-18) got e)\tau_{p}=\tau_{s}yt=(100)(40\iff-18)   conf 0.29
+  ✗ f)\Delta\nu=\frac{0.441}{4fs}=110.25E12  got \rho)\Delta\nu=\frac{0{0^{4}}}{_{}s{\prime}=110.25E/12   conf 0.22
+  ✗ 10fs                                     got 10f_{s}   conf 0.44
+  ✗ 800nm                                    got 800_{nm}   conf 0.52
+  ✗ \tau_{p}=\sqrt{\tau_{p_{0}}^{2}+\Delta t^{2}}=\sqrt{10E-15^{2}+94.1E-12^{2}} got \tau_{\rho}=\sqrt{\tau_{0}}^2}+\Delta\tau^{2}}=\sqrt{051\pm-15^{2}+94.1\sqrt{7-12}^2}2}}   conf 0.19
+  ✗ \tau_{p}=94.1E-12s                       got \tau_{p}=94.\rho_{1-12s   conf 0.45
+  ✗ \tau_{s}=\frac{\tau_{p}}{\sqrt{2ln2}}=80ps got \tau_{g}=\frac{}{{}{{{\sqrt{2}}=80pS   conf 0.30
+  ✗ (\frac{\frac{80ps}{10fs}}{\sqrt{2ln2}})^{2}+1=9.41E3 got (\frac{\frac{}{}{}{}{}{}5}{2}=19.4/53   conf 0.23
+  ✗ P=(0.21)(\sqrt{10^{2}})\Rightarrow6.6pW  got P\leftarrow(0.21)(\sqrt{10^{3}})\geq6.6_{P}W   conf 0.41
+  ✓ 1mm>0.5mm                                got 1mm>0.5mm   conf 0.65
+  ✗ 5GHz>1GHz                                got 5GHZ>lGHz   conf 0.77
+  ✓ 0.018mm^{2}                              got 0.018mm^{2}   conf 0.58
+  ✗ \phi5mm\Rightarrow\pi(2.5)^{2}=19.63mm^{2} got \phi5mm}\equiv\pi(2.5)^{2}=19.63mm^{3}   conf 0.84
+  ✗ SNR=\frac{1\times10^{-6}}{1.2\times10^{-10}}=8.3\times10^{3} got SMR=\frac{1{}\frac{{{{0^{6=8.3\times10^{3}   conf 0.24
+  ✗ kT=24.99meV                              got kJ=24r99_{m}eV   conf 0.47
+  ✗ \frac{\Delta n}{n_{0}}=\frac{10^{14}}{10^{17}}=10^{-3} got \frac{B}{_{0}=\frac{1}{0{0}{}=10^{-3}   conf 0.24
+  ✓ 10^{-3}\ll1                              got 10^{-3}\ll1   conf 0.86
+  ✗ n=n_{0}+\Delta n=10^{14}+10^{17}=1.001\times10^{17}cm^{-3} got n=n_{0}+An=10^{14}+0^{17}=1.00\times10^{17}c^{-3}   conf 0.51
+  ✗ E_{v}                                    got E_{V}   conf 0.65
+  ✗ E(t)=E_{0}e^{-(1+ia)(\frac{t}{\tau_{0}})^{2}}e^{i\omega_{0}t} got E(t)=E_0}e^{-(1+i_a})}\frac{}{}^{c})^{}e{i\omega_{c}t}   conf 0.26
+  ✗ a)E(\omega)                              got a)E(w)   conf 0.42
+  ✗ E(\omega)=\int_{-\infty}^{\infty}E(t)e^{-i\omega t}dt got E(w)=\int_{\infty}^{\infty}E(t)e^{-i\omega t}dt   conf 0.54
+  ✗ E(\omega)=\int_{-\infty}^{\infty}E_{0}e^{-(1+ia)(\frac{t}{\tau_{s}})^{2}}e^{i\omega_{0}t}e^{-i\omega t}dt got E_{(\omega)}=\int_{\infty^{\infty}_{0}e^{-(1+ia)({}{}){}e^{i\omega c}e^-i\omega\tau}d\tau   conf 0.24
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[-(\frac{1+ia}{\tau_{s}^{2}})t^{2}+i(\omega_{0}-\omega)t]dt got E(\omega)=E_{0}\int_{\infty}^{\infty}exp[(\frac{1}{_{}_}{})t^{2}+l^{\prime}(\omega_{c}-\omega)]dt   conf 0.17
+  ✗ E(\omega)=E_{0}\sqrt{\frac{\pi}{(\frac{1+ia}{\tau_{s}^{2}})}}exp[\frac{(i(\omega_{0}-\omega))^{2}}{4(\frac{1+ia}{\tau_{s}^{2}})}] got E(w)=E_{0}{\frac{\frac{1{}{}}ex[{\frac{}{}{}{}{}{}{}^{}]   conf 0.17
+  ✓ B)I(\omega)                              got B)I(\omega)   conf 0.33
+  ✗ I(\omega)=|E(\omega)|^{2}=E_{0}^{2}\frac{\pi\tau_{s}^{2}}{\sqrt{1+a^{2}}}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{4}(\frac{1}{1+ia}+\frac{1}{1-ia})] got \Psi(r)=Eu)^{}_{}{2}{}{}{}^{}ep[({({}{}{}^{}\frac{}{}\frac{i}{})]   conf 0.11
+  ✗ I(t)=|E(t)|^{2}=E_{0}^{2}exp[-2(\frac{t}{\tau_{s}})^{2}] got I(t)=|E(t)^{2}=E_{0}^{2}exp[-2({_{s}}{2})^{2}]   conf 0.38
+  ✗ -2\frac{t^{2}}{\tau_{s}^{2}}=-\frac{t^{2}}{2\sigma_{t}^{2}}\Rightarrow\sigma_{t}^{2}=\frac{\tau_{s}^{2}}{4}\Rightarrow\sigma_{t}=\frac{\tau_{s}}{2} got 2\frac{\tau}{}=\frac{}{}\sigma{}\Rightarrow\sigma\tau{}=\frac{}{}\Rightarrow\sigma\tau}=\frac{}{2s}   conf 0.25
+  ✗ D)\Delta\omega_{FWHM}                    got DJ-w_{FwHm}   conf 0.48
+  ✗ \Delta\omega_{m}                         got \Delta w_{-}   conf 0.35
+  ✗ =2\sqrt{2ln2}\sigma                      got =2\sqrt{2ln2\sigma}   conf 0.61
+  ✗ \sigma_{\omega}^{2}=\frac{1+a^{2}}{\tau_{s}^{2}}\Rightarrow\sigma_{\omega}=\frac{\sqrt{1+a^{2}}}{\tau_{s}} got \sigma_{w}^{}={}{}{}{}}_\sigma_{}=\frac{\sqrt{}{}}   conf 0.19
+  ✗ \Delta t_{FWHM}\cdot\Delta\omega_{FWHM}  got \Delta t_{FWHm}\cdot\Delta w_{FWrlM}   conf 0.51
+  ✗ (\tau_{s}\sqrt{2ln2})(2\sqrt{2ln2}(\frac{\sqrt{1+a^{2}}}{\tau_{s}})) got (\frac\psi_{s}\sqrt{2ln2})(2\sqrt{2}\frac{ln2}(\frac{\sqrt{}23}{}}}}{9}})   conf 0.22
+  ✓ 2(2ln2)(\sqrt{1+a^{2}})                  got 2(2ln2)(\sqrt{1+a^{2}})   conf 0.74
+  ✗ \beta(\omega)=\frac{n(\omega)\omega}{c}  got \beta_{(\omega)}=\frac{\eta(\omega))}{C}   conf 0.43
+  ✗ \beta_{1}=\frac{d\beta}{d\omega}         got \beta_{1}=\frac{d}{d\omega}   conf 0.41
+  ✗ \beta_{2}=\frac{d\beta_{1}}{d\omega}     got \beta_{2}={}{{}{d}   conf 0.42
+  ✗ \beta_{1}=\frac{d}{d\omega}(\frac{n(\omega)\omega}{c})=(\frac{1}{c})\frac{d}{d\omega}(n(\omega)\omega) got \beta_{1}=\frac{d}{\omega}(\frac{n(\omega}{c}\omega})=(\frac{1}{c})d\omega}d_{\omega}(n(\omega)\omega)   conf 0.39
+  ✗ \beta_{2}=\frac{d}{d\omega}(\frac{1}{c}(n(\omega)+\omega\frac{dn}{d\omega}))=\frac{1}{c}(\frac{dn}{d\omega}+\frac{dn}{d\omega}+\omega\frac{d^{2}n}{d\omega^{2}}) got \beta_{2}=\frac{d{d}{}{}n(\omega+\omega{}{})={}\frac{d}d}d}\frac{d}{}+\omega\frac{d}{}{}{})   conf 0.26
+  ✓ \omega=2\pi c\lambda^{-1}                got \omega=2\pi c\lambda^{-1}   conf 0.73
+  ✗ \frac{d\omega}{d\lambda}=-2\pi c\lambda^{-2} got \frac{d}d}=-2\pi c\lambda^{-2}   conf 0.70
+  ✗ D=\frac{d\beta_{1}}{d\lambda}=\frac{d\beta_{1}}{d\omega}\cdot\frac{d\omega}{d\lambda}=\beta_{2}\cdot(-2\pi c\lambda^{-2}) got D=\frac{d}{d}{}^{2}=\frac{d}{d{}{}}\cdot\frac{d}{d{d}_{}}=\beta_{2}\cdot(-2\pi ci^{-2})   conf 0.27
+  ✗ 0                                        got o   conf 0.89
+  ✗ 1                                        got l   conf 0.96
+  ✓ 2                                        got 2   conf 1.00
+  ✓ 3                                        got 3   conf 1.00
+  ✓ 4                                        got 4   conf 0.92
+  ✗ 5                                        got \sigma}   conf 0.68
+  ✗ 6                                        got G   conf 1.00
+  ✗ 3eV=2\times10^{9}m^{-1}                  got 3eU=2\times10^{9}m^{-1}   conf 0.62
+  ✗ BG=1.5eV                                 got BG=l.3eV   conf 0.82
+  ✗ \frac{\hbar^{2}k^{2}}{2m_{e}}=3eV-1.5eV  got \frac{\frac{}{^{2}{2}=3eV-.1.5eV   conf 0.28
+  ✗ \frac{(\frac{6.626\times10^{-34}}{2\pi})^{2}(2\times10^{9})^{2}}{2(2.4\times10^{-19})}=m_{e}^{*} got \frac{(6{}{}{}{}{}{2{}{2}^{}{}^{}{}^{0{}^{}=me^{*}   conf 0.16
+  ✗ 1.5eV=2.403\times10^{-19}J               got 1.5e\theta=2.403\times10^{-19}J   conf 0.63
+  ✗ \frac{44.5\times10^{-51}}{480.6\times10^{-21}}=m_{e}^{*}\Rightarrow m_{e}^{*}=92.6\times10^{-33}kg got \frac{4^}{}{}_{}{}{0}{}{}^{^}{}{}{}^}=_{_{}{}^{}=260d^{3}cs   conf 0.14
+  ✗ \frac{-\hbar^{2}k^{2}}{2m_{h}^{*}}=E     got \frac{2{2}{}{}{^{}^{2}}E   conf 0.25
+  ✗ -2.3eV=5.55\times10^{9}m^{-1}            got -2.3eV=5.55\times10^{9}m^{-}}   conf 0.70
+  ✓ -2.3eV=-3.69\times10^{-19}J              got -2.3eV=-3.69\times10^{-19}J   conf 0.70
+  ✗ -\frac{(\frac{6.626\times10^{-34}}{2\pi})^{2}(5.55\times10^{9})^{2}}{2(3.69\times10^{-19})}=m_{h}^{*}\Rightarrow-\frac{342.6\times10^{-51}}{738\times10^{-21}}=464\times10^{-33}kg got -\frac{6}{}{}{}{}{}{}{}{}{}{}{}^{}{}\frac{3}{}{}0^5{}4640r^-3}ks   conf 0.14
+  ✗ \frac{464\times10^{-33}}{9.1\times10^{-31}}=0.51m_{0} got \frac{}{4}{}{}{_}{0}0{}{}{3{3}^3}=0.51m_{0}   conf 0.18
+  ✗ T=300K                                   got \tau=300k   conf 1.00
+  ✗ N_{c}=2(\frac{2\pi m_{e}^{*}kT}{h^{2}})^{3/2}\Rightarrow N_{c}=2(\frac{2\pi(92.6\times10^{-33})(1.381\times10^{-23})(300K)}{(6.626\times10^{-34})^{2}})^{3/2} got N_{C}=2\frac{2{\frac{}{2}{}{=2{2{}{}{}{}{}{}{}{}{}1\times\circ^23})(30\kappa)^{/2}   conf 0.11
+  ✗ N_{c}=814\times10^{23}m^{-3}             got N_{C}=8.14\times10^{23}m^{-3}   conf 0.76
+  ✗ E_{c}-E_{v}=E_{g}=1.5eV=2.403\times10^{-19}J got E_{c}^\cdot E_{v}=E_{g}=1.5e_{}V=2.403x\times_{6}}^{-69}J   conf 0.37
+  ✗ n_{0}p_{0}=(8.14\times10^{23})(9.13\times10^{24})exp[\frac{-2.403\times10^{-19}}{(1.381\times10^{-23})(300)}] got n_{0}_{0}=(8.14\times60^{23})(9.1310^24}ep[{}{}0}x}x}ai}0\end a0}x}]   conf 0.11
+  ✓ a=5.43\times10^{-10}m                    got a=5.43\times10^{-10}m   conf 0.89
+  ✗ k=0.1                                    got E\subseteq\tau Q1   conf 0.53
+  ✗ \alpha=\frac{(0.1)(4\pi)}{805\times10^{-9}}\Rightarrow\frac{1.26}{805\times10^{-9}} got \alpha=\frac{0{^{}{0{}{}{}{}{}{}{}0{}{}{}\frac{}{}{}{}{}0{}-4}   conf 0.13
+  ✓ \alpha=1.56\mu m^{-1}                    got \alpha=1.56\mu m^{-1}   conf 0.56
+  ✗ 1/\alpha=0.641\mu m                      got \%_{\alpha}=0.641\mu m   conf 0.71
+  ✗ \delta=i_{1}+i_{4}-\phi                  got \delta=i_{1}+i_{4}-\Phi   conf 0.72
+  ✗ \delta=i_{1}+sin^{-1}[sin\phi\sqrt{n^{2}-sin^{2}i_{1}}-cos\phi sini_{1}]-\phi got \delta=i_{1}\tau+sin^{-}[sis\phi\sqrt{n^{2}\sqrt{-in^{2}i},-cos\phi sini]-\phi   conf 0.25
+  ✗ i_{4}=51.76^{\circ}                      got \hat{l}_{4}={\pi1.76^{0}   conf 0.46
+  ✗ \delta=dsin\theta(1-\frac{cos\theta}{\sqrt{n^{2}-sin^{2}\theta}} got \delta=dsin\theta(1-\frac{s{0}}}{\sqrt{}{2}}sin^{2}\theta))   conf 0.27
+  ✗ \delta=2.13mm                            got \delta=2.13mms   conf 0.68
+  ✗ L=\frac{\delta}{sin\theta}\Rightarrow4.26mm got L=\frac{\delta}{}s}{in\theta}=24.26mm   conf 0.42
+  ✓ \delta=2sin^{-1}[nsin\frac{\phi}{2}]-\phi got \delta=2sin^{-1}[nsin\frac{\phi}{2}]-\phi   conf 0.69
+  ✗ \delta=2sin^{-1}[1.8sin\frac{20}{2}]-20  got \delta=2sin^{-1}[1.8sins\frac{2}{22}]-20   conf 0.50
+  ✓ \delta=16.4^{\circ}                      got \delta=16.4^{\circ}   conf 0.81
+  ✗ \frac{1}{f}=\frac{1}{o}+\frac{1}{i}      got \frac{1}{}=\frac{1}{b}+\frac{1}{l}   conf 0.20
+  ✓ 33.3mm                                   got 33.3mm   conf 0.91
+  ✗ (n-1)(\frac{1}{r_{1}}-\frac{1}{r_{2}})   got (n-1)(\frac{1}{r}-\frac{1}{})   conf 0.34
+  ✗ 0.5(\frac{1}{100})\Rightarrow200mm       got 0.5(\frac{11\\00})\rightarrow200m_{m   conf 0.51
+  ✗ 0.5(\frac{1}{50})\Rightarrow100mm        got 0.5(\frac{1\\{2)100mm   conf 0.27
+  ✗ 0.5(\frac{1}{50}+\frac{1}{100})          got 0.5(\frac{51}{0}+\frac{10}{10})   conf 0.56
+  ✗ 0.5(\frac{3}{100})\Rightarrow66.67mm     got 0.5(\frac{3}3}10}1{1})66.67mm   conf 0.41
+  ✗ 1)                                       got \iota)   conf 0.45
+  ✗ E_{1}(t)=A(t)e^{i\omega_{0}t}            got E_{1}(t)=A(t)}e^{lw_{0}t}   conf 0.29
+  ✗ E_{2}(t,\tau)=A(t-\tau)e^{i\omega_{0}(t-\tau)} got E_{2}(t,\tau)=H({t}-\tau)e^{i\omega_{0}(t-\tau)}   conf 0.39
+  ✗ E_{TOT}(t,\tau)=E_{1}(t)+E_{2}(t,\tau)   got F_{\tau oT}(t,\tau)=E_{1}(t)+F_{2}(t,t)   conf 0.37
+  ✗ E_{2\omega}(t,\tau)\propto(E_{TOT}(t,\tau))^{2} got E_{2\omega}(t,t)\propto(F_\tau_{0T}(t,t))^{2}   conf 0.50
+  ✗ I_{2\omega}(t,\tau)\propto[E_{2\omega}(t,\tau)]^{2} got I_{2w}(t,\tau)\propto[E}_{2w}(t,\overline t)]^{2}   conf 0.41
+  ✗ I_{2\omega}(t,\tau)\propto[E_{TOT}(t,\tau)]^{4} got \tilde}_{2W}(t,\tau)}\propto[{E}_{J_{oT}}c(t,\tilde{})}]^{4}   conf 0.24
+  ✗ S(\tau)\propto\int_{-\infty}^{\infty}|E_{TOT}(t,\tau)|^{4}dt got S(\tau)^{^\infty}-\infty}\int^{\infty}|_{F_{ta\tau}}(t{,}\tau)}|^{4}dt   conf 0.22
+  ✗ S(\tau)\propto\int_{-\infty}^{\infty}|E_{1}(t)+E_{2}(t-\tau)|^{4}dt got S(t)_{-\infty}\int^{\infty}|E_(t)+E_{2}(t-t)|^{4}dt   conf 0.39
+  ✗ S_{peak}\propto16\int_{-\infty}^{\infty}|E(t)|^{4}dt got S_{penk}\propto1\int b_{-\infty}\int^{\infty}\Gamma(t)|^{\psi}dt   conf 0.34
+  ✗ S_{bg}\propto\int_{-\infty}^{\infty}|E(t)|^{4}dt+\int_{-\infty}^{\infty}|E(t-\tau)|^{4}dt got {_{sg}_-\infty}\int^{\infty}|E(t)}|^{\alpha}dt^{+\infty}\int^{\infty}|E(t-\tau)^{4}dt   conf 0.21
+  ✗ S_{bg}\propto2\int_{-\infty}^{\infty}|E(t)|^{4}dt got S_{bSs}}\propto2}_{-\infty}\int_^{\infty}|IE(t)|^{4}dt   conf 0.25
+  ✓ 8                                        got 8   conf 1.00
+  ✗ \int(\frac{1}{\sqrt{\tau_{p}}})(\frac{1}{\sqrt{\tau_{p}}})e^{i2\pi\nu t}dt got S(\frac{1}{t_{p}})(\frac{1}{\sqrt{t_{p}}})e^{i2\pi\nu t}dt   conf 0.53
+  ✗ X(t,\nu)=\frac{1}{\tau_{p}}\int e^{i2\pi\nu t}dt got x(t,\nu)=\frac{_{}}{}}\int e^{i2\pi\nu t}}dt   conf 0.31
+  ✗ t_{p}-|\tau|                             got t_{p}-|\sigma|   conf 0.69
+  ✗ X(t,\nu)=\frac{t_{p}-|\tau|}{t_{p}}\cdot\frac{sin(\pi\nu t_{p}-|\tau|)}{\pi\nu t_{p}(t_{p}-|\tau|)} got x(\tau,\nu)=\frac{t_{p}{^{}t^{t}\frac{t_{}^{^_{}_}^{}{}t}{}t}{}{}{}{}{}{})}   conf 0.18
+  ✗ \sqrt{\frac{D_{n}}{\frac{\tau_{n_{0}}}{25}}}=5\sqrt{\frac{D_{n}}{\tau_{n_{0}}}} got \sqrt{\frac{2}{}{}{2}}=\sqrt{\frac{D{_{}^{2}}=}   conf 0.21
+  ✗ L_{n}=\sqrt{D_{n}\tau_{n_{0}}}           got L_{n}=\sqrt{D_{n}t_{n0}}   conf 0.55
+  ✗ \Phi_{light}\propto L_{n}                got \Phi_{l_{s|\sigma}\propto L_{n}   conf 0.27
+  ✗ \frac{1240eV\mu m}{6.2\mu m}=0.2eV\Rightarrow3.2\times10^{-20}J got \frac{12}{}{2}2{\mu}}^{2}}=.ev73.2810^{-20}J   conf 0.16
+  ✓ 50\%                                     got 50\%   conf 1.00
+  ✓ n=4                                      got n=4   conf 1.00
+  ✗ R=(\frac{n-1}{n+1})^{2}\Rightarrow R=(\frac{3}{5})^{2}\Rightarrow R=0.360 got R=(\frac{\frac{1}{{}{}{})^{2}\Rightarrow R=(\frac{1}{3})^{2}\Rightarrow\pm dR=0.360   conf 0.22
+  ✗ k=0.02                                   got K=0.02   conf 0.46
+  ✗ E=\frac{hc}{\lambda}\Rightarrow\frac{(6.626\times10^{-34})(3\times10^{8})}{600\times10^{-9}}\Rightarrow E=331\times10^{-21}J got E=\frac{c{}{}{}{}=\frac{1{6{666}0{}{}}{}3x^{}=\Psi I=31x0^{-2}J   conf 0.11
+  ✗ \delta_{n}=\delta_{p}                    got \delta_{n}=\delta_{\beta}   conf 0.73
+  ✗ 0.081\%                                  got 0.08<\%   conf 0.67
+  ✓ -e=-1.6\times10^{-19}C                   got -e=-1.6\times10^{-19}C   conf 0.91
+  ✗ n_{0}=\frac{n_{i}^{2}}{p_{0}}\Rightarrow n_{0}=\frac{(1.5\times10^{10})^{2}}{10^{17}}\Rightarrow n_{0}=2.25\times10^{3}cm^{-3} got n_{0}=\frac{}{2}=n_{={}{}{}{}=2503}\omega{3}   conf 0.12
+  ✗ J=e(\mu_{n}n+\mu_{p}p)E\Rightarrow J=(1.6\times10^{-19})[(660)(2.25\times10^{3})+(330)(10^{17})]100 got J=e(\mu_{n}n\pi\mu_{p}P)\equiv J16.0^{9})[602.20^{3})+(30)(0^{3})60   conf 0.23
+  ✗ L=\sqrt{D\tau}                           got c=\sqrt{2\tau}   conf 0.58
+  ✗ n_{i}^{2}=(1.8\times10^{6})^{2}=3.24\times10^{12}cm^{-6} got {n_{i}^{2}=1.8\times10^{6})^{2}=3.2410^{13}cm^-6}   conf 0.20
+  ✗ n_{p0}=\frac{n_{i}^{2}}{N_{A}}=\frac{3.24\times10^{12}}{10^{17}}=3.24\times10^{-5}cm^{-3} got n_{po}=\frac{n}{}^{2}=\frac{32}{}{}^{2}32410{-5cm^{-3}   conf 0.17
+  ✗ \frac{1240}{800}=1.55eV                  got \frac{}{0{2}{{}=.55eV   conf 0.38
+  ✗ (1.55eV)(1.602\times10^{-19})=248\times10^{-21}J got (1.55eV)(1.602\times0^{191})=248\times10^{-21}   conf 0.38
+  ✗ \phi=\frac{0.031}{248\times10^{-21}}=125\times10^{15}cm^{-2}s^{-1} got \Phi=\frac{0}{0}{3}^{^{{}21}{21}=125x10^{1}cn^{-2}s^-0}   conf 0.23
+  ✗ J_{sc}=e\phi\Rightarrow(1.602\times10^{-19})(125\times10^{15})\Rightarrow J_{sc}=0.02Acm^{-2} got d_{c}=e\phi.7(1.602\times10^{-14})(125x10^{15})\Rightarrow J_{sc}=0.02Aem^-2}   conf 0.16
+  ✗ V_{oc}=0.969V                            got V{_{oc}=0.969V   conf 0.50
+  ✗ \Delta E=E_{ph}-E_{g}=1.55-1.42=0.13eV   got \lambda E=E_{pn}-E_{S}=1.55-1.42=0.63eV   conf 0.43
+  ✗ P_{heat}=(0.0839)(31)=2.6mWcm^{-2}       got P_lnec\tau}=(0.0839)(31)=2.6mW_em^{-2}   conf 0.28
+  ✗ \lambda_{1}=0.3\mu m                     got \lambda_{c}=0-3\mu mh   conf 0.51
+  ✗ \lambda_{2}=1.3\mu m                     got c_{2}=1.3\mu m}   conf 0.52
+  ✓ A=0.01m^{2}                              got A=0.01m^{2}   conf 0.50
+  ✗ E_{g}=1.1eV                              got E_{g}=1.1e\theta   conf 0.54
+  ✗ P=IA=(800)(0.01)=8W                      got P=FA=(800)(0.01)=8w   conf 0.71
+  ✗ \frac{1240}{1.1}=1127nm                  got \frac{12}{}{}=127nm   conf 0.32
+  ✗ \lambda_{BG}=1.127\mu m                  got \lambda_{3G}}=1.127\mu_m   conf 0.39
+  ✓ \lambda_{2}=1.3                          got \lambda_{2}=1.3   conf 0.62
+  ✗ P=(800)(0.173)(0.01)=1.384W              got P=(800)(0.173)(0.01)=l.384W   conf 0.42
+  ✗ \frac{1.384}{8}=0.173=17.3\%             got \frac{338}14}=0.173=17.3^{8\%   conf 0.35
+  ✗ \frac{P_{th}}{A}=S\int_{\lambda_{1}}^{\lambda_{BG}}(1-\frac{\lambda}{\lambda_{BG}})d\lambda\Rightarrow\frac{P_{th}}{A}=S[\frac{(\lambda_{BG}-\lambda_{1})^{2}}{2\lambda_{BG}}] got \frac{}{}=\int_{}{}{}_\vdash_{}{}d)\frac{}{}=[\frac{\frac{}{_{}^{}^{2}]   conf 0.12
+  ✗ \frac{P_{th}}{A}=(800)[\frac{(1.127-0.3)^{2}}{2(1.127)}]=242.7Wm^{-2} got \frac{}{n}=(80)[\frac{}{}{1{_}{2_{}{}^{2}]=242.7W\omega^{-2}   conf 0.19
+  ✗ P_{th}=(242.7)(0.01)=2.427W              got P_{Th}=(242.7)(0.01)=2.427W   conf 0.88
+  ✗ \frac{P_{th}}{P}=\frac{2.43}{8}=0.304=30.4\% got \frac{}{}}{4+}=\frac{2{2}{43}=0.104=30.4\%   conf 0.18
+  ✗ f(Hz)=c/\lambda\Rightarrow3E8/550E-9\Rightarrow5.4545E14 got f_{HZ)}=C_{H}\Rightarrow{_E}\%_{55oE}-9}\Rightarrow5.4545_{E14}   conf 0.25
+  ✗ 545.45THz                                got 545.4\hbar THz   conf 0.49
+  ✗ E=1240/L(nm)\Rightarrow                  got EF=\frac12c}\%0}L(nm)}\rightarrow?   conf 0.34
+  ✗ 1240/1000\Rightarrow1.24eV               got 12\%_{1000\Rightarrow1.24eV   conf 0.74
+  ✗ \lambda=c/f\Rightarrow3E8/150E12\Rightarrow2E-6\Rightarrow2\mu m got \lambda=\frac{6/f\Rightarrow\frac{IE\%}_{iIOE=12}\Rightarrow2\kappa-62\mu{m}   conf 0.28
+
+Fold 1 (formulas it never saw): 82.1% of 56 practice formulas exactly right, token errors 7.4%
+  ✓ 10^{6}                                   got 10^{6}   conf 0.90
+  ✗ a_{1}                                    got {_,   conf 0.63
+  ✓ 2x                                       got 2x   conf 0.98
+  ✓ \pi r                                    got \pi r   conf 0.99
+  ✓ e^{x}                                    got e^{x}   conf 0.85
+  ✓ dx                                       got dx   conf 1.00
+  ✗ a_{1}                                    got a_1}   conf 0.72
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 0.73
+  ✗ a_{1}                                    got a,   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 0.98
+  ✓ e^{x}                                    got e^{x}   conf 0.95
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 0.97
+  ✗ x\le 5                                   got x\subseteq5   conf 0.67
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ x^{2}+1                                  got x^{2}+1   conf 1.00
+  ✓ x\le 5                                   got x\leq5   conf 0.92
+  ✗ 2\pi f                                   got Z\pi f   conf 0.83
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 0.83
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 0.93
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 1.00
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.99
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 0.54
+  ✓ n_{p0}-J_{s}+\frac{2\pi}{k_{b}T}         got n_{p0}-J_{s}+\frac{2\pi}{k_{b}T}   conf 0.83
+  ✓ \sqrt{2}+1                               got \sqrt{2}+1   conf 1.00
+  ✓ \frac{1}{2}                              got \frac{1}{2}   conf 0.73
+  ✗ \sum_{n=1}^{N}\frac{1}{n^{2}}            got \sum_{n=1^{N}\frac{}{n{2}}   conf 0.60
+  ✗ \theta                                   got \Theta   conf 0.92
+  ✓ x                                        got x   conf 0.67
+  ✓ \infty                                   got \infty   conf 1.00
+  ✓ =                                        got =   conf 1.00
+  ✓ \pi                                      got \pi   conf 0.93
+  ✓ y                                        got y   conf 1.00
+  ✓ \lambda                                  got \lambda   conf 1.00
+  ✓ \theta                                   got \theta   conf 0.98
+  ✓ 10^{6}                                   got 10^{6}   conf 0.85
+  ✓ e^{x}                                    got e^{x}   conf 0.92
+  ✓ 2x                                       got 2x   conf 1.00
+  ✗ a_{1}                                    got a,   conf 0.89
+  ✓ dx                                       got dx   conf 0.99
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✓ dx                                       got dx   conf 1.00
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ x^{2}+1                                  got x^{2}+1   conf 0.95
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.99
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 0.94
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 0.98
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 0.75
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.64
+  ✗ \theta=\phi+\psi                         got \theta=0+4   conf 0.97
+  ✗ P=\sigma AT^{4}                          got P=\sigma AJ^{4}   conf 0.71
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 1.00
+
+Fold 1 (homework notes it never saw): 28.0% of 161 homework lines exactly right, token errors 21.4%
+  ✗ \frac{1240eV\cdot\mu m}{2\mu m}\Rightarrow0.62eV got \frac{1240.\nu m}{2\mu mV\cdot\mu m}\Rightarrow0.62eV   conf 0.48
+  ✗ N_{neff}=1.012\times10^{16}-0.0012\times10^{16}=1\times10^{16}cm^{-3} got N_{neft}=1.012\times10^{16}-0.012\times10^16}=\times1^{16}cm^{-3}   conf 0.51
+  ✗ E_{F}-E_{V}=0.178eV                      got E_{f}-E_{v}=0.178eV   conf 0.74
+  ✗ W=\sqrt{\frac{2\epsilon_{s}}{e}(\frac{N_{D}+N_{A}}{N_{D}N_{A}})(V_{bi}+V_{r})} got \omega=\sqrt{\frac{2_{\epsilon s}(}(\frac{N}^{1+N_{d}^d}{N_NM_{N})(V_{si}}+U_{})}   conf 0.25
+  ✗ N_{A}=1.2\times10^{20}m^{-3}             got N_{d}=1.2\times10^{20}m^{-3}   conf 0.87
+  ✗ V_{bi}=1.1-0.178-0.321=0.601V            got V_{31}=1.1-0.178-0.321=0.601V   conf 0.52
+  ✗ \frac{x_{n}}{x_{p}}=\frac{N_{neff}}{N_{d}}\Rightarrow\frac{x_{n}}{x_{p}}=\frac{1\times10^{16}}{1.2\times10^{14}}\Rightarrow\frac{x_{n}}{x_{p}}=83.3 got \frac{\lambda}{\lambda_{P}=\frac{_{ae}{N{d}\frac{}{\lambda_{p}\frac1\times0{}{1\times}}\Rightarrow\frac{p}{p}}=83.3   conf 0.19
+  ✗ n=3.5                                    got n=3.9   conf 0.97
+  ✓ k=0.02                                   got k=0.02   conf 1.00
+  ✗ R=(\frac{1-n}{1+n})^{2}\Rightarrow R=(\frac{-2.5}{4.5})^{2}\Rightarrow R=0.350 got R=(\frac{1+n)}{1+n})^{2}\Rightarrow R=(\frac{-29}{4.9})^{2}\Rightarrow R=0.350   conf 0.50
+  ✗ P_{T}=(1-R)P_{inc}=(0.650)(1mW)=0.65mW   got P_{t}=(1-R)P_{ic}=(0.650)(1mW)=0.65mW   conf 0.27
+  ✓ k=0.02                                   got k=0.02   conf 0.98
+  ✗ \alpha=\frac{4\pi k}{\lambda}\Rightarrow\alpha=\frac{4\pi(0.02)}{640\times10^{-9}m}\Rightarrow\alpha=393\times10^{3}m^{-1}\Rightarrow0.393\mu m^{-1} got \alpha=\frac{4+k}{\lambda\Rightarrow\alpha\frac4(0\times^{}{\times}\Rightarrow=3\times0^{}m{-1}\Rightarrow0.393m^{-1}   conf 0.18
+  ✗ P_{(z)}=P_{T}e^{-\alpha z}\Rightarrow P_{(z)}=0.65mWe^{-(0.393\cdot2.5)}\Rightarrow P_{(z)}=0.243mW got P(z)}=P_{t}e^{-\alpha z}\Rightarrow P_{(z)}=0.65mWe^{-(0.332.5)}\Rightarrow P(z]=0.243mW   conf 0.37
+  ✗ P_{abs}=P_{T}-P_{(z)}\Rightarrow P_{abs}=0.65mW-0.243mW\Rightarrow P_{abs}=0.407mW got P_{ahs}=P_{t}-P(E)\Rightarrow P_{abs}=0.65mw-0243mv\Rightarrow P_{ays}=0.407mW   conf 0.23
+  ✗ R=\frac{0.213mA}{1mW}=0.213A/W           got R=\frac{0.21A}{mW}=0.213^{A}/w   conf 0.51
+  ✗ W=\sqrt{V_{bi}+V_{r}}                    got W=\sqrt{V_{bi}-V_{r}}   conf 0.86
+  ✗ \frac{W_{new}}{W_{old}}=\frac{\sqrt{2}}{\sqrt{0.5}}=2 got \frac{\omega_{}{}}{_{0d}}=\frac{2}}{\sqrt0.0}}=2   conf 0.35
+  ✓ W=2.5\mu m\Rightarrow5\mu m              got W=2.5\mu m\Rightarrow5\mu m   conf 0.99
+  ✗ 22\%GaAs                                 got 22\%GaA_{s}   conf 0.77
+  ✗ \Delta E_{g}=2.1eV-1.65eV=0.45eV         got DE_{g}=2.1eV-1.65eV=0.45eV   conf 0.45
+  ✓ E_{f_{n}}=-0.25eV                        got E_{f_{n}}=-0.25eV   conf 0.51
+  ✓ \Delta E_{c}=(0.5)(0.45)=0.225eV         got \Delta E_{c}=(0.5)(0.45)=0.225eV   conf 0.79
+  ✗ E_{f_{p}}=-2.1eV+0.25eV=-1.85eV          got E_{fp}=-2.1eV+0.25eV=-1.85eV   conf 0.67
+  ✗ V_{bi}=(-0.25)-(-1.85)=1.6eV             got v_{bi}=(-0.25)-(-1.85)=1.6eV   conf 0.60
+  ✓ \theta=sin^{-1}(\frac{1}{3.6})\Rightarrow\theta=16.13^{\circ} got \theta=sin^{-1}(\frac{1}{3.6})\Rightarrow\theta=16.13^{\circ}   conf 0.84
+  ✓ \Omega=\pi\theta^{2}\Rightarrow\Omega=\pi(0.281)^{2}\Rightarrow\Omega=0.249 got \Omega=\pi\theta^{2}\Rightarrow\Omega=\pi(0.281)^{2}\Rightarrow\Omega=0.249   conf 0.51
+  ✗ frac=\frac{0.249}{4\pi}=0.0198           got f_{rac}=\frac{0.2^{49}}{4_9}}=0.0198   conf 0.17
+  ✗ 1.98\%                                   got 1.9.8\%   conf 0.66
+  ✓ \frac{1240}{635}=1.953eV=3.129\times10^{-19}J got \frac{1240}{635}=1.953eV=3.129\times10^{-19}J   conf 0.69
+  ✗ \frac{0.170J/s}{3.129\times10^{-19}J}=543.4\times10^{15}s^{-1} got \frac{070s3}{3\times10193}}=543.4\times10^{15}s^{-1}   conf 0.37
+  ✗ N_{e}=\frac{0.350C/s}{1.602\times10^{-19}C}=2.185\times10^{18}s^{-1} got N_{e}=\frac{0.3s0.\times{1.00iac}}=2.185\times10^{18}s^{-1}   conf 0.42
+  ✗ \eta_{ext}=\frac{543.4\times10^{15}}{2.185\times10^{18}}=0.249\approx25\% got n_{eUHT}=\frac{5.4145}{2.88}=0.249\approx25\%   conf 0.39
+  ✗ \Delta E=\frac{(1240eV\cdot nm)(15nm)}{(635nm)^{2}}\Rightarrow46.13meV got \Delta E=\frac{(12(410)mmnm)}{(6m2)(5mm2)}\Rightarrow46.13meV   conf 0.42
+  ✗ k_{B}T=(8.617\times10^{-5})(292)=25.16meV got k_{3}T=(8.617\times10^{-5})(292)=25.16meV   conf 0.62
+  ✗ \frac{\Delta E}{k_{B}T}=\frac{46.13}{25.16}=1.83kT got \frac{\Delta kEF}{k5}=\frac{0.6.3}{2.16}=1.83kT   conf 0.25
+  ✗ I_{max}=0.97                             got E_{max}=0.97   conf 0.91
+  ✓ (0.97)(0.5)=0.485                        got (0.97)(0.5)=0.485   conf 0.56
+  ✗ |567nm-578nm|=11nm                       got |56Z_{nm}-578mm|=11nm   conf 0.58
+  ✗ \Delta E=\frac{1240}{567}-\frac{1240}{578}=41.62meV got \Delta E=\frac{1240}{567}-\frac{1208}{578}=41.62meV   conf 0.35
+  ✗ \frac{\Delta E}{k_{B}T}=\frac{41.62}{25.16}=1.65k_{B}T got \frac{\Delta T_{s}}{k_{}}=\frac{4.^62}{2.^{6}}=1.65k_{s}T   conf 0.32
+  ✗ \frac{1}{f}=\frac{1}{100}+\frac{1}{100}\Rightarrow\frac{1}{f}=\frac{1}{50}\Rightarrow f=50mm got \frac{1}{f}=\frac{0}^{0}+\frac{10}\Rightarrow{\Rightarrow}{}1}{1}\Rightarrow f=50mm   conf 0.25
+  ✗ \frac{1}{f}=(n-1)(\frac{1}{R_{1}}-\frac{1}{R_{2}})\Rightarrow\frac{1}{f}=0.3(\frac{1}{50})\Rightarrow\frac{1}{0.006} got \frac{1}{f}=n1)(\frac{1}{R},-\frac{n1}{2})\Rightarrow1}{f}=0.3(\frac{1{}{0}}\Rightarrow\frac{0}{1006}   conf 0.33
+  ✓ f=166.667mm                              got f=166.667mm   conf 1.00
+  ✓ \frac{1}{f}=(0.3)(-\frac{1}{50})\Rightarrow f=-166.667mm got \frac{1}{f}=(0.3)(-\frac{1}{50})\Rightarrow f=-166.667mm   conf 0.75
+  ✗ \frac{1}{166.667}=(0.3)(\frac{2}{R})\Rightarrow R=(0.3)(2)(166.667) got 16{61{67}667}=(0.3)(\frac{2{2}{2})\Rightarrow R=(0.3)(2)(166.667)   conf 0.40
+  ✗ R=100mm                                  got \mathbb R{R}=100mm   conf 0.55
+  ✗ \theta_{c}=sin^{-1}(\frac{n_{air}}{n})\Rightarrow\theta_{c}=sin^{-1}(\frac{1}{n}) got \theta_{c}=sin^{-1}(\frac{nair}{n})\Rightarrow\theta_{c}=sn^{-1}(\frac{1}{n})   conf 0.39
+  ✓ \Rightarrow sin(\frac{1}{n})=\frac{1}{n} got \Rightarrow sin(\frac{1}{n})=\frac{1}{n}   conf 0.51
+  ✗ \Omega_{c}=2\pi(1-cos\theta_{c})\Rightarrow2\pi(\frac{1}{2}\theta_{c}^{2})=\pi\theta_{c}^{2} got \Omega=2\pi(1-cos\theta_{c})\Rightarrow2\pi(\frac{1}{2\theta_{c}^{2})=\pi\theta_{c}^{2}   conf 0.58
+  ✗ \Omega_{c}=\frac{\pi}{n^{2}}             got \Omega=\frac{l_l/2}{n{2}}   conf 0.53
+  ✗ \frac{\Omega_{c}}{4\pi}=\frac{1}{4n^{2}} got \frac{\delta}{1\pi}=\frac{1}{4n}   conf 0.64
+  ✗ T=\frac{4n}{(n+1)^{2}}                   got T=\frac{4ln}}{(n^{2}}   conf 0.52
+  ✗ \eta_{ext}=(\frac{4n}{(n+1)^{2}})(\frac{1}{4n^{2}})\Rightarrow\eta_{ext}=\frac{1}{n(n+1)^{2}} got n_{ex1}=(\frac{(ln2}}{n^{2}})(\frac{1}4n^{2}})\Rightarrow n_{eat}=\frac{n}{(n^1+1)^{2}}   conf 0.46
+  ✗ \eta_{ext}=\frac{1}{n(n+1)^{2}}=\frac{1}{3.5(3.5+1)^{2}}=0.0141\Rightarrow1.41\% got n_{exT}=\frac{1}{n(+1)^{2}}=\frac{1}3.5(3.5+1)^{2}}=0.0141\Rightarrow1.41\%   conf 0.37
+  ✓ \lambda=300\mu m                         got \lambda=300\mu m   conf 1.00
+  ✓ n_{g}=3.4                                got n_{g}=3.4   conf 1.00
+  ✓ \alpha_{i}=40cm^{-1}                     got \alpha_{i}=40cm^{-1}   conf 0.94
+  ✓ n=3.3                                    got n=3.3   conf 1.00
+  ✓ \tau=2ns                                 got \tau=2ns   conf 0.97
+  ✓ G=G_{N}(N-N_{0})                         got G=G_{N}(N-N_{0})   conf 0.99
+  ✗ \frac{\alpha_{i}}{G_{n}}+N_{0}=N_{th}\Rightarrow\frac{40cm^{-1}}{8E3s^{-1}}+1.2E8 got \frac{\alpha_{i}}{G{n}}+N_{0}=N_{Tin}\Rightarrow\frac{40.0a-1}{8EFE{-1}+1.2E8   conf 0.24
+  ✗ N_{th}=1.20000005E8                      got N_{Th}=1.20000005E8   conf 0.51
+  ✓ C(\alpha_{i}+\alpha_{m})                 got C(\alpha_{i}+\alpha_{m})   conf 0.85
+  ✗ \alpha_{m}=\frac{1}{L}ln(\frac{1}{R_{1}R_{2}}) got \alpha_{m}=\frac{1}{C}ln(\frac{1}{R}{1}R_{2}})   conf 0.44
+  ✓ R_{1}=R_{2}=0.32                         got R_{1}=R_{2}=0.32   conf 0.55
+  ✗ \alpha_{m}=\frac{1}{3E-4}ln(\frac{1}{(0.32)^{2}})=7596m^{-1} got \alpha_{m}=\frac{1}-4}{E4}ln(\frac{1}{0.32)^{2}})=1596m^{-1}   conf 0.43
+  ✓ 3.4                                      got 3.4   conf 1.00
+  ✗ c)G_{th}=\alpha_{i}+\alpha_{m}           got c)G_{+h}=\alpha_{i}+\alpha_{m}   conf 0.85
+  ✗ \Rightarrow G_{th}=40cm^{-1}+75.96cm^{-1} got \Rightarrow G_{th}=40cm^{-1}}+75.96cm^{-1}   conf 0.62
+  ✗ G_{th}=115.96cm^{-1}                     got G_{th}=113.96cm^{-1}   conf 0.50
+  ✓ d)I=2I_{th}                              got d)I=2I_{th}   conf 0.52
+  ✗ E=h\nu=\frac{hc}{\lambda}=\frac{(6.626E-34)(3E8)}{1.3E-6}=152.9E-21J got E=h\gamma=\frac{h{c}{\lambda}=\frac{(6.626E38)}{3E63E}}=152.9E-21J   conf 0.35
+  ✗ \frac{h\nu}{q}=\frac{152.9E-21}{1.6E-19}=0.9557V got \frac{h\nu}{q}=\frac{15.25E21}{1.-9}}=0.9557V   conf 0.29
+  ✗ \eta_{d}=\frac{\alpha_{m}}{\alpha_{m}+\alpha_{i}}=\frac{75.96}{75.96+40}=0.655 got n_{d}=\frac{\alpha}{\alpha}_{n+\alpha_{i}}=\frac{2725.6{7.56+40}=0.653   conf 0.50
+  ✗ \frac{0.655}{2}=0.328                    got \frac{0655}{2}=0.328   conf 0.58
+  ✗ P_{OUT}=\eta_{d}(I-I_{th})\frac{h\nu}{q}=(0.328)(2I_{th}-I_{th})0.9557 got P_{OUT}=n_{d}(I-I_{th})\frac{n}{q}-(0.328)(2I_{Hh}-I_{THh})0.9552   conf 0.33
+  ✗ P_{OUT}=0.3135I_{th}                     got P_{0U-}-0.3135I_{+n}   conf 0.46
+  ✗ e)                                       got ej   conf 0.79
+  ✓ R(\lambda)                               got R(\lambda)   conf 0.99
+  ✗ \frac{\eta\cdot q}{hc}\lambda=\frac{(0.8)(1.602E-19)\lambda}{(6.626E-34)(3E8)}=644.7E3\lambda got \frac{nq}{nc}\lambda=\frac{(0.68)2}(61-6^0304^4)}(43^38(8)}=644.7E3\lambda   conf 0.33
+  ✓ R(\lambda)\propto\lambda                 got R(\lambda)\propto\lambda   conf 0.98
+  ✗ i_{shot}=\sqrt{2qIB}                     got i_{ShoT}}=\sqrt{2qIB}   conf 0.38
+  ✗ I_{avg}=R\cdot P_{0}=(0.9)(5E-6)=4.5E-6A got I_{ag}=R\cdot1\%{}=(0.9)(5E-6)=4.5E-6A   conf 0.47
+  ✗ I_{total}=I_{avg}+I_{D}=4.5E-6+0.01E-6=4.51E-6A got I_{Total}=I_{cag}+I_{D}=4.5E-6+0.01E-6=4.51E-6A   conf 0.47
+  ✗ i_{shot}=\sqrt{2(1.602E-19)(4.51E-6)(5E6)}=\sqrt{7.23E-18} got i_{sbOUT}=\sqrt{2(1.602E-19)}{(4.51E-6)(5E6)}=\sqrt{2.23E-18}   conf 0.33
+  ✗ i_{shot}=2.69E-9A                        got l_{shoT}=2.69E-9A   conf 0.71
+  ✗ i_{T}=\sqrt{\frac{4kTB}{R_{L}}}=\sqrt{\frac{4(1.38E-23)(300)(5E6)}{1E4}}=\sqrt{8.28E-18} got i_{1}=\sqrt{\frac{4.1\pi B}{4R2L}}={\sqrt{4(1.38EE433(300)(5E-6)}}=\sqrt{8.28E-18}   conf 0.30
+  ✓ i_{T}=2.88E-9A                           got i_{T}=2.88E-9A   conf 0.90
+  ✗ B)P(t)=P_{0}[1+0.5cos(\omega_{m}t)]      got B)P(t)=I_{0}[1+0.5cos(\omega_{n}t)]   conf 0.55
+  ✗ P(t)_{AC}=0.5P_{0}=2.5\mu W              got P(t)_{AC}=0.5P_{0}=2.5\mu\omega   conf 0.56
+  ✗ i_{noise}=\sqrt{i_{shot}^{2}+i_{T}^{2}}=\sqrt{(2.69E-9)^{2}+(2.88E-9)^{2}} got i_{noit}=\sqrt{i_{ht}^{2}+ir}^{2}}=\sqrt(2.65E-9)^{2}+r(2.88E-9)^{2}}   conf 0.49
+  ✓ i_{noise}=3.94E-9A                       got i_{noise}=3.94E-9A   conf 0.56
+  ✗ SNR=\frac{Rms}{i_{noise}}=               got SNR=\frac{12.ms}}{lnoie}}=   conf 0.31
+  ✗ \frac{1.59\mu A}{3.94E-9A}=403.6         got \frac{1.4\mu A}33.9A}=403.6   conf 0.40
+  ✗ c)\sqrt{2qIB}=\sqrt{\frac{4kTB}{R_{L}}}  got c)\sqrt{2qIB}=\sqrt{\frac{4TB}{RL}}   conf 0.53
+  ✗ I=\frac{2kT}{R_{L}q}=\frac{(2)(1.38E-23)(300)}{(10^{4})(1.602E-19)}= got I=\frac{2^kT}{R4q}=\frac{(2)((103860^0{23}(1E^19})^{300)}=   conf 0.36
+  ✗ \frac{8.28E-21}{1.602E-15}               got \frac{828E^2}1E-E^{1-15}   conf 0.47
+  ✓ I=5.169E-6A                              got I=5.169E-6A   conf 0.96
+  ✗ P=\frac{I}{R}=\frac{5.169E-6}{0.9}=5.743E-6=5.743\mu W got P=\frac{T}{R}=\frac{5.69E-6}{0.9}=5.743E-6=5.743\mu W   conf 0.49
+  ✗ T_{r}=\frac{0.35}{B}                     got T_{r}=\frac{0.35}{1B}   conf 0.70
+  ✗ 70mHz=\frac{0.35}{70E6}=5ns              got Z0.mHz=\frac{0.7\frac{3s}{0-6}=5ns   conf 0.51
+  ✗ T_{r_{total}}=\sqrt{5^{2}+2.92^{2}+3.5^{2}+2.5^{2}}=\sqrt{52.03} got T_{r_{utal}}=\sqrt{5^{2}+2.52^{2}+3.5^{2}}12.5^{2}}=\sqrt{52.03}   conf 0.32
+  ✓ =7.21ns                                  got =7.21ns   conf 1.00
+  ✗ B=\frac{0.35}{7.21E-9}=48.5MHz           got B=\frac{0.35}{7.21F-9}=48.5MHz   conf 0.62
+  ✗ \beta(\omega)=\frac{n(\omega)\omega}{c}  got \beta(\omega)=\frac{n(\omega)}{C}   conf 0.43
+  ✓ \beta_{1}=\frac{d\beta}{d\omega}         got \beta_{1}=\frac{d\beta}{d\omega}   conf 0.88
+  ✗ \beta_{2}=\frac{d\beta_{1}}{d\omega}     got \beta_{2}=\frac{d\beta_\beta_{}}{d\omega\beta}   conf 0.51
+  ✗ \beta_{1}=\frac{d}{d\omega}(\frac{n(\omega)\omega}{c})=(\frac{1}{c})\frac{d}{d\omega}(n(\omega)\omega) got \beta_{1}=\frac{d_}{d\omega}(\frac{n(\omega}{c})=(\frac{1}{c})d_{\omega}(n(\omega)\omega)   conf 0.46
+  ✗ \beta_{2}=\frac{d}{d\omega}(\frac{1}{c}(n(\omega)+\omega\frac{dn}{d\omega}))=\frac{1}{c}(\frac{dn}{d\omega}+\frac{dn}{d\omega}+\omega\frac{d^{2}n}{d\omega^{2}}) got \beta_{2}=\frac{d}{d\omega}(\frac{}{}(n(\omega)+\omega{d^}{d{\omega})=\frac{1}c}\frac{d^}{}+{d}{}+\frac{d^{2}{^{}})   conf 0.27
+  ✓ \omega=2\pi c\lambda^{-1}                got \omega=2\pi c\lambda^{-1}   conf 0.79
+  ✗ \frac{d\omega}{d\lambda}=-2\pi c\lambda^{-2} got \frac{d\lambda}{d\lambda}=-2\pi c\lambda^{-2}   conf 0.46
+  ✗ D=\frac{d\beta_{1}}{d\lambda}=\frac{d\beta_{1}}{d\omega}\cdot\frac{d\omega}{d\lambda}=\beta_{2}\cdot(-2\pi c\lambda^{-2}) got D=\frac{d\beta_{}{}}{d}}=\frac{d_{}{d}}\cdot\frac{d_{\omega}{d\lambda}}=\beta_{2}\cdot(-2\pi ci\lambda^{-2})   conf 0.42
+  ✓ 0                                        got 0   conf 0.97
+  ✗ 1                                        got l   conf 0.91
+  ✓ 2                                        got 2   conf 1.00
+  ✓ 3                                        got 3   conf 1.00
+  ✓ 4                                        got 4   conf 1.00
+  ✗ 5                                        got \sigma   conf 0.80
+  ✗ 6                                        got G   conf 1.00
+  ✓ 3eV=2\times10^{9}m^{-1}                  got 3eV=2\times10^{9}m^{-1}   conf 0.51
+  ✓ BG=1.5eV                                 got BG=1.5eV   conf 0.99
+  ✗ \frac{\hbar^{2}k^{2}}{2m_{e}}=3eV-1.5eV  got \frac{h^{2}}{2me}}=3eV-1.5eV   conf 0.46
+  ✗ \frac{(\frac{6.626\times10^{-34}}{2\pi})^{2}(2\times10^{9})^{2}}{2(2.4\times10^{-19})}=m_{e}^{*} got \frac{(62)^0^{2^2})2(+(101^{})^{}{(1+^+{+}}=me^{*}   conf 0.16
+  ✓ 1.5eV=2.403\times10^{-19}J               got 1.5eV=2.403\times10^{-19}J   conf 0.93
+  ✗ \frac{44.5\times10^{-51}}{480.6\times10^{-21}}=m_{e}^{*}\Rightarrow m_{e}^{*}=92.6\times10^{-33}kg got \frac{450-13}410\times^10^{21}=m^{e}^{e}\Rightarrow m_{e}^{a}=92.6\times10^{-33}ks   conf 0.30
+  ✗ \frac{-\hbar^{2}k^{2}}{2m_{h}^{*}}=E     got \frac{-\hbar2tlc^{^{2}{2m^n}}=E   conf 0.26
+  ✓ -2.3eV=5.55\times10^{9}m^{-1}            got -2.3eV=5.55\times10^{9}m^{-1}   conf 0.61
+  ✓ -2.3eV=-3.69\times10^{-19}J              got -2.3eV=-3.69\times10^{-19}J   conf 0.55
+  ✗ -\frac{(\frac{6.626\times10^{-34}}{2\pi})^{2}(5.55\times10^{9})^{2}}{2(3.69\times10^{-19})}=m_{h}^{*}\Rightarrow-\frac{342.6\times10^{-51}}{738\times10^{-21}}=464\times10^{-33}kg got -{(6.62^20\times^{}(2}(}30}{}\times10^}^{2}}=m^{}\Rightarrow-\frac{3.46.9}3\times0\times0^{25}=464610^{-3k}   conf 0.20
+  ✗ \frac{464\times10^{-33}}{9.1\times10^{-31}}=0.51m_{0} got \frac{4.6443}{4.03-33}}=0.51m_{0}   conf 0.55
+  ✓ T=300K                                   got T=300K   conf 0.53
+  ✗ N_{c}=2(\frac{2\pi m_{e}^{*}kT}{h^{2}})^{3/2}\Rightarrow N_{c}=2(\frac{2\pi(92.6\times10^{-33})(1.381\times10^{-23})(300K)}{(6.626\times10^{-34})^{2}})^{3/2} got N_{c}=2(\frac{2\pi}{kT}{2}{2}\Rightarrow_{c}2\frac{20)10)}()(10)0}{}8\times0^{23}(30)^{3/2}   conf 0.14
+  ✗ N_{c}=814\times10^{23}m^{-3}             got N_{c}=8.14\times10^{23}m^{-3}   conf 0.81
+  ✓ E_{c}-E_{v}=E_{g}=1.5eV=2.403\times10^{-19}J got E_{c}-E_{v}=E_{g}=1.5eV=2.403\times10^{-19}J   conf 0.79
+  ✗ n_{0}p_{0}=(8.14\times10^{23})(9.13\times10^{24})exp[\frac{-2.403\times10^{-19}}{(1.381\times10^{-23})(300)}] got n_{0}8_{0}=(8.14\times10^{23})(9.13\times10^{24})exp[\frac{(240403{(1\times(100{03130^{m0)}]   conf 0.16
+  ✓ a=5.43\times10^{-10}m                    got a=5.43\times10^{-10}m   conf 0.67
+  ✗ k=0.1                                    got I\leq=0.1   conf 0.79
+  ✗ \alpha=\frac{(0.1)(4\pi)}{805\times10^{-9}}\Rightarrow\frac{1.26}{805\times10^{-9}} got \alpha=\frac{(0)(1(1T_T9}{80^19}}\Rightarrow\frac{1209}{80\times10^{-9}}   conf 0.38
+  ✓ \alpha=1.56\mu m^{-1}                    got \alpha=1.56\mu m^{-1}   conf 0.59
+  ✗ 1/\alpha=0.641\mu m                      got 1\alpha}=0.641\mu m   conf 0.71
+  ✓ 1)                                       got 1)   conf 0.85
+  ✗ E_{1}(t)=A(t)e^{i\omega_{0}t}            got E_{1}(t)=H(t)e^{l\omega_{0}t}   conf 0.42
+  ✗ E_{2}(t,\tau)=A(t-\tau)e^{i\omega_{0}(t-\tau)} got E_{2}(t,\tau)=H(t-\tau)e^{i\omega_{0}(t-t)}   conf 0.65
+  ✗ E_{TOT}(t,\tau)=E_{1}(t)+E_{2}(t,\tau)   got E_{TOT}(t,t)=E_{1}(t)+E_{2}(t,t)   conf 0.52
+  ✗ E_{2\omega}(t,\tau)\propto(E_{TOT}(t,\tau))^{2} got E_{2\omega}(t,t)\propto(E_{\tau_{0T}}(t,t))^{2}   conf 0.74
+  ✗ I_{2\omega}(t,\tau)\propto[E_{2\omega}(t,\tau)]^{2} got I_{2\omega}(t,t)\propto[E_{2\omega}(t,t)]^{2}   conf 0.51
+  ✗ I_{2\omega}(t,\tau)\propto[E_{TOT}(t,\tau)]^{4} got I_{2\nu}(t,t)\propto[E_{T_{0UT}}(t,t)]^{4}   conf 0.36
+  ✗ S(\tau)\propto\int_{-\infty}^{\infty}|E_{TOT}(t,\tau)|^{4}dt got S(t)^{\infty-\infty}\int^{\infty}|E_{faT}(t,t)|^{4}dt   conf 0.30
+  ✗ S(\tau)\propto\int_{-\infty}^{\infty}|E_{1}(t)+E_{2}(t-\tau)|^{4}dt got S(t)\propto_{-\infty}^{\infty}|E_{1}(t)+E_{2}(t-t)|^{4}dt   conf 0.71
+  ✗ S_{peak}\propto16\int_{-\infty}^{\infty}|E(t)|^{4}dt got s_{peak}\propto1b_{-\infty}\int^{\infty}|E(t)|^{4}dt   conf 0.43
+  ✗ S_{bg}\propto\int_{-\infty}^{\infty}|E(t)|^{4}dt+\int_{-\infty}^{\infty}|E(t-\tau)|^{4}dt got \int_{bg}\int_{-\infty}\int}^{\infty}|E(t)|^{2}dt^{}^{-\infty}^{\infty}|E(t-t)|^{4}dt   conf 0.43
+  ✗ S_{bg}\propto2\int_{-\infty}^{\infty}|E(t)|^{4}dt got S_{b_{s}}\propto2\int_{-\infty}^{\infty}|E(t)|^{4}dt   conf 0.48
+  ✓ 8                                        got 8   conf 1.00
+  ✗ \int(\frac{1}{\sqrt{\tau_{p}}})(\frac{1}{\sqrt{\tau_{p}}})e^{i2\pi\nu t}dt got S(\frac{1}{\sqrt t_{p}})(\frac{1}{t_{p}})e^{i2\pi\nu t}dt   conf 0.60
+  ✗ X(t,\nu)=\frac{1}{\tau_{p}}\int e^{i2\pi\nu t}dt got X(t,\nu)=\frac{1}{i{p}}\int e^{i2\pi\nu t}dt   conf 0.51
+  ✗ t_{p}-|\tau|                             got t_{p}-|t|   conf 0.91
+  ✗ X(t,\nu)=\frac{t_{p}-|\tau|}{t_{p}}\cdot\frac{sin(\pi\nu t_{p}-|\tau|)}{\pi\nu t_{p}(t_{p}-|\tau|)} got \chi(t,\nu)=\frac{t_{p}t-t)}{t{p}\frac{sin(t)^ttl)}{\pi_{0}t_{}t1(1{0|^{p)}}   conf 0.19
+  ✗ \sqrt{\frac{D_{n}}{\frac{\tau_{n_{0}}}{25}}}=5\sqrt{\frac{D_{n}}{\tau_{n_{0}}}} got \sqrt{\frac{r{2}n_{}}{2}}}=5\sqrt{\frac{D{_}_0}{2}}}   conf 0.27
+  ✗ L_{n}=\sqrt{D_{n}\tau_{n_{0}}}           got L_{n}=\sqrt{D_{n}t_{n}}}   conf 0.72
+  ✗ \Phi_{light}\propto L_{n}                got \Phi_{ligbT}\propto L_{n}   conf 0.37
+
+Fold 2 (formulas it never saw): 73.7% of 57 practice formulas exactly right, token errors 5.9%
+  ✗ 3y                                       got 2y   conf 0.87
+  ✓ x^{2}                                    got x^{2}   conf 1.00
+  ✗ 3y                                       got 3_{\gamma}   conf 0.86
+  ✗ x^{2}                                    got x^2}   conf 0.72
+  ✓ 3y                                       got 3y   conf 0.65
+  ✗ n_{p0}-J_{s}                             got n_{p0o}-J_{s}   conf 0.52
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 1.00
+  ✓ 2x+3y                                    got 2x+3y   conf 1.00
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.79
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.99
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}-J_{s}   conf 0.61
+  ✓ x-y                                      got x-y   conf 0.99
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.63
+  ✓ y=mx+b                                   got y=mx+b   conf 0.99
+  ✓ F=ma                                     got F=ma   conf 1.00
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.92
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✗ \alpha+\beta=\gamma                      got \alpha+\beta=r   conf 0.51
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.83
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.93
+  ✓ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dT}=1.2\times10^{-5}   conf 0.61
+  ✓ \int_{0}^{1}xdx                          got \int_{0}^{1}xdx   conf 1.00
+  ✓ \frac{a+b}{c-d}                          got \frac{a+b}{c-d}   conf 0.99
+  ✓ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dT}=1.2\times10^{-5}   conf 0.78
+  ✓ +                                        got +   conf 1.00
+  ✓ \alpha                                   got \alpha   conf 0.83
+  ✓ 2                                        got 2   conf 1.00
+  ✓ \alpha                                   got \alpha   conf 0.97
+  ✓ x^{2}                                    got x^{2}   conf 0.52
+  ✗ 3y                                       got 3_{y   conf 0.58
+  ✓ x^{2}                                    got x^{2}   conf 0.98
+  ✓ x^{2}                                    got x^{2}   conf 0.51
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}}-J_{s}   conf 0.70
+  ✓ 2x+3y                                    got 2x+3y   conf 0.98
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.96
+  ✗ x-y                                      got -x   conf 0.90
+  ✗ n_{p0}-J_{s}                             got n_{p_{0}}-J_{s}   conf 0.54
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 1.00
+  ✓ F=ma                                     got F=ma   conf 0.51
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.99
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.97
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.86
+  ✗ y=mx+b                                   got x=mx+b   conf 0.83
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 0.73
+  ✓ F=ma                                     got F=ma   conf 0.72
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.67
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 0.88
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.71
+  ✓ F=ma                                     got F=ma   conf 0.52
+  ✗ \lambda\nu=c                             got \lambda v=c   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 1.00
+  ✓ y=mx+b                                   got y=mx+b   conf 0.83
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.97
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.88
+
+Fold 2 (homework notes it never saw): 26.9% of 264 homework lines exactly right, token errors 22.0%
+  ✗ E(t)=E_{0}exp[-(1-ia)(\frac{t}{\tau_{s}})^{2}] got E(t)=E_{0}exp[-(1-ia)(\frac{-\tau}{\tau_{s}})]^{2}   conf 0.48
+  ✗ exp[\frac{-\tau_{s}^{2}\omega^{2}}{4(1+ia)}]\Rightarrow exp[\frac{-\tau_{s}^{2}\omega^{2}}{4(1+a^{2})}]exp[\frac{-ia\tau_{s}^{2}\omega^{2}}{4(1+a^{2})}] got exp[\frac{\pi_{m_{2}{}{_(+Te_{a}}]\Rightarrow exp[\frac{-\pi_{2m2}{4\pi_^{2}}]exp[\frac{-\pi sm2}{4|4|_{2}}]   conf 0.20
+  ✓ E_{OUT}(\omega)=E_{in}(\omega)H(\omega)=cexp[-\beta\omega^{2}] got E_{OUT}(\omega)=E_{in}(\omega)H(\omega)=cexp[-\beta\omega^{2}]   conf 0.58
+  ✗ E_{OUT}(\omega)=Cexp[-(\frac{\tau_{g}^{2}\omega^{2}}{4(1+a^{2})}+\frac{\omega^{2}}{F^{2}})-(\frac{ia\tau_{g}^{2}\omega^{2}}{4(1+a^{2})})] got E_{OU\sigma}(\omega)=Cexp[-(\frac2\lambda_{s212}{2(1^{2}+\frac{_{2}^{2}})-(\frac{i4(\pi2}}{1(\tau\pi T_{a{2^{2}})]   conf 0.26
+  ✗ A_{real}                                 got A_{\dot{r}eal}   conf 0.62
+  ✓ A_{i}                                    got A_{i}   conf 0.95
+  ✗ C=\frac{E_{0}\sqrt{\pi}\tau_{s}}{\sqrt{1+ia}} got C=\frac{E\sqrt\tau01\tau_{}{1+}{\pi_{a}}   conf 0.26
+  ✗ F^{-1}[e^{-\beta\omega^{2}}]=\sqrt{\frac{\pi}{\beta}}exp[-\frac{t^{2}}{4\beta}] got J^{-1}[e^{-\beta\omega^{2}}]=\sqrt{\frac{\pi}{\beta}}exp[-\frac{4^2}{\beta^{\beta}}]   conf 0.42
+  ✗ \beta=A_{real}-iA_{i}                    got \beta=A_{recl}-iA_{i}   conf 0.48
+  ✗ \frac{1}{4\beta}=\frac{1}{4(A_{real}-iA_{i})}=\frac{A_{real}-iA_{i}}{4(A_{real}^{2}-A_{i}^{2})}\Rightarrow\frac{A_{real}}{4|A|^{2}}+\frac{iA_{i}}{4|A|^{2}} got \frac{1}{\beta}=\frac{1}{4(A{r_{}}{1-iA_{i})}=\frac{1}{A\pi_{n}-A{A{}t^{2}\Rightarrow\frac{\pi}{A}{}_{2}}\frac{1}{4}_{2}}   conf 0.17
+  ✗ E_{OUT}(t)=C^{\prime}exp[\frac{-A_{real}t^{2}}{4|A|^{2}}]exp[\frac{-iA_{i}t^{2}}{4|A|^{2}}] got E_{OUT}(t)=C^{1}exp[\frac{-A\pi|}|t_{2}}{\pi_{2}}]exp[\frac{r_in\pi}t_{|}}{|_|}t_{2}}]   conf 0.25
+  ✗ I_{OUT}(t)=|E_{OUT}(t)|^{2}=|C^{\prime}|^{2}exp[\frac{-A_{real}t^{2}}{2|A|^{2}}] got I_{OUT}(t)=|E_{OT}(t)|^{2}=|C^{\prime}|^{2}exp[\frac{-A-e1}{2}}{2N_^{2^{2}}]   conf 0.23
+  ✗ \alpha=\frac{A_{real}}{2|A|^{2}}         got \alpha=\frac{A_{r1}{}}{2}A^{2}}   conf 0.31
+  ✗ \Delta t_{OUT}=2\sqrt{\frac{ln2}{\alpha}}=2\sqrt{\frac{2ln(2)|A|^{2}}{A_{real}}} got \Delta\epsilon_{tOUT}=2\sqrt{\frac{1n2}{1^{\alpha}}=2\sqrt{\frac{2n(|A_{2}}{A_{|}|A|^{2}}   conf 0.29
+  ✗ \Delta t_{OUT}^{2}=8ln2\frac{|A|^{2}}{A_{real}}\Rightarrow8ln2(\frac{A_{real}^{2}+A_{i}^{2}}{A_{real}}) got \Delta\tau_{0T}^{2}=8ln2\frac{R_{2}}{A_{1}}\Rightarrow8ln(\frac{n}-r{n}^{2}A{A}A_{}At^{2}})   conf 0.27
+  ✗ A_{real}=\frac{\tau_{s}^{2}}{4(1+a^{2})}+\frac{1}{F^{2}} got A_{real}=\frac{4_3s52}{4+1^{2})}+\frac{1}{2}}   conf 0.35
+  ✓ A_{i}=                                   got A_{i}=   conf 0.83
+  ✗ \frac{a\tau_{s}^{2}}{4(1+a^{2})}         got \frac{4a_{\tau}2^{2}{4(^{2})}   conf 0.33
+  ✗ R=\frac{\tau_{s}^{2}}{4(1+a^{2})}        got R=\frac{3\pi_{5+2}{4+1^{2})}   conf 0.34
+  ✗ S=\frac{1}{F^{2}}                        got S=\frac{1}{2}}   conf 0.99
+  ✗ \Delta t_{OUT}^{2}=8ln2[(R+S)+\frac{(aR)^{2}}{(R+S)}] got \Delta\epsilon_{ot}^{2}=8ln2[(R+s)+\frac{(a(aR2})}{(R_{S})}]   conf 0.51
+  ✗ g(S)=(R+S)+\frac{(aR)^{2}}{(R+S)}\Rightarrow\frac{dg}{dS}=1-\frac{(aR)^{2}}{(R+S)^{2}} got g(s)=(R+s)+\frac{(aR)}{(R+S})}\Rightarrow\frac{d){R}{ds}1-\frac{(aR)}{(Rs^{s2}}   conf 0.33
+  ✗ (aR)^{2}=(R+S)^{2}\Rightarrow aR=R+S     got (aR)^{2}=(R+s)^{2}\Rightarrow aR=R+S   conf 0.51
+  ✗ S=(a-1)R\Rightarrow\frac{1}{F^{2}}=(a-1)\frac{\tau_{s}^{2}}{4(1+a^{2})} got s=(a-1)R\Rightarrow\frac{1I}{_{2}=(a-1)\frac{1\lambda)(52)}{41n^{2})}   conf 0.31
+  ✗ F=\sqrt{\frac{4(1+a^{2})}{(a-1)\tau_{s}^{2}}} got F=\sqrt{\frac{4(+)}{(95}}{\tau_{2}}}   conf 0.23
+  ✗ a\geq1                                   got q\geq1   conf 0.69
+  ✗ aR=R+S                                   got aR=R+s   conf 0.61
+  ✗ \Delta t_{OUT}^{2}=8ln2[aR+\frac{(aR)^{2}}{aR}]\Rightarrow16ln2aR got \Delta t_{ovt}^{2}=8ln2[aR+\frac{c(c)^{2}{aR}}]\Rightarrow16ln2aR   conf 0.39
+  ✗ \Delta t_{OUT}=4\sqrt{ln2aR}\Rightarrow4\sqrt{\frac{ln2a\tau_{s}^{2}}{4(1+a^{2})}} got \Delta t_{tOUT}=4\sqrt{ln\overline{2aR}\Rightarrow4\sqrt{\frac{1n{2}{2}{1\pi n_{2\tau_^{2}}}   conf 0.27
+  ✗ \Delta\omega_{OUT}=\sqrt{\frac{2ln2}{aR}} got \Delta\omega_{oOUT}=\sqrt{\frac{2n}{a_{2}}   conf 0.44
+  ✗ \Delta t_{OUT}\Delta\omega_{OUT}=(4\sqrt{ln2aR})(\sqrt{\frac{2ln2}{aR}}) got \Delta\epsilon_{OUT}\Delta\omega_{OUt}=(4\sqrt{1ln\frac{2aR}})(\sqrt{\frac{2km2}{4m_{2}}})   conf 0.22
+  ✗ \Delta t_{OUT}\Delta\omega_{OUT}=4\sqrt{2}ln2= got \Delta\epsilon_{OUt}D\omega_{OUT}=4\sqrt{2}ln2=   conf 0.55
+  ✓ 3.92                                     got 3.92   conf 0.97
+  ✗ \frac{kT}{e}=25.85mV                     got \frac{T}{e}=25.85mV   conf 0.47
+  ✗ V_{bi}=\frac{kT}{e}ln\frac{N_{c}N_{d}}{n_{i}^{2}}\Rightarrow V_{bi}=(25.85mV)ln(\frac{10^{32}}{2.25\times10^{20}}) got V_{bi}=k/I_{e}ln\frac{N_i{2d}{n_{2}}\Rightarrow V_{bi}=(25.85n\nu)ln(\frac{1.2}{2.5}10^{2}})   conf 0.23
+  ✗ V_{bi}=(0.02585)(ln(4.44\times10^{11}))\Rightarrow V_{bi}=0.693V got V_{bi}=(0.02585)(ln(4.4\times10^{11})\Rightarrow V_{bi}=0.693V   conf 0.51
+  ✗ L_{n}=\sqrt{D_{n}\tau_{n}}\Rightarrow L_{n}=\sqrt{(25)(5\times10^{-7})}\Rightarrow L_{n}=35.4\mu m got L_{n}=\sqrt{D_{n}\tau_{n}}\Rightarrow4_{n}=\sqrt{(25)(5\times10^{-7})}\Rightarrow L_{n}=35.4\mu r   conf 0.56
+  ✗ L_{p}=\sqrt{D_{p}\tau_{p}}\Rightarrow L_{p}=\sqrt{(10)(5\times10^{-7})}\Rightarrow L_{p}=22.4\mu m got L_{p}=\sqrt{D_{p}\pi\tau_{p}}\Rightarrow4L_{p}=\sqrt{(10)(5\times10^{-7})^{}}\Rightarrow L_{p}=22.4\mu m   conf 0.39
+  ✗ n_{p0}=\frac{n_{i}^{2}}{N_{a}}=2.25\times10^{4}cm^{-3} got n_{p0}=\frac{n_{e2}}{N_{a}}=2.25\times10^{4}cm^{-3}   conf 0.32
+  ✗ \frac{eV_{a}}{kT}=\frac{25.8}{25.85}=0.998 got \frac{eVaq}{k1}=\frac{25E-8}{25.85}=0.998   conf 0.37
+  ✓ n_{p}(0)=(2.25\times10^{4})(1.713)(1)+(2.25\times10^{4})=6.1\times10^{4}cm^{-3} got n_{p}(0)=(2.25\times10^{4})(1.713)(1)+(2.25\times10^{4})=6.1\times10^{4}cm^{-3}   conf 0.61
+  ✓ n_{p}(0)=0                               got n_{p}(0)=0   conf 0.96
+  ✗ E_{c}-E_{F}=1.10-0.25=0.85eV             got E_{C}-E_{F}=1.10-0.25=0.85eV   conf 0.50
+  ✗ \phi_{s}=\chi+0.85=4.01+0.85=4.86eV      got \phi_{S}=\lambda+0.85=4.01+0.85=4.86eV   conf 0.53
+  ✗ \theta_{1}=sin^{-1}(\frac{n_{2}}{n_{1}}) got \theta_{1}=sin^{-1}(\frac{n_{2}}{n^{1}})   conf 0.68
+  ✗ \theta_{1}=48.75^{\circ}                 got \theta_{r}=48.75^{\circ}   conf 0.98
+  ✗ \theta_{1}=sin^{-1}(\frac{1}{1.82})      got \theta_{1}=sin^{-1}(\frac{1}{1.}82})   conf 0.52
+  ✗ \theta_{1}=33.33^{\circ}                 got \theta_{0}=33.33^{\circ}   conf 0.87
+  ✓ 1.2)                                     got 1.2)   conf 0.99
+  ✗ A=\frac{RT(n^{2}-1)}{3P}\Rightarrow\sqrt{\frac{3PA}{RT}+1}=n got A=\frac{R\pi r{21))}{3}{2p}}\Rightarrow\sqrt{\frac{3\beta pA2A}{T}+1}=\Rightarrow n   conf 0.29
+  ✗ P_{low}=99kPa                            got P_{wow}=qqkP_{G}   conf 0.63
+  ✗ P_{High}=103kPa                          got P_{tlisgh}=103kPa   conf 0.51
+  ✓ n=\sqrt{(5.77E-9)(99E3)+1}=              got n=\sqrt{(5.77E-9)(99E3)+1}=   conf 0.65
+  ✗ 1.000281                                 got 1.000286   conf 0.91
+  ✗ n=\sqrt{(5.77E-9)(103kPa)+1}=1.000297    got n=\sqrt{(5.7{7E-9)(103kP_{a+1}=1.000297   conf 0.82
+  ✓ \Delta n=11.54E-6                        got \Delta n=11.54E-6   conf 0.95
+  ✗ \theta_{1}=sin^{-1}(\frac{1}{1.52})=41.14^{\circ} got \theta_{1}=sin^{-1}(\frac{1}{157})=41.14^{\circ}   conf 0.63
+  ✗ \theta_{1}=sin^{-1}(\frac{1.49}{1.51})=80.66 got \theta_{l}=sin^{-1}(\frac{1.91}{1.51})=80.66   conf 0.50
+  ✗ \theta_{0}=sin^{-1}(\frac{\sqrt{n_{1}^{2}-n_{2}^{2}}}{n_{0}}) got \theta_{0}=sin^{-1}(\sqrt{\frac{n_{1}^{n_{2}}n_{2}^{2}})   conf 0.36
+  ✓ \theta_{0}=sin^{-1}(0.2449)              got \theta_{0}=sin^{-1}(0.2449)   conf 0.92
+  ✓ \theta_{0}=14.179^{\circ}                got \theta_{0}=14.179^{\circ}   conf 0.76
+  ✗ \theta_{0}\geq90                         got \theta_{0}>q0   conf 0.63
+  ✗ 1.7)\theta_{c}=sin^{-1}(\frac{1}{1.52})\Rightarrow41.14^{\circ} got l,7)\theta_{c}=si\gamma^{-28}}(\frac{1}{452})\Rightarrow41.14^{\circ}   conf 0.29
+  ✗ at\theta=0                               got u*\theta=0   conf 0.71
+  ✓ 45^{\circ}>41.14^{\circ}=TIR             got 45^{\circ}>41.14^{\circ}=TIR   conf 0.61
+  ✓ 45^{\circ}-41.14^{\circ}=3.86^{\circ}    got 45^{\circ}-41.14^{\circ}=3.86^{\circ}   conf 0.87
+  ✗ \theta_{max}=sin^{-1}(1.52sin(3.86))\Rightarrow sin^{-1}(0.1023) got \theta_{max}=sin^{-1}(1.52\delta in(3.86))\Rightarrow sin^{-1}(0.1023)   conf 0.51
+  ✓ \theta_{max}=5.87^{\circ}                got \theta_{max}=5.87^{\circ}   conf 0.94
+  ✓ OPL(r)=OPL(0)                            got OPL(r)=OPL(0)   conf 0.64
+  ✗ OPL(r)                                   got OPG(r)   conf 0.52
+  ✗ Grin(r)+air(r)                           got G_{ris}(r)+ain(r)   conf 0.67
+  ✗ \Delta OPL\equiv Grin(r)-Grin(0)=air(0)-air(r) got \Delta OP(C\equiv Grin(A)-G_{in(0)=air(0)-ain(r)   conf 0.46
+  ✗ air(r)=n\sqrt{x^{2}+r^{2}}               got \dot{a}{ir(r)=n\sqrt{x^{2}+r^{2}}   conf 0.37
+  ✓ air(0)=nx                                got air(0)=nx   conf 0.86
+  ✗ \Delta OPL\equiv Grin(r)-Grin(0)=n(x-\sqrt{x^{2}+r^{2}}) got \Delta OPL\equiv G_{rin(n)-Grn}(0)=n(x-\sqrt{\lambda^{2}}{+r^{2}})   conf 0.30
+  ✗ E(t)=Aexp[-at^{2}]exp[i(\omega_{0}t+\beta t^{2})] got E(\tau)=Aexp[-at^{2}]exp[i(\omega_{0}t+\beta t^{2})]   conf 0.48
+  ✗ [g(\omega)]^{2}=exp[g_{0}(1-\Omega^{2}T_{2}^{2})] got [g(\omega)]^{2}=exp[g^\circ(1-\Omega^{2}T_{2}^{2})]   conf 0.56
+  ✓ FT                                       got FT   conf 1.00
+  ✗ E_{1}(\omega)=A\sqrt{\frac{\pi}{a-i\beta}}exp[-\frac{(\omega-\omega_{0})^{2}}{4(a-i\beta)}] got E_{1}(\omega)=A\sqrt{\frac{k{B}}{t_{B}}exp[-\frac{(\omega)-\omega1}{4\omega_{B})}]   conf 0.30
+  ✗ E_{2}(\omega)=e^{g_{0}}AR_{1}\sqrt{\frac{\pi}{a-i\beta}}exp[-(\omega-\omega_{0})^{2}Q] got E_{2}(\omega)=e^{g_{0}}AR_{1}\sqrt{\frac{T\pi T}{_{1B}}exp[-(\omega-\omega_{0})^{2}Q]   conf 0.38
+  ✓ FT^{-1}                                  got FT^{-1}   conf 0.90
+  ✗ E_{2}(t)=e^{g_{0}}AR_{1}\sqrt{\frac{\pi}{a-i\beta}}\sqrt{\frac{\pi}{Q}}exp[-\frac{t^{2}}{4Q}]e^{i\omega t} got E_{2}(t)=e^{s\cdot AR_{1}\sqrt{\frac{\pi i{i\beta}}\sqrt{\frac{1}{0}}exp[\frac{t2}{\tau_{02}}]e^{i\omega t}   conf 0.34
+  ✓ AM                                       got AM   conf 1.00
+  ✗ E_{3}(t)=e^{g_{0}}AR_{1}R_{2}\sqrt{\frac{\pi}{a-i\beta}}\sqrt{\frac{\pi}{Q}}exp[-(\frac{1}{4Q}+2\delta^{2}\pi^{2}\Delta\nu_{a}^{2})t^{2}+i\omega_{0}t] got E_{3}(t)=e^{s}A_,R_{2}\sqrt\frac{}{I_i}}\sqrt\frac{1}{0}ep[(\frac{4}{1}+2\delta^{2}\pi^{2}\Delta V_{a^{2})t^{2}+i\omega_{0}t]   conf 0.21
+  ✓ E_{3}(t)=E_{1}(t)                        got E_{3}(t)=E_{1}(t)   conf 0.63
+  ✓ a-i\beta=\frac{1}{4Q}+2\delta^{2}\pi^{2}\Delta\nu_{a}^{2} got a-i\beta=\frac{1}{4Q}+2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}   conf 0.78
+  ✓ \beta=0                                  got \beta=0   conf 1.00
+  ✗ a^{2}-2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}a-\frac{\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2g_{0}T_{2}^{2}}=0 got a^{2}-2\delta^{2}\pi\Delta\nu_{a}^{2}a-\frac{\delta2}\pi\nu^{2{2}2}{_2}{2}{a^{2}}=0   conf 0.16
+  ✗ \tau_{rms}=-1/\sqrt{a}                   got \tau_{rms}-/\sqrt{a}   conf 0.91
+  ✗ \tau_{p}=2\sqrt{2ln2}\tau_{rms}          got \tau_{p}=2\sqrt{2ln2}}\tau_{rms}   conf 0.83
+  ✗ a^{2}-2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}a-\frac{\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2g_{0}T_{2}^{2}}=0 got a^{2}-2\delta^{2}\pi^{2}\Delta\nu_{a}^{2}a-\frac{\delta2\pi\nu^{2{2}_2}^{2}a^{2}}=0   conf 0.33
+  ✗ g_{0}=\frac{-\delta^{2}\pi^{2}\Delta\nu_{a}^{2}}{2aT_{2}^{2}(2\delta^{2}t^{2}\Delta\nu_{a}^{2}-a)} got g_{0}=\frac{-82\pi2}{2R_{2_{2}}^2^{2}}2\Delta\nu_{a}^{2}-4)}   conf 0.30
+  ✓ FM                                       got FM   conf 0.93
+  ✗ a-i\beta=\frac{1}{4Q}\pm i\delta4\pi^{2}\Delta\nu_{a}^{2} got a-i\beta=\frac{1\pi}{Q}=i\delta4\pi^{2}\Delta\nu_{a}^{2}   conf 0.32
+  ✗ a-i\beta=\frac{a-i\beta}{1+4g_{0}T_{2}^{2}(a-i\beta)}\pm i\delta4\pi^{2}\Delta\nu^{2} got a=i\beta=\frac{1a4-i\beta}}{1+g_{0T_{2}^{2}(a-i\beta)}\pm i\delta4\pi^{2}\Delta n\nu^{2}   conf 0.31
+  ✗ (a-i\beta)^{2}\pm i(4\pi^{2}\delta\Delta\nu_{a}^{2})(a-i\beta)+\frac{\pi^{2}\delta\Delta\nu_{a}^{2}}{g_{0}T_{2}^{2}}=0 got (a-i\beta)^{2}\mapsto i^{\prime}(4\pi^{2}\delta\Delta_{a}^{2})(a-i^{\beta})+\frac{\pi^{2\delta}{\pi{}{2}_{}^{2}=0   conf 0.23
+  ✗ \frac{1240eVnm}{560nm}=2.21eV            got \frac{12eV{}{36}10nm}{5nm}}=2.21eV   conf 0.39
+  ✗ k=0.0006                                 got k=0.0008   conf 1.00
+  ✓ \lambda=560nm                            got \lambda=560nm   conf 0.77
+  ✗ \alpha=\frac{4\pi k}{\lambda}=\frac{4\pi(0.0008)}{560\times10^{-9}}=17.95\times10^{3}m^{-1} got a=\frac{4\pi}{\lambda}=\frac{1\pi(08)}{150.10^{-9}}=17.95\times10^{3}m^{-1}   conf 0.31
+  ✗ d_{1/e}=\frac{1}{\alpha}=55.7\mu m       got d_{1/e}=\frac{1}{a}=55.7\mu m   conf 0.85
+  ✓ 2.31eV                                   got 2.31eV   conf 1.00
+  ✓ \frac{1240}{2.31}=536.8nm                got \frac{1240}{2.31}=536.8nm   conf 0.62
+  ✓ k=0.002                                  got k=0.002   conf 1.00
+  ✗ k_{B}T=(8.617\times10^{-5}eV/K)(293K)=25.25meV got k_{3}J=(8.617\times10^{-5}e{V}{k})(293k)=25.25meV   conf 0.45
+  ✓ n_{i}^{2}=n_{0}p_{0}\Rightarrow          got n_{i}^{2}=n_{0}p_{0}\Rightarrow   conf 0.92
+  ✗ p_{0}=\frac{n_{i}^{2}}{n_{0}}            got p_{0}=\frac{n{2}{n_0}}   conf 0.35
+  ✓ E_{c}                                    got E_{c}   conf 0.98
+  ✗ E_{v}                                    got EV   conf 1.00
+  ✗ T=300K                                   got J=300K   conf 0.69
+  ✓ n_{i}^{2}=45.2\times10^{18}cm^{-6}       got n_{i}^{2}=45.2\times10^{18}cm^{-6}   conf 0.54
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[-(1+ia)(\frac{t}{\tau_{g}})^{2}]e^{i\omega_{0}t}e^{-i\omega t}dt got E(\omega)=E_{0}_{\infty}^{\infty}exp[-(1+ia)(\frac{E}{Lg})^{2}]e{i\omega_{c}t}e^{-i\omega t}dt   conf 0.62
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[\frac{-(1+ia)}{\tau_{g}^{2}}t^{2}+i(\omega_{0}-\omega)t]dt got E(\omega)=E_{0-\infty}^{\infty}exp[\frac{(1+-a)}{s_{2}t^{2}+i(\omega_{t}-\omega)t]dt   conf 0.29
+  ✓ b)I(t)=|E(t)|^{2}                        got b)I(t)=|E(t)|^{2}   conf 0.82
+  ✓ \Rightarrow E(t)E(t)^{*}                 got \Rightarrow E(t)E(t)^{*}   conf 0.91
+  ✗ I(t)=E_{0}^{2}exp[-2(\frac{t}{\tau_{s}})^{2}] got I(t)=E_{0}^{2}ex\beta[-2(\frac{t}{c_{g}})^{2}]   conf 0.52
+  ✗ I(0)=E_{0}^{2}                           got I(0)={E_{0}}^{2}   conf 0.65
+  ✗ \frac{1}{2}=exp[-2(\frac{t_{1/2}}{\tau_{s}})^{2}] got \frac{1}{2}=exp[-2(\frac{t\pi-\frac{}{4\pi_{5}})^{2}]   conf 0.42
+  ✗ ln(\frac{1}{2})=-2(\frac{t_{1/2}}{\tau_{s}})^{2}\Rightarrow t_{1/2}=\tau_{s}\sqrt{\frac{ln2}{2}} got ln(\frac{1}{2})=-2(\frac{t}\frac}{\tau_{2}})^{2}\Rightarrow t_{x_{2}}=\tau_{y}\sqrt{\frac{n}{2}}   conf 0.39
+  ✗ \tau_{p}=2t_{1/2}\Rightarrow             got \tau_{p}=2t_{Y1_{2}}\Rightarrow   conf 0.53
+  ✗ \tau_{p}=2\tau_{s}\sqrt{\frac{ln2}{2}}   got \tau_{p}=2\tau_{g}\sqrt{\frac{1^{2}}{2^{2}}}   conf 0.56
+  ✗ c)                                       got ()   conf 0.99
+  ✗ I(\omega)=|E(\omega)|^{2}=\frac{E_{0}^{2}\pi\tau_{s}^{2}}{\sqrt{1+a^{2}}}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})}] got I(w)=|E(w)|^{2}=\frac{IE2}-2\tau}2}}{12\pi_{2}}exp[\frac{(\omega_2-(\omega{2}}{2\pi(t_{2}_{2}}]   conf 0.26
+  ✗ \frac{1}{2}I_{0}=I_{0}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})}] got \frac{1}{2}I_{0}=I_{0}exp[\frac{(-\omega-2}{212})}\tau_{g}^{2}}]   conf 0.50
+  ✗ ln(2)=\frac{(\omega-\omega_{0})^{2}\tau_{s}^{2}}{2(1+a^{2})} got Ln(2)=\frac{(-)2}}{21+{+2s^{2}}   conf 0.37
+  ✗ \sqrt{\frac{2ln(2)(1+a^{2})}{\tau_{s}^{2}}}=\Delta\omega got \sqrt{\frac{2cn(2)_{\cdot2)})}{sc_{2}}}=\Delta\omega   conf 0.32
+  ✗ \tau_{p}=100ps                           got \tau_{p}=100p_{s}   conf 0.57
+  ✓ \Delta\lambda=100nm                      got \Delta\lambda=100nm   conf 1.00
+  ✗ \Delta\nu=\frac{c}{\lambda_{0}^{2}}\Delta\lambda got \Delta\nu=\frac{c}{\lambda_{{\lambda{20}\lambda   conf 0.42
+  ✗ \Delta\nu=\frac{(3E8m/s)(100nm)}{800nm^{2}} got \Delta\nu=\frac{(38)(0nm){(80{10m)}(2n0m}   conf 0.35
+  ✓ \Delta\nu=46.875E12Hz                    got \Delta\nu=46.875E12Hz   conf 0.98
+  ✗ a)TBP=\Delta\tau\cdot\Delta\nu           got q)^{TBP=\Delta t\cdot\Delta\nu}   conf 0.61
+  ✗ TBP=(100ps)(46.875THz)                   got TBP=(100p_{s})(46.875THz)   conf 0.49
+  ✓ b)                                       got b)   conf 1.00
+  ✗ TBP=\frac{2ln2}{\pi}\sqrt{1+a^{2}}       got TBP=\frac{2n^{2}}{\pi}\sqrt{1+a^{2}}   conf 0.61
+  ✗ (\frac{(TBP)(\pi)}{2ln2})^{2}=1+a^{2}    got (\frac{(T)_P\pi)}{2n_{22})})^{2}=1+a^{2}   conf 0.53
+  ✗ (\frac{(4688)(\pi)}{2ln2})^{2}=1+a^{2}   got (\frac{(48(\pi)2)}{(2n2})^{2}=1+a^{2}   conf 0.33
+  ✓ 112.866E6=1+a^{2}                        got 112.866E6=1+a^{2}   conf 0.90
+  ✓ \Delta\nu=4.687E12Hz                     got \Delta\nu=4.687E12Hz   conf 0.92
+  ✓ F=29.45E12rad/s                          got F=29.45E12rad/s   conf 0.88
+  ✗ \tau_{s}=\frac{\tau_{p}}{\sqrt{2ln2}}=84.93E-12 got \tau_{S}=\frac{c_{p}}{\sqrt{2ln2}}=84.93E-12   conf 0.45
+  ✗ \tau_{p_{out}}=2(\frac{x^{2}+y^{2}}{x})^{1/2} got \tau_{POUt}=2(\frac{x^{2}+{2}{x{\lambda})^{1/2}   conf 0.49
+  ✗ x=\frac{\tau_{s}^{2}F^{2}+4(1+a^{2})}{F^{2}4(1+a^{2})}= got X=\frac{\tau_{2}(\pi(\tau2)}{E^{24+219192)+t^{2})}=   conf 0.25
+  ✓ 1.169E-27                                got 1.169E-27   conf 0.77
+  ✗ y=\frac{a\tau_{s}^{2}}{4(1+a^{2})}=      got \gamma=\frac{9q_(gz2)}{4-1^z)}=   conf 0.25
+  ✗ 169.8E-27                                got 164.8E-27   conf 0.83
+  ✗ d)F=\frac{2}{\tau_{s}}\sqrt{a}\Rightarrow(\frac{2}{84.93E-12})\sqrt{10623} got d)E=\frac{2}{c_{g}}\sqrt{a}\Rightarrow(\frac{2}{1.93E-12})\sqrt{10623}   conf 0.50
+  ✓ F=(23.55E9)(103.07)                      got F=(23.55E9)(103.07)   conf 1.00
+  ✓ F=2.427E12rad/s                          got F=2.427E12rad/s   conf 0.51
+  ✗ F_{(\nu)}=381.3E9Hz                      got F_{(w)}=386.3E9Hz   conf 0.72
+  ✗ \Delta\lambda=\frac{\lambda_{0}^{2}}{c}F_{(\omega)}\Rightarrow\frac{(800E-9)^{2}(386.3E9)}{3E8} got \Delta\lambda=\frac{\lambda02}{c}E(\omega)}\Rightarrow\frac{(8000E-(9)9)}{86.3E98)}   conf 0.52
+  ✗ f)TBP=\tau_{p_{out}}F\Rightarrow(1.16E-12)(386.3E9) got f)TBP=\tau_{pOUT}F\Rightarrow(1.16E-12)(386.3E9)   conf 0.53
+  ✗ c)L_{p}=ct=(3E8)(50E-15)                 got c)L_{p}=cE=(3E8)(50E-15)   conf 0.55
+  ✓ d)\Delta\nu\Delta\tau=0.441              got d)\Delta\nu\Delta\tau=0.441   conf 0.98
+  ✗ \Delta\nu=\frac{c}{\lambda^{2}}\Delta\lambda=\frac{(3E8m/s)(100E-9)}{(800E-9)^{2}} got \Delta\nu=\frac{c}{\lambda^{2}}\Delta\lambda=\frac{(3.)EV0-1()}{(1092E-9)}   conf 0.19
+  ✓ \Delta\nu=46.875E12                      got \Delta\nu=46.875E12   conf 0.95
+  ✗ z=1E-3\gamma=1W^{-1}km^{-1}              got Z=1E}30=1W^{-1}kcm^{-1}   conf 0.54
+  ✗ P_{p}=\frac{1}{(100E6)\cdot(1E-12)}=10E3 got P_{p}=\frac{(100E6)^!(1E-12)}=10E3   conf 0.47
+  ✗ \Delta\omega_{0}=(10E3W)(1W^{-1}km^{-1})(1E-3km) got \Delta w_{0}=(10E-3W)(1.\omega^{-1}kcm^{-}))(1E-3km)   conf 0.51
+  ✓ 3)                                       got 3)   conf 0.83
+  ✗ \Delta\nu=\frac{0.441}{1ps}=441E9Hz      got \Delta\nu=\frac{0.41|}{1{Bs}=441E9Hz   conf 0.40
+  ✗ 10\cdot\Delta\nu=4.41E12Hz               got 10\cdot\Delta V=4.41E12Hz   conf 0.58
+  ✗ \Delta\lambda=\frac{(800E-9)^{2}(4.41E12)}{3E8}=9.41nm got \Delta\lambda=\frac{(80E-4121){2}{3E-E.8}=9.41nm   conf 0.42
+  ✗ \frac{d\tau}{d\lambda}=                  got \frac{dT}{d_{2}}=   conf 0.22
+  ✗ \frac{1ps}{9.41nm}=0.106\frac{ps}{nm}    got \frac{1.P5}{9.4}lnm}=0.106\frac{p{s}{n}}   conf 0.43
+  ✓ c)(3.39E-24)(0.0106)=3.59E-26s^{2}       got c)(3.39E-24)(0.0106)=3.59E-26s^{2}   conf 0.72
+  ✓ d)TBP=\Delta\nu\Delta\tau=0.441          got d)TBP=\Delta\nu\Delta\tau=0.441   conf 0.95
+  ✗ \frac{0.441}{1E12}=441E-15\Rightarrow441fs got \frac{0.41}{1.1E122}=441E-15\Rightarrow441s   conf 0.27
+  ✗ \frac{1}{\Delta\nu}=\frac{1}{4.01E12}=249E-15s got \frac{1{\Delta}{V}=\frac{1}{4.01E12}=249E-15S   conf 0.47
+  ✗ 4ps                                      got 4Ps   conf 0.99
+  ✗ \tau_{s_{in}}=\frac{441fs}{\sqrt{2ln2}}=374.6fs got t_{gin=\frac{4k55}2}{2n2}}=374.655   conf 0.35
+  ✗ 1cy=600nm                                got I_{Cy}=600nm   conf 0.61
+  ✗ e)\tau_{p}=\tau_{s}\Delta t=(100)(40E-18) got e)\tau_{p}=\tau_{s}/t=(100)(40E-18)   conf 0.64
+  ✗ f)\Delta\nu=\frac{0.441}{4fs}=110.25E12  got f)\Delta\nu=\frac{0.41}{4.1f}=110.25E12   conf 0.42
+  ✗ 10fs                                     got 10f_{s}   conf 0.55
+  ✗ 800nm                                    got 800{nm}   conf 0.79
+  ✗ \tau_{p}=\sqrt{\tau_{p_{0}}^{2}+\Delta t^{2}}=\sqrt{10E-15^{2}+94.1E-12^{2}} got \tau_{p}=\sqrt{\tau_{p}}^{2}+\Delta\tau^{2}}=\sqrt{10E-15^{-2}+94.1{E-12^{2}}   conf 0.39
+  ✓ \tau_{p}=94.1E-12s                       got \tau_{p}=94.1E-12s   conf 0.66
+  ✗ \tau_{s}=\frac{\tau_{p}}{\sqrt{2ln2}}=80ps got \tau_{g}=\frac{\tau\pi_{}}{{_{2ln2}}=80pS   conf 0.37
+  ✗ (\frac{\frac{80ps}{10fs}}{\sqrt{2ln2}})^{2}+1=9.41E3 got (\frac{80s5}{21T_^{2}}{2}+1=9.41/E3   conf 0.37
+  ✗ P=(0.21)(\sqrt{10^{2}})\Rightarrow6.6pW  got P=(0.21)(\sqrt{10^{3}})\Rightarrow6.6pW   conf 0.59
+  ✓ 1mm>0.5mm                                got 1mm>0.5mm   conf 0.98
+  ✓ 5GHz>1GHz                                got 5GHz>1GHz   conf 0.99
+  ✓ 0.018mm^{2}                              got 0.018mm^{2}   conf 0.71
+  ✗ \phi5mm\Rightarrow\pi(2.5)^{2}=19.63mm^{2} got \phi5mm\Rightarrow\pi(2.5)^{2}=19.63mm^{3}   conf 0.88
+  ✗ SNR=\frac{1\times10^{-6}}{1.2\times10^{-10}}=8.3\times10^{3} got SNR=\frac{11.0-6}{1210}=8.3\times10^{3}   conf 0.36
+  ✗ kT=24.99meV                              got k\tau=24.99meV   conf 0.91
+  ✗ \frac{\Delta n}{n_{0}}=\frac{10^{14}}{10^{17}}=10^{-3} got \frac{\Delta}{_{0}}=\frac{1.04}{101}}=10^{-3}   conf 0.57
+  ✓ 10^{-3}\ll1                              got 10^{-3}\ll1   conf 0.95
+  ✗ n=n_{0}+\Delta n=10^{14}+10^{17}=1.001\times10^{17}cm^{-3} got n=n_{0}+An=10^{14}+10^{17=1.001\times10^{17}cm^{-3}   conf 0.58
+  ✗ E_{v}                                    got E_{V}   conf 1.00
+  ✗ E(t)=E_{0}e^{-(1+ia)(\frac{t}{\tau_{0}})^{2}}e^{i\omega_{0}t} got E(t)=E_{0}e^{-(1+ia)(\frac{\epsilon}{c}{c})^{2}}e^{i\omega_{c}t}   conf 0.49
+  ✗ a)E(\omega)                              got a)E(\nu)   conf 0.49
+  ✗ E(\omega)=\int_{-\infty}^{\infty}E(t)e^{-i\omega t}dt got E(\omega)=\int_{\infty}^{\infty}E(\tau)e^{-i\omega\tau}d\tau   conf 0.76
+  ✗ E(\omega)=\int_{-\infty}^{\infty}E_{0}e^{-(1+ia)(\frac{t}{\tau_{s}})^{2}}e^{i\omega_{0}t}e^{-i\omega t}dt got E(\omega)=\int_{\infty}{\infty}_{0}e^{-(1+ia)(\frac{\tau}{s}){2}}e^i\omega\epsilon}e^{-i\omega t}d\tau   conf 0.37
+  ✗ E(\omega)=E_{0}\int_{-\infty}^{\infty}exp[-(\frac{1+ia}{\tau_{s}^{2}})t^{2}+i(\omega_{0}-\omega)t]dt got E(\omega)=E_{0}\int_{\infty}^{\infty}exp[-(\frac{1+la}{\tau_{s}})t^{2}+i(\omega_{c}-\omega)tt]dt   conf 0.40
+  ✗ E(\omega)=E_{0}\sqrt{\frac{\pi}{(\frac{1+ia}{\tau_{s}^{2}})}}exp[\frac{(i(\omega_{0}-\omega))^{2}}{4(\frac{1+ia}{\tau_{s}^{2}})}] got E(w)=E_{0}\sqrt{\frac{(|n+}}{(s{2}})exp[\frac{(t_(n}+k_{2-1})}{\pi s_{2}}^2}}]   conf 0.25
+  ✗ B)I(\omega)                              got B)I(w)   conf 0.97
+  ✗ I(\omega)=|E(\omega)|^{2}=E_{0}^{2}\frac{\pi\tau_{s}^{2}}{\sqrt{1+a^{2}}}exp[\frac{-(\omega-\omega_{0})^{2}\tau_{s}^{2}}{4}(\frac{1}{1+ia}+\frac{1}{1-ia})] got I(w)=|E(v)|^{2}=I_{0}^{2}\frac{\sqrt{\pi{}{_{}}exp[\frac{(\omega-\nu){}s{2}}(\frac{\pi}{nc}+\frac{1}{in})]   conf 0.17
+  ✗ I(t)=|E(t)|^{2}=E_{0}^{2}exp[-2(\frac{t}{\tau_{s}})^{2}] got I(t)=|E(\tau))^{2}=E_{0}^{2}exp[-2(\frac{-\tau}{\tau_{s}})^{2}]   conf 0.34
+  ✗ -2\frac{t^{2}}{\tau_{s}^{2}}=-\frac{t^{2}}{2\sigma_{t}^{2}}\Rightarrow\sigma_{t}^{2}=\frac{\tau_{s}^{2}}{4}\Rightarrow\sigma_{t}=\frac{\tau_{s}}{2} got -2\frac{t_2}{\tau_{2}}=\frac{2}{2}\sigma_{}\Rightarrow\sigma{2=\frac{}{4}\Rightarrow\sigma_{t}=\frac{1}{25}   conf 0.24
+  ✗ D)\Delta\omega_{FWHM}                    got D)\Delta w_{FwHm}   conf 0.85
+  ✗ \Delta\omega_{m}                         got \Delta w_{-}   conf 0.68
+  ✗ =2\sqrt{2ln2}\sigma                      got =2\sqrt{2ln2\sigma}   conf 0.98
+  ✗ \sigma_{\omega}^{2}=\frac{1+a^{2}}{\tau_{s}^{2}}\Rightarrow\sigma_{\omega}=\frac{\sqrt{1+a^{2}}}{\tau_{s}} got \sigma_{w}^{2}=\frac{1_2}{_{s}}\Rightarrow\sigma_{w}=\frac{\sqrt{1-9a2}}{\pi{g}}   conf 0.27
+  ✗ \Delta t_{FWHM}\cdot\Delta\omega_{FWHM}  got \Delta t_{FWHm}\cdot\Delta w_{FWrlm}   conf 0.73
+  ✗ (\tau_{s}\sqrt{2ln2})(2\sqrt{2ln2}(\frac{\sqrt{1+a^{2}}}{\tau_{s}})) got (\tau_{s}\sqrt{2ln2})(2\sqrt{2}ln2(\frac{\sqrt{-{1+k2}}{1_{5}})   conf 0.36
+  ✓ 2(2ln2)(\sqrt{1+a^{2}})                  got 2(2ln2)(\sqrt{1+a^{2}})   conf 0.88
+  ✗ \delta=i_{1}+i_{4}-\phi                  got \delta=i_{1}+i_{4}-\Phi   conf 0.57
+  ✗ \delta=i_{1}+sin^{-1}[sin\phi\sqrt{n^{2}-sin^{2}i_{1}}-cos\phi sini_{1}]-\phi got \delta=i_{1}+sin^{-1}[sis\phi\sqrt{n^{2}-in^{2}i_{1}}-cos\phi sini]-\phi   conf 0.51
+  ✗ i_{4}=51.76^{\circ}                      got i_{4}=\hat{51.76^{\circ}   conf 0.69
+  ✗ \delta=dsin\theta(1-\frac{cos\theta}{\sqrt{n^{2}-sin^{2}\theta}} got \delta=dsin\theta(1-\frac{c0}{\theta_{n}}{\sqrt{2}sin^{2}\theta})   conf 0.50
+  ✓ \delta=2.13mm                            got \delta=2.13mm   conf 0.54
+  ✓ L=\frac{\delta}{sin\theta}\Rightarrow4.26mm got L=\frac{\delta}{sin\theta}\Rightarrow4.26mm   conf 0.64
+  ✓ \delta=2sin^{-1}[nsin\frac{\phi}{2}]-\phi got \delta=2sin^{-1}[nsin\frac{\phi}{2}]-\phi   conf 0.72
+  ✗ \delta=2sin^{-1}[1.8sin\frac{20}{2}]-20  got \delta=2sin^{-1}[1.8sins\frac{2}{2}]-20   conf 0.43
+  ✓ \delta=16.4^{\circ}                      got \delta=16.4^{\circ}   conf 0.96
+  ✗ \frac{1}{f}=\frac{1}{o}+\frac{1}{i}      got \frac{1}{f}=\frac{1}{0}+\frac{1}{!}   conf 0.59
+  ✓ 33.3mm                                   got 33.3mm   conf 1.00
+  ✗ (n-1)(\frac{1}{r_{1}}-\frac{1}{r_{2}})   got (n-1)(\frac{1}{r{r}}-\frac{1}{_{2}})   conf 0.53
+  ✗ 0.5(\frac{1}{100})\Rightarrow200mm       got 0.5(\frac{100})\rightarrow200mm   conf 0.92
+  ✗ 0.5(\frac{1}{50})\Rightarrow100mm        got 0.5(\frac{1}{50})\geq100mm   conf 0.79
+  ✗ 0.5(\frac{1}{50}+\frac{1}{100})          got 0.5(\frac{1}{50}+\frac{1}{10})   conf 0.78
+  ✗ 0.5(\frac{3}{100})\Rightarrow66.67mm     got 0.5(\frac{-3}{10})\longrightarrow66.67mm   conf 0.54
+  ✗ \frac{1240eV\mu m}{6.2\mu m}=0.2eV\Rightarrow3.2\times10^{-20}J got \frac{140e\mu m}{62m{2m}=0.2eV\Rightarrow3.2\times10^{-20}J   conf 0.38
+  ✓ 50\%                                     got 50\%   conf 1.00
+  ✓ n=4                                      got n=4   conf 1.00
+  ✗ R=(\frac{n-1}{n+1})^{2}\Rightarrow R=(\frac{3}{5})^{2}\Rightarrow R=0.360 got R=(\frac{n-1}{n+1})^{2}\Rightarrow R=(\frac{3}{53})^{2}\Rightarrow R=0.360   conf 0.58
+  ✗ k=0.02                                   got K=0.02   conf 0.93
+  ✗ E=\frac{hc}{\lambda}\Rightarrow\frac{(6.626\times10^{-34})(3\times10^{8})}{600\times10^{-9}}\Rightarrow E=331\times10^{-21}J got E=\frac{4c}{4\eta}\Rightarrow\frac{6.61\times1{1){1.101010-(93\times10^{}}\Rightarrow E=331\times10^{-21}J   conf 0.36
+  ✓ \delta_{n}=\delta_{p}                    got \delta_{n}=\delta_{p}   conf 0.50
+  ✓ 0.081\%                                  got 0.081\%   conf 0.75
+  ✓ -e=-1.6\times10^{-19}C                   got -e=-1.6\times10^{-19}C   conf 0.73
+  ✗ n_{0}=\frac{n_{i}^{2}}{p_{0}}\Rightarrow n_{0}=\frac{(1.5\times10^{10})^{2}}{10^{17}}\Rightarrow n_{0}=2.25\times10^{3}cm^{-3} got n_{0}=\frac{}{}{T}\Rightarrow n_{}=\frac{1\times0{50^{2}\Rightarrow n_{0}=2.2\times10^{3}c^{-3}   conf 0.21
+  ✗ J=e(\mu_{n}n+\mu_{p}p)E\Rightarrow J=(1.6\times10^{-19})[(660)(2.25\times10^{3})+(330)(10^{17})]100 got J=e(\mu_{n}n+\mu_{p}P)EJ(1.610^{-9})[(6)(.2\times10^{3})+(30)(10^{3})]600   conf 0.37
+  ✗ L=\sqrt{D\tau}                           got c=\sqrt{A\tau}   conf 0.74
+  ✗ n_{i}^{2}=(1.8\times10^{6})^{2}=3.24\times10^{12}cm^{-6} got n_{i}^{2}=(1.8\times10^{6})^{2}=3.24\times10^{13}cm^{-6}   conf 0.92
+  ✗ n_{p0}=\frac{n_{i}^{2}}{N_{A}}=\frac{3.24\times10^{12}}{10^{17}}=3.24\times10^{-5}cm^{-3} got n_{p0}=\frac{n_2}{N_{}}={31\times12}{1.710^12}}=32\times10^{-5cm^{-3}   conf 0.36
+  ✗ \frac{1240}{800}=1.55eV                  got \frac{1240}{80}=1.55eV   conf 0.54
+  ✓ (1.55eV)(1.602\times10^{-19})=248\times10^{-21}J got (1.55eV)(1.602\times10^{-19})=248\times10^{-21}J   conf 0.45
+  ✗ \phi=\frac{0.031}{248\times10^{-21}}=125\times10^{15}cm^{-2}s^{-1} got \phi=\frac{03}{24810^{-21}}=125\times10^{15}cm^{-2}s^{-1}   conf 0.53
+  ✗ J_{sc}=e\phi\Rightarrow(1.602\times10^{-19})(125\times10^{15})\Rightarrow J_{sc}=0.02Acm^{-2} got J_{sc}=e\phi.7(1.60210^{-4})(125\times10^{15})\Rightarrow J_{sc}=0.02Acm^{-2}   conf 0.45
+  ✗ V_{oc}=0.969V                            got V_{OC}=0.969V   conf 0.94
+  ✗ \Delta E=E_{ph}-E_{g}=1.55-1.42=0.13eV   got \Delta E=E_{ph}-E_{s}=1.55-1.42=0.13eV   conf 0.53
+  ✗ P_{heat}=(0.0839)(31)=2.6mWcm^{-2}       got P_{lneat}=(0.0839)(31)=2.6mWcm^{-2}   conf 0.63
+  ✗ \lambda_{1}=0.3\mu m                     got \lambda_{l}=0.3\mu m   conf 0.66
+  ✗ \lambda_{2}=1.3\mu m                     got c_{2}=1.3\mu m   conf 0.75
+  ✓ A=0.01m^{2}                              got A=0.01m^{2}   conf 0.54
+  ✗ E_{g}=1.1eV                              got E_{g}=1.1e\theta   conf 0.59
+  ✓ P=IA=(800)(0.01)=8W                      got P=IA=(800)(0.01)=8W   conf 0.72
+  ✓ \frac{1240}{1.1}=1127nm                  got \frac{1240}{1.1}=1127nm   conf 0.82
+  ✗ \lambda_{BG}=1.127\mu m                  got \lambda_{3G}=1.127\mu m   conf 0.95
+  ✓ \lambda_{2}=1.3                          got \lambda_{2}=1.3   conf 0.73
+  ✓ P=(800)(0.173)(0.01)=1.384W              got P=(800)(0.173)(0.01)=1.384W   conf 0.53
+  ✓ \frac{1.384}{8}=0.173=17.3\%             got \frac{1.384}{8}=0.173=17.3\%   conf 0.70
+  ✗ \frac{P_{th}}{A}=S\int_{\lambda_{1}}^{\lambda_{BG}}(1-\frac{\lambda}{\lambda_{BG}})d\lambda\Rightarrow\frac{P_{th}}{A}=S[\frac{(\lambda_{BG}-\lambda_{1})^{2}}{2\lambda_{BG}}] got \frac{PB}{An}=S_{1}{B(}(-\frac{1}{})d\lambda A\Rightarrow_{}^{A}=[\frac{({}}{2\lambda_{B})^{2}]   conf 0.16
+  ✗ \frac{P_{th}}{A}=(800)[\frac{(1.127-0.3)^{2}}{2(1.127)}]=242.7Wm^{-2} got \frac{PT}{nB}=(800)[\frac{(12.3)323{32)}{21.2}}]=242.7Wm^{-2}   conf 0.44
+  ✓ P_{th}=(242.7)(0.01)=2.427W              got P_{th}=(242.7)(0.01)=2.427W   conf 0.79
+  ✗ \frac{P_{th}}{P}=\frac{2.43}{8}=0.304=30.4\% got \frac{1+4}{T4}=\frac{2}{.8}=0.304=30.4\%   conf 0.50
+  ✗ f(Hz)=c/\lambda\Rightarrow3E8/550E-9\Rightarrow5.4545E14 got f(Hz)=\frac{c/\lambda\Rightarrow\frac3E8}{550E-9}\Rightarrow5.4545E14   conf 0.42
+  ✓ 545.45THz                                got 545.45THz   conf 0.93
+  ✗ E=1240/L(nm)\Rightarrow                  got E=\frac{12C/0L(nm)\Rightarrow   conf 0.55
+  ✗ 1240/1000\Rightarrow1.24eV               got 12\%1000}\Rightarrow1.24eV   conf 0.51
+  ✗ \lambda=c/f\Rightarrow3E8/150E12\Rightarrow2E-6\Rightarrow2\mu m got \lambda=\frac{6}{f\Rightarrow\frac{3E/i50E-12}\Rightarrow2E-6\Rightarrow2\mu m   conf 0.45
+
+Final model on all your formulas (it has seen these): 99.1% of 113 practice formulas exactly right, token errors 0.4%
+  ✓ 3y                                       got 3y   conf 1.00
+  ✓ 10^{6}                                   got 10^{6}   conf 0.87
+  ✓ a_{1}                                    got a_{1}   conf 0.89
+  ✓ x^{2}                                    got x^{2}   conf 0.59
+  ✓ 2x                                       got 2x   conf 1.00
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ dx                                       got dx   conf 1.00
+  ✓ 3y                                       got 3y   conf 1.00
+  ✓ a_{1}                                    got a_{1}   conf 1.00
+  ✓ x^{2}                                    got x^{2}   conf 0.99
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 0.91
+  ✓ 3y                                       got 3y   conf 1.00
+  ✓ a_{1}                                    got a_{1}   conf 0.98
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 0.98
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.99
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 1.00
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ 2x+3y                                    got 2x+3y   conf 1.00
+  ✓ x^{2}+1                                  got x^{2}+1   conf 0.69
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.60
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 1.00
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.95
+  ✓ x-y                                      got x-y   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 1.00
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 0.99
+  ✓ y=mx+b                                   got y=mx+b   conf 0.98
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 0.98
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 1.00
+  ✓ F=ma                                     got F=ma   conf 1.00
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.91
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 1.00
+  ✓ \lambda\nu=c                             got \lambda\nu=c   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 1.00
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.53
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 1.00
+  ✓ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dT}=1.2\times10^{-5}   conf 0.85
+  ✓ n_{p0}-J_{s}+\frac{2\pi}{k_{b}T}         got n_{p0}-J_{s}+\frac{2\pi}{k_{b}T}   conf 0.91
+  ✓ \int_{0}^{1}xdx                          got \int_{0}^{1}xdx   conf 1.00
+  ✓ \frac{a+b}{c-d}                          got \frac{a+b}{c-d}   conf 0.99
+  ✓ \sqrt{2}+1                               got \sqrt{2}+1   conf 0.85
+  ✓ \frac{1}{2}                              got \frac{1}{2}   conf 0.95
+  ✗ \sum_{n=1}^{N}\frac{1}{n^{2}}            got \sum_{n=1^{N}{1}{n{2}}   conf 0.54
+  ✓ \frac{dn}{dT}=1.2\times 10^{-5}          got \frac{dn}{dT}=1.2\times10^{-5}   conf 0.64
+  ✓ \theta                                   got \theta   conf 1.00
+  ✓ x                                        got x   conf 1.00
+  ✓ +                                        got +   conf 1.00
+  ✓ \infty                                   got \infty   conf 1.00
+  ✓ \alpha                                   got \alpha   conf 1.00
+  ✓ =                                        got =   conf 1.00
+  ✓ 2                                        got 2   conf 1.00
+  ✓ \pi                                      got \pi   conf 1.00
+  ✓ y                                        got y   conf 1.00
+  ✓ \lambda                                  got \lambda   conf 1.00
+  ✓ \theta                                   got \theta   conf 1.00
+  ✓ \alpha                                   got \alpha   conf 1.00
+  ✓ 10^{6}                                   got 10^{6}   conf 0.97
+  ✓ e^{x}                                    got e^{x}   conf 1.00
+  ✓ x^{2}                                    got x^{2}   conf 0.81
+  ✓ 2x                                       got 2x   conf 1.00
+  ✓ a_{1}                                    got a_{1}   conf 1.00
+  ✓ 3y                                       got 3y   conf 1.00
+  ✓ dx                                       got dx   conf 1.00
+  ✓ x^{2}                                    got x^{2}   conf 1.00
+  ✓ \pi r                                    got \pi r   conf 1.00
+  ✓ dx                                       got dx   conf 1.00
+  ✓ x^{2}                                    got x^{2}   conf 0.51
+  ✓ x\le 5                                   got x\leq5   conf 1.00
+  ✓ x^{2}+1                                  got x^{2}+1   conf 0.94
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.98
+  ✓ 2x+3y                                    got 2x+3y   conf 0.97
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.60
+  ✓ x-y                                      got x-y   conf 0.98
+  ✓ n_{p0}-J_{s}                             got n_{p0}-J_{s}   conf 0.98
+  ✓ 2\pi f                                   got 2\pi f   conf 1.00
+  ✓ a_{1}+a_{2}                              got a_{1}+a_{2}   conf 0.71
+  ✓ F=ma                                     got F=ma   conf 0.74
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 1.00
+  ✓ \lambda\nu=c                             got \lambda\nu=c   conf 1.00
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 1.00
+  ✓ \omega=2\pi f                            got \omega=2\pi f   conf 0.94
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.69
+  ✓ y=mx+b                                   got y=mx+b   conf 1.00
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 1.00
+  ✓ E=mc^{2}                                 got E=mc^{2}   conf 1.00
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 1.00
+  ✓ F=ma                                     got F=ma   conf 0.60
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.55
+  ✓ \lambda\nu=c                             got \lambda\nu=c   conf 0.65
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 1.00
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.78
+  ✓ F=ma                                     got F=ma   conf 0.83
+  ✓ \theta=\phi+\psi                         got \theta=\phi+\psi   conf 0.97
+  ✓ \lambda\nu=c                             got \lambda\nu=c   conf 1.00
+  ✓ \alpha+\beta=\gamma                      got \alpha+\beta=\gamma   conf 1.00
+  ✓ y=mx+b                                   got y=mx+b   conf 1.00
+  ✓ P=\sigma AT^{4}                          got P=\sigma AT^{4}   conf 1.00
+  ✓ x^{2}+y^{2}=r^{2}                        got x^{2}+y^{2}=r^{2}   conf 0.85
+  ✓ \Delta n=1.2\times 10^{-5}               got \Delta n=1.2\times10^{-5}   conf 0.68
+  ✓ f\left(x\right)=e^{-x}                   got f(x)=e^{-x}   conf 0.80
+
+  8.19/10 h
+step 267600  loss 0.069  lr 9.61e-05  0.13s/step  8.20/10 h
+step 267800  loss 0.058  lr 9.55e-05  0.12s/step  8.21/10 h
+step 268000  loss 0.062  lr 9.50e-05  0.12s/step  8.22/10 h
+step 268200  loss 0.059  lr 9.44e-05  0.12s/step  8.22/10 h
+step 268400  loss 0.058  lr 9.39e-05  0.12s/step  8.23/10 h
+step 268600  loss 0.055  lr 9.33e-05  0.12s/step  8.24/10 h
+step 268800  loss 0.064  lr 9.28e-05  0.12s/step  8.24/10 h
+step 269000  loss 0.060  lr 9.22e-05  0.13s/step  8.25/10 h
+step 269200  loss 0.061  lr 9.17e-05  0.13s/step  8.26/10 h
+step 269400  loss 0.054  lr 9.11e-05  0.12s/step  8.26/10 h
+step 269600  loss 0.067  lr 9.06e-05  0.12s/step  8.27/10 h
+step 269800  loss 0.064  lr 9.00e-05  0.13s/step  8.28/10 h
+step 270000  loss 0.058  lr 8.94e-05  0.14s/step  8.28/10 h
+  valid: exact 55.2%  token errors 9.6%
+step 270200  loss 0.058  lr 8.89e-05  0.13s/step  8.29/10 h
+step 270400  loss 0.060  lr 8.84e-05  0.12s/step  8.30/10 h
+step 270600  loss 0.071  lr 8.79e-05  0.12s/step  8.30/10 h
+step 270800  loss 0.061  lr 8.73e-05  0.12s/step  8.31/10 h
+step 271000  loss 0.066  lr 8.68e-05  0.12s/step  8.32/10 h
+step 271200  loss 0.061  lr 8.63e-05  0.12s/step  8.32/10 h
+step 271400  loss 0.058  lr 8.58e-05  0.12s/step  8.33/10 h
+step 271600  loss 0.062  lr 8.53e-05  0.12s/step  8.34/10 h
+step 271800  loss 0.067  lr 8.48e-05  0.12s/step  8.34/10 h
+step 272000  loss 0.059  lr 8.43e-05  0.12s/step  8.35/10 h
+step 272200  loss 0.063  lr 8.38e-05  0.12s/step  8.36/10 h
+step 272400  loss 0.069  lr 8.32e-05  0.12s/step  8.36/10 h
+step 272600  loss 0.060  lr 8.28e-05  0.12s/step  8.37/10 h
+step 272800  loss 0.062  lr 8.23e-05  0.12s/step  8.38/10 h
+step 273000  loss 0.068  lr 8.18e-05  0.12s/step  8.38/10 h
+  valid: exact 55.5%  token errors 9.6%
+step 273200  loss 0.059  lr 8.13e-05  0.12s/step  8.39/10 h
+step 273400  loss 0.070  lr 8.08e-05  0.12s/step  8.40/10 h
+step 273600  loss 0.053  lr 8.03e-05  0.12s/step  8.40/10 h
+step 273800  loss 0.060  lr 7.98e-05  0.12s/step  8.41/10 h
+step 274000  loss 0.061  lr 7.93e-05  0.12s/step  8.42/10 h
+step 274200  loss 0.056  lr 7.88e-05  0.12s/step  8.42/10 h
+step 274400  loss 0.065  lr 7.84e-05  0.12s/step  8.43/10 h
+step 274600  loss 0.058  lr 7.78e-05  0.13s/step  8.44/10 h
+step 274800  loss 0.067  lr 7.73e-05  0.13s/step  8.45/10 h
+step 275000  loss 0.066  lr 7.68e-05  0.13s/step  8.45/10 h
+step 275200  loss 0.057  lr 7.63e-05  0.12s/step  8.46/10 h
+step 275400  loss 0.059  lr 7.58e-05  0.12s/step  8.47/10 h
+step 275600  loss 0.057  lr 7.54e-05  0.12s/step  8.47/10 h
+step 275800  loss 0.067  lr 7.49e-05  0.12s/step  8.48/10 h
+step 276000  loss 0.060  lr 7.44e-05  0.12s/step  8.49/10 h
+  valid: exact 54.7%  token errors 9.6%
+step 276200  loss 0.057  lr 7.40e-05  0.13s/step  8.49/10 h
+step 276400  loss 0.070  lr 7.34e-05  0.14s/step  8.50/10 h
+step 276600  loss 0.061  lr 7.30e-05  0.12s/step  8.51/10 h
+step 276800  loss 0.063  lr 7.25e-05  0.12s/step  8.51/10 h
+step 277000  loss 0.059  lr 7.20e-05  0.12s/step  8.52/10 h
+step 277200  loss 0.053  lr 7.15e-05  0.13s/step  8.53/10 h
+step 277400  loss 0.055  lr 7.10e-05  0.13s/step  8.53/10 h
+step 277600  loss 0.057  lr 7.06e-05  0.12s/step  8.54/10 h
+step 277800  loss 0.063  lr 7.01e-05  0.12s/step  8.55/10 h
+step 278000  loss 0.058  lr 6.97e-05  0.12s/step  8.55/10 h
+step 278200  loss 0.053  lr 6.92e-05  0.12s/step  8.56/10 h
+step 278400  loss 0.059  lr 6.88e-05  0.12s/step  8.57/10 h
+step 278600  loss 0.055  lr 6.84e-05  0.12s/step  8.57/10 h
+step 278800  loss 0.059  lr 6.79e-05  0.12s/step  8.58/10 h
+step 279000  loss 0.054  lr 6.75e-05  0.12s/step  8.59/10 h
+  valid: exact 55.5%  token errors 9.5%
+step 279200  loss 0.059  lr 6.70e-05  0.13s/step  8.59/10 h
+step 279400  loss 0.068  lr 6.66e-05  0.12s/step  8.60/10 h
+step 279600  loss 0.058  lr 6.62e-05  0.12s/step  8.61/10 h
+step 279800  loss 0.057  lr 6.57e-05  0.12s/step  8.61/10 h
+step 280000  loss 0.061  lr 6.53e-05  0.12s/step  8.62/10 h
+step 280200  loss 0.062  lr 6.49e-05  0.12s/step  8.63/10 h
+step 280400  loss 0.060  lr 6.45e-05  0.12s/step  8.63/10 h
+step 280600  loss 0.059  lr 6.40e-05  0.12s/step  8.64/10 h
+step 280800  loss 0.055  lr 6.36e-05  0.12s/step  8.65/10 h
+step 281000  loss 0.062  lr 6.32e-05  0.12s/step  8.65/10 h
+step 281200  loss 0.060  lr 6.28e-05  0.12s/step  8.66/10 h
+step 281400  loss 0.071  lr 6.23e-05  0.12s/step  8.67/10 h
+step 281600  loss 0.060  lr 6.19e-05  0.12s/step  8.67/10 h
+step 281800  loss 0.072  lr 6.15e-05  0.12s/step  8.68/10 h
+step 282000  loss 0.058  lr 6.11e-05  0.12s/step  8.69/10 h
+  valid: exact 55.4%  token errors 9.5%
+step 282200  loss 0.060  lr 6.07e-05  0.12s/step  8.69/10 h
+step 282400  loss 0.057  lr 6.03e-05  0.12s/step  8.70/10 h
+step 282600  loss 0.060  lr 5.99e-05  0.12s/step  8.71/10 h
+step 282800  loss 0.065  lr 5.95e-05  0.12s/step  8.71/10 h
+step 283000  loss 0.054  lr 5.91e-05  0.12s/step  8.72/10 h
+step 283200  loss 0.058  lr 5.87e-05  0.12s/step  8.73/10 h
+step 283400  loss 0.057  lr 5.83e-05  0.12s/step  8.73/10 h
+step 283600  loss 0.053  lr 5.79e-05  0.12s/step  8.74/10 h
+step 283800  loss 0.062  lr 5.75e-05  0.13s/step  8.75/10 h
+step 284000  loss 0.055  lr 5.71e-05  0.12s/step  8.75/10 h
+step 284200  loss 0.054  lr 5.67e-05  0.12s/step  8.76/10 h
+step 284400  loss 0.061  lr 5.63e-05  0.12s/step  8.77/10 h
+step 284600  loss 0.070  lr 5.59e-05  0.12s/step  8.77/10 h
+step 284800  loss 0.062  lr 5.55e-05  0.13s/step  8.78/10 h
+step 285000  loss 0.055  lr 5.51e-05  0.13s/step  8.79/10 h
+  valid: exact 55.4%  token errors 9.4%
+step 285200  loss 0.061  lr 5.46e-05  0.14s/step  8.80/10 h
+step 285400  loss 0.058  lr 5.41e-05  0.17s/step  8.81/10 h
+step 285600  loss 0.061  lr 5.36e-05  0.16s/step  8.81/10 h
+step 285800  loss 0.062  lr 5.31e-05  0.16s/step  8.82/10 h
+step 286000  loss 0.058  lr 5.26e-05  0.16s/step  8.83/10 h
+step 286200  loss 0.055  lr 5.21e-05  0.16s/step  8.84/10 h
+step 286400  loss 0.062  lr 5.16e-05  0.16s/step  8.85/10 h
+step 286600  loss 0.061  lr 5.11e-05  0.16s/step  8.86/10 h
+step 286800  loss 0.053  lr 5.07e-05  0.16s/step  8.87/10 h
+step 287000  loss 0.053  lr 5.02e-05  0.16s/step  8.88/10 h
+step 287200  loss 0.060  lr 4.97e-05  0.16s/step  8.89/10 h
+step 287400  loss 0.057  lr 4.93e-05  0.14s/step  8.89/10 h
+step 287600  loss 0.056  lr 4.89e-05  0.12s/step  8.90/10 h
+step 287800  loss 0.053  lr 4.86e-05  0.13s/step  8.91/10 h
+step 288000  loss 0.057  lr 4.82e-05  0.13s/step  8.91/10 h
+  valid: exact 55.6%  token errors 9.4%
+step 288200  loss 0.061  lr 4.78e-05  0.17s/step  8.92/10 h
+step 288400  loss 0.061  lr 4.73e-05  0.16s/step  8.93/10 h
+step 288600  loss 0.053  lr 4.68e-05  0.16s/step  8.94/10 h
+step 288800  loss 0.053  lr 4.64e-05  0.17s/step  8.95/10 h
+step 289000  loss 0.058  lr 4.59e-05  0.17s/step  8.96/10 h
+step 289200  loss 0.061  lr 4.54e-05  0.17s/step  8.97/10 h
+step 289400  loss 0.060  lr 4.50e-05  0.17s/step  8.98/10 h
+step 289600  loss 0.055  lr 4.46e-05  0.15s/step  8.99/10 h
+step 289800  loss 0.053  lr 4.42e-05  0.12s/step  8.99/10 h
+step 290000  loss 0.057  lr 4.39e-05  0.14s/step  9.00/10 h
+step 290200  loss 0.058  lr 4.36e-05  0.12s/step  9.01/10 h
+step 290400  loss 0.062  lr 4.33e-05  0.12s/step  9.02/10 h
+step 290600  loss 0.054  lr 4.29e-05  0.12s/step  9.02/10 h
+step 290800  loss 0.060  lr 4.26e-05  0.12s/step  9.03/10 h
+step 291000  loss 0.067  lr 4.23e-05  0.14s/step  9.04/10 h
+  valid: exact 55.7%  token errors 9.4%
+step 291200  loss 0.057  lr 4.19e-05  0.15s/step  9.04/10 h
+step 291400  loss 0.060  lr 4.16e-05  0.13s/step  9.05/10 h
+step 291600  loss 0.060  lr 4.13e-05  0.13s/step  9.06/10 h
+step 291800  loss 0.058  lr 4.09e-05  0.13s/step  9.07/10 h
+step 292000  loss 0.062  lr 4.06e-05  0.13s/step  9.07/10 h
+step 292200  loss 0.065  lr 4.03e-05  0.12s/step  9.08/10 h
+step 292400  loss 0.050  lr 4.00e-05  0.12s/step  9.09/10 h
+step 292600  loss 0.058  lr 3.97e-05  0.12s/step  9.09/10 h
+step 292800  loss 0.059  lr 3.95e-05  0.12s/step  9.10/10 h
+step 293000  loss 0.058  lr 3.92e-05  0.12s/step  9.11/10 h
+step 293200  loss 0.064  lr 3.89e-05  0.12s/step  9.11/10 h
+step 293400  loss 0.056  lr 3.86e-05  0.12s/step  9.12/10 h
+step 293600  loss 0.063  lr 3.83e-05  0.12s/step  9.13/10 h
+step 293800  loss 0.051  lr 3.80e-05  0.12s/step  9.13/10 h
+step 294000  loss 0.052  lr 3.78e-05  0.12s/step  9.14/10 h
+  valid: exact 56.5%  token errors 9.4%
+step 294200  loss 0.066  lr 3.75e-05  0.13s/step  9.15/10 h
+step 294400  loss 0.051  lr 3.72e-05  0.12s/step  9.15/10 h
+step 294600  loss 0.061  lr 3.70e-05  0.12s/step  9.16/10 h
+step 294800  loss 0.055  lr 3.67e-05  0.12s/step  9.17/10 h
+step 295000  loss 0.057  lr 3.64e-05  0.12s/step  9.17/10 h
+step 295200  loss 0.058  lr 3.62e-05  0.12s/step  9.18/10 h
+step 295400  loss 0.059  lr 3.59e-05  0.12s/step  9.19/10 h
+step 295600  loss 0.063  lr 3.57e-05  0.12s/step  9.19/10 h
+step 295800  loss 0.055  lr 3.54e-05  0.12s/step  9.20/10 h
+step 296000  loss 0.057  lr 3.51e-05  0.13s/step  9.21/10 h
+step 296200  loss 0.056  lr 3.49e-05  0.13s/step  9.21/10 h
+step 296400  loss 0.055  lr 3.46e-05  0.13s/step  9.22/10 h
+step 296600  loss 0.056  lr 3.42e-05  0.19s/step  9.23/10 h
+step 296800  loss 0.054  lr 3.39e-05  0.15s/step  9.24/10 h
+step 297000  loss 0.061  lr 3.36e-05  0.16s/step  9.25/10 h
+  valid: exact 55.3%  token errors 9.5%
+step 297200  loss 0.052  lr 3.33e-05  0.15s/step  9.26/10 h
+step 297400  loss 0.051  lr 3.30e-05  0.13s/step  9.26/10 h
+step 297600  loss 0.063  lr 3.28e-05  0.13s/step  9.27/10 h
+step 297800  loss 0.060  lr 3.25e-05  0.15s/step  9.28/10 h
+step 298000  loss 0.057  lr 3.22e-05  0.17s/step  9.29/10 h
+step 298200  loss 0.056  lr 3.18e-05  0.18s/step  9.30/10 h
+step 298400  loss 0.052  lr 3.15e-05  0.18s/step  9.31/10 h
+step 298600  loss 0.059  lr 3.12e-05  0.18s/step  9.32/10 h
+step 298800  loss 0.058  lr 3.08e-05  0.18s/step  9.33/10 h
+step 299000  loss 0.056  lr 3.05e-05  0.18s/step  9.34/10 h
+step 299200  loss 0.061  lr 3.02e-05  0.18s/step  9.35/10 h
+step 299400  loss 0.058  lr 2.99e-05  0.18s/step  9.36/10 h
+step 299600  loss 0.060  lr 2.96e-05  0.18s/step  9.37/10 h
+step 299800  loss 0.058  lr 2.93e-05  0.17s/step  9.38/10 h
+step 300000  loss 0.051  lr 2.91e-05  0.13s/step  9.39/10 h
+  valid: exact 56.0%  token errors 9.3%
+step 300200  loss 0.050  lr 2.88e-05  0.20s/step  9.40/10 h
+step 300400  loss 0.053  lr 2.85e-05  0.16s/step  9.41/10 h
+step 300600  loss 0.052  lr 2.83e-05  0.13s/step  9.41/10 h
+step 300800  loss 0.051  lr 2.81e-05  0.12s/step  9.42/10 h
+step 301000  loss 0.054  lr 2.79e-05  0.14s/step  9.43/10 h
+step 301200  loss 0.059  lr 2.77e-05  0.13s/step  9.43/10 h
+step 301400  loss 0.056  lr 2.75e-05  0.12s/step  9.44/10 h
+step 301600  loss 0.051  lr 2.74e-05  0.12s/step  9.45/10 h
+step 301800  loss 0.056  lr 2.72e-05  0.12s/step  9.45/10 h
+step 302000  loss 0.056  lr 2.70e-05  0.12s/step  9.46/10 h
+step 302200  loss 0.053  lr 2.69e-05  0.12s/step  9.47/10 h
+step 302400  loss 0.061  lr 2.67e-05  0.12s/step  9.47/10 h
+step 302600  loss 0.060  lr 2.65e-05  0.12s/step  9.48/10 h
+step 302800  loss 0.064  lr 2.63e-05  0.12s/step  9.49/10 h
+step 303000  loss 0.058  lr 2.62e-05  0.13s/step  9.49/10 h
+  valid: exact 55.7%  token errors 9.4%
+step 303200  loss 0.053  lr 2.60e-05  0.14s/step  9.50/10 h
+step 303400  loss 0.049  lr 2.58e-05  0.14s/step  9.51/10 h
+step 303600  loss 0.056  lr 2.56e-05  0.13s/step  9.52/10 h
+step 303800  loss 0.055  lr 2.54e-05  0.16s/step  9.53/10 h
+step 304000  loss 0.053  lr 2.52e-05  0.17s/step  9.53/10 h
+step 304200  loss 0.052  lr 2.50e-05  0.16s/step  9.54/10 h
+step 304400  loss 0.054  lr 2.48e-05  0.16s/step  9.55/10 h
+step 304600  loss 0.059  lr 2.46e-05  0.16s/step  9.56/10 h
+step 304800  loss 0.053  lr 2.44e-05  0.17s/step  9.57/10 h
+step 305000  loss 0.054  lr 2.43e-05  0.16s/step  9.58/10 h
+step 305200  loss 0.048  lr 2.41e-05  0.17s/step  9.59/10 h
+step 305400  loss 0.057  lr 2.39e-05  0.17s/step  9.60/10 h
+step 305600  loss 0.053  lr 2.37e-05  0.15s/step  9.61/10 h
+step 305800  loss 0.058  lr 2.36e-05  0.12s/step  9.61/10 h
+step 306000  loss 0.064  lr 2.35e-05  0.14s/step  9.62/10 h
+  valid: exact 55.8%  token errors 9.3%
+step 306200  loss 0.051  lr 2.33e-05  0.14s/step  9.63/10 h
+step 306400  loss 0.054  lr 2.32e-05  0.13s/step  9.64/10 h
+step 306600  loss 0.053  lr 2.31e-05  0.13s/step  9.64/10 h
+step 306800  loss 0.054  lr 2.30e-05  0.12s/step  9.65/10 h
+step 307000  loss 0.061  lr 2.28e-05  0.12s/step  9.66/10 h
+step 307200  loss 0.056  lr 2.27e-05  0.14s/step  9.66/10 h
+step 307400  loss 0.054  lr 2.26e-05  0.13s/step  9.67/10 h
+step 307600  loss 0.045  lr 2.25e-05  0.12s/step  9.68/10 h
+step 307800  loss 0.055  lr 2.24e-05  0.12s/step  9.68/10 h
+step 308000  loss 0.053  lr 2.23e-05  0.12s/step  9.69/10 h
+step 308200  loss 0.056  lr 2.22e-05  0.12s/step  9.70/10 h
+step 308400  loss 0.050  lr 2.21e-05  0.12s/step  9.70/10 h
+step 308600  loss 0.063  lr 2.20e-05  0.12s/step  9.71/10 h
+step 308800  loss 0.053  lr 2.19e-05  0.12s/step  9.72/10 h
+step 309000  loss 0.052  lr 2.18e-05  0.12s/step  9.72/10 h
+  valid: exact 55.5%  token errors 9.4%
+step 309200  loss 0.054  lr 2.17e-05  0.13s/step  9.73/10 h
+step 309400  loss 0.055  lr 2.17e-05  0.12s/step  9.74/10 h
+step 309600  loss 0.051  lr 2.16e-05  0.14s/step  9.75/10 h
+step 309800  loss 0.055  lr 2.15e-05  0.12s/step  9.75/10 h
+step 310000  loss 0.054  lr 2.14e-05  0.12s/step  9.76/10 h
+step 310200  loss 0.058  lr 2.13e-05  0.13s/step  9.77/10 h
+step 310400  loss 0.058  lr 2.12e-05  0.12s/step  9.77/10 h
+step 310600  loss 0.054  lr 2.12e-05  0.13s/step  9.78/10 h
+step 310800  loss 0.062  lr 2.11e-05  0.19s/step  9.79/10 h
+step 311000  loss 0.052  lr 2.10e-05  0.15s/step  9.80/10 h
+step 311200  loss 0.055  lr 2.09e-05  0.12s/step  9.81/10 h
+step 311400  loss 0.057  lr 2.09e-05  0.12s/step  9.81/10 h
+step 311600  loss 0.050  lr 2.08e-05  0.12s/step  9.82/10 h
+step 311800  loss 0.050  lr 2.07e-05  0.13s/step  9.83/10 h
+step 312000  loss 0.055  lr 2.07e-05  0.12s/step  9.83/10 h
+  valid: exact 55.9%  token errors 9.5%
+step 312200  loss 0.056  lr 2.06e-05  0.13s/step  9.84/10 h
+step 312400  loss 0.049  lr 2.06e-05  0.12s/step  9.85/10 h
+step 312600  loss 0.052  lr 2.05e-05  0.12s/step  9.85/10 h
+step 312800  loss 0.056  lr 2.05e-05  0.12s/step  9.86/10 h
+step 313000  loss 0.055  lr 2.04e-05  0.12s/step  9.87/10 h
+step 313200  loss 0.056  lr 2.04e-05  0.12s/step  9.87/10 h
+step 313400  loss 0.066  lr 2.03e-05  0.13s/step  9.88/10 h
+step 313600  loss 0.054  lr 2.03e-05  0.12s/step  9.89/10 h
+step 313800  loss 0.063  lr 2.03e-05  0.12s/step  9.89/10 h
+step 314000  loss 0.051  lr 2.02e-05  0.12s/step  9.90/10 h
+step 314200  loss 0.061  lr 2.02e-05  0.12s/step  9.91/10 h
+step 314400  loss 0.048  lr 2.02e-05  0.13s/step  9.91/10 h
+step 314600  loss 0.056  lr 2.01e-05  0.12s/step  9.92/10 h
+step 314800  loss 0.055  lr 2.01e-05  0.12s/step  9.93/10 h
+step 315000  loss 0.052  lr 2.01e-05  0.12s/step  9.93/10 h
+  valid: exact 55.9%  token errors 9.3%
+step 315200  loss 0.056  lr 2.01e-05  0.13s/step  9.94/10 h
+step 315400  loss 0.056  lr 2.01e-05  0.12s/step  9.95/10 h
+step 315600  loss 0.057  lr 2.00e-05  0.12s/step  9.96/10 h
+step 315800  loss 0.051  lr 2.00e-05  0.12s/step  9.96/10 h
+step 316000  loss 0.059  lr 2.00e-05  0.12s/step  9.97/10 h
+step 316200  loss 0.049  lr 2.00e-05  0.14s/step  9.98/10 h
+step 316400  loss 0.050  lr 2.00e-05  0.14s/step  9.98/10 h
+step 316600  loss 0.057  lr 2.00e-05  0.14s/step  9.99/10 h
+step 316800  loss 0.055  lr 2.00e-05  0.13s/step  10.00/10 h
+resuming from step 316513 (9.99 h done)
+model: 7.0M parameters on cuda
+step 316600  loss 0.055  lr 2.00e-05  0.08s/step  9.99/10 h
+step 316800  loss 0.053  lr 2.00e-05  0.11s/step  10.00/10 h
+Before tuning on your writing: 64.6% of 113 practice formulas exactly right, token errors 11.7%
+Before tuning on your writing: 13.2% of 425 homework lines exactly right, token errors 35.9%
+  fine-tune step 100 loss 0.075
+  fine-tune step 200 loss 0.048
+  fine-tune step 300 loss 0.078
+  fine-tune step 400 loss 0.209
+  fine-tune step 500 loss 0.086
+  fine-tune step 600 loss 0.044
+  fine-tune step 700 loss 0.045
+  fine-tune step 800 loss 0.283
+  fine-tune step 900 loss 0.081
+  fine-tune step 1000 loss 0.044
+  fine-tune step 1100 loss 0.035
+  fine-tune step 1200 loss 0.226
+  fine-tune step 1300 loss 0.130
+  fine-tune step 1400 loss 0.048
+  fine-tune step 1500 loss 0.263
+  fine-tune step 1600 loss 0.021
+  fine-tune step 1700 loss 0.066
+  fine-tune step 1800 loss 0.075
+  fine-tune step 1900 loss 0.047
+  fine-tune step 2000 loss 0.170
+  fine-tune step 2100 loss 0.029
+  fine-tune step 2200 loss 0.171
+  fine-tune step 2300 loss 0.038
+  fine-tune step 2400 loss 0.035
+  fine-tune step 2500 loss 0.071
+  fine-tune step 2600 loss 0.030
+  fine-tune step 2700 loss 0.049
+Fold 1 (formulas it never saw): 82.1% of 56 practice formulas exactly right, token errors 7.4%
+Fold 1 (homework notes it never saw): 28.0% of 161 homework lines exactly right, token errors 21.4%
+  fine-tune step 100 loss 0.097
+  fine-tune step 200 loss 0.440
+  fine-tune step 300 loss 0.099
+  fine-tune step 400 loss 0.037
+  fine-tune step 500 loss 0.057
+  fine-tune step 600 loss 0.052
+  fine-tune step 700 loss 0.163
+  fine-tune step 800 loss 0.031
+  fine-tune step 900 loss 0.043
+  fine-tune step 1000 loss 0.247
+  fine-tune step 1100 loss 0.023
+  fine-tune step 1200 loss 0.115
+  fine-tune step 1300 loss 0.050
+  fine-tune step 1400 loss 0.554
+  fine-tune step 1500 loss 0.065
+  fine-tune step 1600 loss 0.036
+  fine-tune step 1700 loss 0.025
+  fine-tune step 1800 loss 0.040
+  fine-tune step 1900 loss 0.196
+  fine-tune step 2000 loss 0.126
+  fine-tune step 2100 loss 0.046
+  fine-tune step 2200 loss 0.016
+  fine-tune step 2300 loss 0.028
+  fine-tune step 2400 loss 0.086
+  fine-tune step 2500 loss 0.029
+  fine-tune step 2600 loss 0.112
+  fine-tune step 2700 loss 0.035
+  fine-tune step 2800 loss 0.021
+  fine-tune step 2900 loss 0.008
+  fine-tune step 3000 loss 0.202
+  fine-tune step 3100 loss 0.127
+Fold 2 (formulas it never saw): 73.7% of 57 practice formulas exactly right, token errors 5.9%
+Fold 2 (homework notes it never saw): 26.9% of 264 homework lines exactly right, token errors 22.0%
+Tuned, on formulas it never saw: 88/113
+Tuned, on homework notes it never saw: 116/425
+  fine-tune step 100 loss 0.287
+  fine-tune step 200 loss 0.248
+  fine-tune step 300 loss 0.508
+  fine-tune step 400 loss 0.381
+  fine-tune step 500 loss 0.092
+  fine-tune step 600 loss 0.120
+  fine-tune step 700 loss 0.098
+  fine-tune step 800 loss 0.403
+  fine-tune step 900 loss 0.463
+  fine-tune step 1000 loss 0.352
+  fine-tune step 1100 loss 0.109
+  fine-tune step 1200 loss 0.075
+  fine-tune step 1300 loss 0.067
+  fine-tune step 1400 loss 0.045
+  fine-tune step 1500 loss 0.057
+  fine-tune step 1600 loss 0.231
+  fine-tune step 1700 loss 0.394
+  fine-tune step 1800 loss 0.165
+  fine-tune step 1900 loss 0.039
+  fine-tune step 2000 loss 0.037
+  fine-tune step 2100 loss 0.130
+  fine-tune step 2200 loss 0.242
+  fine-tune step 2300 loss 0.032
+  fine-tune step 2400 loss 0.060
+  fine-tune step 2500 loss 0.039
+  fine-tune step 2600 loss 0.026
+  fine-tune step 2700 loss 0.045
+  fine-tune step 2800 loss 0.048
+  fine-tune step 2900 loss 0.028
+  fine-tune step 3000 loss 0.104
+  fine-tune step 3100 loss 0.050
+  fine-tune step 3200 loss 0.174
+  fine-tune step 3300 loss 0.037
+  fine-tune step 3400 loss 0.046
+  fine-tune step 3500 loss 0.343
+  fine-tune step 3600 loss 0.270
+  fine-tune step 3700 loss 0.031
+  fine-tune step 3800 loss 0.044
+  fine-tune step 3900 loss 0.038
+  fine-tune step 4000 loss 0.052
+  fine-tune step 4100 loss 0.033
+  fine-tune step 4200 loss 0.047
+  fine-tune step 4300 loss 0.047
+  fine-tune step 4400 loss 0.211
+  fine-tune step 4500 loss 0.034
+  fine-tune step 4600 loss 0.034
+  fine-tune step 4700 loss 0.030
+  fine-tune step 4800 loss 0.199
+  fine-tune step 4900 loss 0.039
+  fine-tune step 5000 loss 0.111
+  fine-tune step 5100 loss 0.157
+  fine-tune step 5200 loss 0.057
+  fine-tune step 5300 loss 0.029
+  fine-tune step 5400 loss 0.031
