@@ -19,7 +19,7 @@ A handwriting-styled, math-aware notes app for Android: Samsung Galaxy Tab S9+ w
 Typing with Samsung's own recognizer: in a typed block, use Samsung's **S Pen to text** (write directly on the text field) or the Samsung Keyboard's handwriting mode.
 
 ## Build
-GitHub Actions builds a signed release APK on every push to `main` and publishes it under **Releases**. Every build uses the same signing key (`keystore/`), so new versions install over old ones.
+GitHub Actions builds a signed release APK on every push to `main` and publishes it under **Releases**. Every build is signed with the same release key, kept in the `SIGNING_KEYSTORE_B64` and `SIGNING_PASSWORD` Actions secrets (never in git), so new versions install over old ones.
 
 Local build: `gradle :app:assembleRelease` (needs the Android SDK, platform 35).
 

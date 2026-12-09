@@ -16,11 +16,13 @@ android {
     }
 
     signingConfigs {
+        // Release key lives in the SIGNING_KEYSTORE_B64 / SIGNING_PASSWORD Actions secrets, never in git.
+        // Locally: export SIGNING_KEYSTORE=/path/to/release.jks and SIGNING_PASSWORD=... before assembleRelease.
         release {
-            storeFile file('../keystore/inknotes.jks')
-            storePassword 'inknotes'
+            storeFile file(System.getenv('SIGNING_KEYSTORE') ?: 'release.jks')
+            storePassword System.getenv('SIGNING_PASSWORD')
             keyAlias 'inknotes'
-            keyPassword 'inknotes'
+            keyPassword System.getenv('SIGNING_PASSWORD')
         }
     }
 

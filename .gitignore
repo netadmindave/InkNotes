@@ -4,3 +4,7 @@ app/build/
 local.properties
 *.iml
 .idea/
+
+# signing keys live in Actions secrets — never commit them
+*.jks
+*.keystore
