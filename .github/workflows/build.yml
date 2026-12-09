@@ -23,8 +23,17 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Load signing key from secrets
+        env:
+          KS: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "::error::Add the SIGNING_KEYSTORE_B64 and SIGNING_PASSWORD repository secrets"; exit 1; fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
       - name: Build signed release APK
         env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
         run: gradle --no-daemon :app:assembleRelease
 
