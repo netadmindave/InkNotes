@@ -1,0 +1,12 @@
+V/SplashScreenExceptionList(  520): SplashScreen checking exception for package com.netadmindave.inknotes2 (target sdk:34) -> false
+V/GraphicsEnvironment( 3774): com.netadmindave.inknotes2 is not listed in per-application setting
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+D/ConnectivityService(  520): requestNetwork for uid/pid:10192/3774 activeRequest: null callbackRequest: 99 [NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+W/InputManager-JNI(  520): Input channel object '1902bc4 Splash Screen com.netadmindave.inknotes2 (client)' was disposed without first being removed with the input manager!
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+I/BlockstoreStorage( 1474): Clearing Blockstore Data for package com.netadmindave.inknotes2 [CONTEXT service_id=258 ]

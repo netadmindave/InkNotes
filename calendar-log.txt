@@ -1,0 +1,4 @@
+V/SplashScreenExceptionList(  520): SplashScreen checking exception for package com.netadmindave.inknotes2 (target sdk:34) -> false
+V/GraphicsEnvironment( 6432): com.netadmindave.inknotes2 is not listed in per-application setting
+D/CoreBackPreview(  520): Window{c4bac4e u0 Splash Screen com.netadmindave.inknotes2 EXITING}: Setting back callback null
+W/InputManager-JNI(  520): Input channel object 'c4bac4e Splash Screen com.netadmindave.inknotes2 (client)' was disposed without first being removed with the input manager!
