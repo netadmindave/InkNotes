@@ -2,7 +2,7 @@ name: Build InkNotes 2
 
 on:
   push:
-    branches: [ v2-rust ]
+    branches: [ v2-rust, v3-lab ]
   workflow_dispatch:
 
 permissions:
@@ -57,6 +57,7 @@ jobs:
           path: out/*.apk
 
       - name: Publish release
+        if: github.ref == 'refs/heads/v2-rust'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.0.${{ github.run_number }}
