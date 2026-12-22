@@ -193,6 +193,25 @@ class MainActivity : ComponentActivity() {
             "textedit" -> { val (p, x, y) = ink.visibleSpot(); editing = ItemEdit(p, jo("id" to newItemId(), "type" to "text", "x" to x.toDouble(), "y" to y.toDouble(), "w" to 0,
                 "src" to "Styled text with x^2 + 1 = y inside", "style" to jo("font" to "serif", "size" to 1.3, "bold" to true, "color" to "#2563eb", "align" to "center"))) }
             "pdfpick" -> {}
+            "main" -> {}
+            "views" -> showViews = "experiment"
+            "calendar" -> showCalendar = true
+            "new" -> showNew = true
+            "today" -> openToday()
+            "history" -> { saveNow(); showHistory = true }
+            "experiment" -> {
+                newNote("Lab/Experiments", kind = "experiment", title = "Laser warm-up")
+                updateFields(fields.map { when (it.k) { "Project" -> it.copy(v = "dn/dT"); "Status" -> it.copy(v = "In progress"); "Instruments" -> it.copy(v = "Vescent ICE, Thorlabs PM100D"); else -> it } })
+                updateTags(listOf("laser", "warmup")); stampAt()
+                Core.call(h, "upsertItem", jo("page" to 0, "item" to jo("id" to newItemId(), "type" to "text", "x" to MARGIN_L.toDouble(), "y" to 160.0, "w" to 0, "src" to "Power stable after 20 min at 1550 nm")))
+                ink.sync(); changed()
+            }
+            "csv" -> {
+                val f = java.io.File(store.vault.dir(notePath ?: return), "warmup.csv")
+                f.writeText("time_s,power_mW,temp_C\n" + (0..600 step 5).joinToString("\n") { t -> "$t,${"%.3f".format(10 - 3 * Math.exp(-t / 120.0) + 0.05 * Math.sin(t / 7.0))},${"%.2f".format(25 + 2 * (1 - Math.exp(-t / 200.0)))}" })
+                Core.call(h, "upsertItem", jo("page" to 0, "item" to jo("id" to newItemId(), "type" to "file", "x" to MARGIN_L.toDouble(), "y" to 260.0, "w" to 0, "file" to "warmup.csv", "src" to "warmup.csv")))
+                ink.sync(); changed(); preview = f
+            }
         }
     }
 

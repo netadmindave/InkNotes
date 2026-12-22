@@ -73,3 +73,14 @@ jobs:
           files: out/*.apk
           prerelease: true
           make_latest: false
+
+      - name: Publish lab-notebook build
+        if: github.ref == 'refs/heads/v3-lab'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v3.0.${{ github.run_number }}
+          target_commitish: v3-lab
+          name: InkNotes 3.0.${{ github.run_number }} (lab notebook, test build)
+          files: out/*.apk
+          prerelease: true
+          make_latest: false

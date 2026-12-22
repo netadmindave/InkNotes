@@ -5,6 +5,9 @@ on:
     branches: [ v3-lab ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -35,6 +38,15 @@ jobs:
         with:
           name: InkNotes-windows
           path: desktop/build/compose/binaries/main/msi/*.msi
+      - name: Publish installer
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: win-3.0.${{ github.run_number }}
+          target_commitish: v3-lab
+          name: InkNotes for Windows 3.0.${{ github.run_number }} (test build)
+          files: desktop/build/compose/binaries/main/msi/*.msi
+          prerelease: true
+          make_latest: false
 
   sync-test:
     runs-on: ubuntu-latest
