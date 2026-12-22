@@ -35,3 +35,36 @@ jobs:
         with:
           name: InkNotes-windows
           path: desktop/build/compose/binaries/main/msi/*.msi
+
+  sync-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Engine for Linux
+        working-directory: core
+        run: cargo build --release --no-default-features
+      - name: WebDAV server shaped like Nextcloud
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p /tmp/dav
+          nohup rclone serve webdav /tmp/dav --addr 127.0.0.1:8088 --baseurl /remote.php/dav/files/test --user test --pass pw > /tmp/rclone.log 2>&1 &
+          sleep 3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Sync tests (two devices)
+        env:
+          WEBDAV_SERVER: http://127.0.0.1:8088
+        run: gradle --no-daemon :shared:test -Dinkcore.dir=$PWD/core/target/release
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-test-report
+          path: shared/build/reports/tests

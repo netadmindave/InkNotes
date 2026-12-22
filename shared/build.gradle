@@ -14,3 +14,8 @@ dependencies {
     testImplementation 'org.json:json:20240303'
     testImplementation 'junit:junit:4.13.2'
 }
+
+test {
+    systemProperty 'inkcore.path', (System.getProperty('inkcore.dir') ?: '') + '/libinkcore.so'
+    testLogging { exceptionFormat = 'full'; events 'failed', 'passed' }
+}
