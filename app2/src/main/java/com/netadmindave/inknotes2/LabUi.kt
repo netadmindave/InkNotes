@@ -174,6 +174,7 @@ fun MainActivity.Sidebar() {
             SmallLink("Backup") { backup() }
             SmallLink("Restore") { restorePublic() }
             SmallLink("Settings") { settings = true }
+            SmallLink("📖 Manual") { showManual = true }
         }
     }
     newFolder?.let { parent ->
@@ -787,7 +788,9 @@ fun MainActivity.CloudSettings() {
     var calendars by remember { mutableStateOf(listOf<Pair<String, String>>()) }
     var status by remember { mutableStateOf("") }
     fun saveCfg() { store.set("ncServer", server.trim()); store.set("ncUser", user.trim()); store.set("ncPassword", pass.trim()); store.set("ncFolder", dir.trim().ifBlank { "InkNotes" }); store.set("ncCalendar", cal) }
-    Text("Nextcloud sync", Modifier.padding(top = 14.dp), fontWeight = FontWeight.Bold)
+    Text("InkNotes ${appVersion()}", Modifier.padding(top = 14.dp), fontSize = 12.sp, color = Muted)
+    TextButton(onClick = { showManual = true }, contentPadding = PaddingValues(0.dp)) { Text("📖 Open the manual") }
+    Text("Nextcloud sync", Modifier.padding(top = 6.dp), fontWeight = FontWeight.Bold)
     Text("Everything stays on this device and works offline; it syncs with this Nextcloud folder when online. Use an app password (Nextcloud → Settings → Security).", fontSize = 12.sp, color = Muted)
     OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Server, e.g. https://cloud.example.com") })
     OutlinedTextField(user, { user = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("User name") })
@@ -812,5 +815,85 @@ fun MainActivity.CloudSettings() {
     Column {
         if (calendars.isNotEmpty()) FilterChip(cal.isBlank(), { cal = ""; store.set("ncCalendar", "") }, { Text("Don't log lab sessions") }, Modifier.padding(2.dp))
         for ((name, url) in calendars) FilterChip(cal == url, { cal = url; store.set("ncCalendar", url) }, { Text("📅 $name") }, Modifier.padding(2.dp))
+    }
+}
+
+
+/* ============================================================== manual */
+
+fun MainActivity.appVersion(): String = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
+
+/** The built-in manual (shared/src/main/resources/inknotes/manual.md), with a section list to jump to. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MainActivity.ManualDialog() {
+    val md = remember { Manual.text() }
+    val blocks = remember(md) { Manual.blocks(md) }
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val sections = blocks.withIndex().filter { it.value.first == "h2" }
+    Dialog(onDismissRequest = { showManual = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxWidth(if (narrow) 1f else 0.9f).fillMaxHeight(if (narrow) 1f else 0.92f), shape = RoundedCornerShape(if (narrow) 0.dp else 16.dp), color = Color(0xFFFBF8F1)) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("📖 Manual", fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.weight(1f))
+                    Text(appVersion(), fontSize = 12.sp, color = Muted)
+                    IconButton(onClick = { showManual = false }) { Icon(Icons.Filled.Close, "Close") }
+                }
+                FlowRow(Modifier.heightIn(max = 140.dp).verticalScroll(rememberScrollState())) {
+                    for ((i, b) in sections) AssistChip(onClick = { scope.launch { list.animateScrollToItem(i) } }, label = { Text(b.second, fontSize = 12.sp) }, modifier = Modifier.padding(2.dp))
+                }
+                HorizontalDivider()
+                LazyColumn(Modifier.weight(1f), state = list) {
+                    items(blocks.size) { i ->
+                        val (kind, text) = blocks[i]
+                        when (kind) {
+                            "h1" -> Text(text, fontFamily = Hand, fontSize = 34.sp, color = Accent, modifier = Modifier.padding(top = 8.dp))
+                            "h2" -> Text(text, fontWeight = FontWeight.Bold, fontSize = 19.sp, color = InkC, modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
+                            "li" -> Row(Modifier.padding(start = 6.dp, top = 2.dp)) { Text("•  ", fontSize = 15.sp); Text(Manual.styled(text), fontSize = 15.sp) }
+                            "li2" -> Row(Modifier.padding(start = 26.dp, top = 2.dp)) { Text("◦  ", fontSize = 15.sp); Text(Manual.styled(text), fontSize = 15.sp) }
+                            "ol" -> Row(Modifier.padding(start = 6.dp, top = 2.dp)) { Text(text.substringBefore(' ') + "  ", fontSize = 15.sp, fontWeight = FontWeight.Bold); Text(Manual.styled(text.substringAfter(' ')), fontSize = 15.sp) }
+                            else -> Text(Manual.styled(text), fontSize = 15.sp, modifier = Modifier.padding(vertical = 4.dp))
+                        }
+                    }
+                    item { Spacer(Modifier.height(40.dp)) }
+                }
+            }
+        }
+    }
+}
+
+/** Tiny Markdown reader for the manual: headings, bullets, numbered steps, **bold** and `code`. */
+object Manual {
+    fun text(): String = Manual::class.java.getResourceAsStream("/inknotes/manual.md")?.bufferedReader()?.readText() ?: "# InkNotes manual\n\nThe manual is missing from this build."
+
+    fun blocks(md: String): List<Pair<String, String>> {
+        val out = mutableListOf<Pair<String, String>>()
+        for (raw in md.lines()) {
+            val l = raw.trimEnd()
+            when {
+                l.isBlank() -> {}
+                l.startsWith("## ") -> out += "h2" to l.removePrefix("## ")
+                l.startsWith("# ") -> out += "h1" to l.removePrefix("# ")
+                l.startsWith("  - ") || l.startsWith("    - ") -> out += "li2" to l.trim().removePrefix("- ")
+                l.startsWith("- ") -> out += "li" to l.removePrefix("- ")
+                Regex("^\\d+\\. ").containsMatchIn(l) -> out += "ol" to l
+                else -> out += "p" to l
+            }
+        }
+        return out
+    }
+
+    fun styled(s: String): androidx.compose.ui.text.AnnotatedString = androidx.compose.ui.text.buildAnnotatedString {
+        var i = 0
+        val t = s.replace("\\\\", "\\").replace(Regex("\\$([^$]+)\\$")) { it.groupValues[1] }
+        while (i < t.length) {
+            when {
+                t.startsWith("**", i) -> { val e = t.indexOf("**", i + 2); if (e < 0) { append(t.substring(i)); i = t.length } else { pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)); append(t.substring(i + 2, e)); pop(); i = e + 2 } }
+                t[i] == '`' -> { val e = t.indexOf('`', i + 1); if (e < 0) { append(t.substring(i)); i = t.length } else { pushStyle(androidx.compose.ui.text.SpanStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, background = Color(0xFFEFE8DA))); append(t.substring(i + 1, e)); pop(); i = e + 1 } }
+                t[i] == '*' -> { val e = t.indexOf('*', i + 1); if (e < 0) { append(t.substring(i)); i = t.length } else { pushStyle(androidx.compose.ui.text.SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)); append(t.substring(i + 1, e)); pop(); i = e + 1 } }
+                else -> { append(t[i]); i++ }
+            }
+        }
     }
 }

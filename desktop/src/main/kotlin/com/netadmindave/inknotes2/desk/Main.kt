@@ -109,6 +109,7 @@ class DeskApp(val vault: Vault) {
     var views by mutableStateOf<String?>(null)
     var plot by mutableStateOf<File?>(null)
     var message by mutableStateOf<String?>(null)
+    var manual by mutableStateOf(false)
     var edited = false
     var lastSaved: String? = null
     var lastMtime = 0L
@@ -307,6 +308,7 @@ class DeskApp(val vault: Vault) {
             if (history) HistoryDialog()
             views?.let { ViewsDialog(it) }
             plot?.let { PlotDialog(it) }
+            if (manual) ManualDialog()
         }
     }
 
@@ -356,6 +358,7 @@ class DeskApp(val vault: Vault) {
                 TextButton(onClick = { views = "experiment" }) { Text("Experiments", fontSize = 13.sp) }
                 TextButton(onClick = { views = "paper" }) { Text("Papers", fontSize = 13.sp) }
                 TextButton(onClick = { settings = true }) { Text("Settings", fontSize = 13.sp) }
+                TextButton(onClick = { manual = true }) { Text("Manual", fontSize = 13.sp) }
             }
         }
     }
@@ -378,6 +381,7 @@ class DeskApp(val vault: Vault) {
             Box {
                 IconButton(onClick = { more = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(more, { more = false }) {
+                    DropdownMenuItem(text = { Text("📖 Manual") }, onClick = { more = false; manual = true })
                     DropdownMenuItem(text = { Text("Edit history…") }, onClick = { more = false; save(); history = true })
                     DropdownMenuItem(text = { Text("New page at the end") }, onClick = { more = false; op("addPage", jo("at" to 9999, "now" to System.currentTimeMillis())) })
                     DropdownMenuItem(text = { Text("Copy as Markdown (for AI)") }, onClick = {
@@ -690,6 +694,33 @@ class DeskApp(val vault: Vault) {
                         val path = Path(); var i = 0
                         while (i + 1 < p.size) { val X = 40 + (p[i] - x0) / (x1 - x0) * (size.width - 60); val Y = size.height - 30 - (p[i + 1] - y0) / (y1 - y0) * (size.height - 50); if (i == 0) path.moveTo(X, Y) else path.lineTo(X, Y); i += 2 }
                         drawPath(path, colors[s % 4], style = Stroke(2f))
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    fun ManualDialog() {
+        val md = remember { DeskApp::class.java.getResourceAsStream("/inknotes/manual.md")?.bufferedReader()?.readText() ?: "# Manual missing" }
+        val lines = remember(md) { md.lines().filter { it.isNotBlank() } }
+        val list = androidx.compose.foundation.lazy.rememberLazyListState()
+        val sc = rememberCoroutineScope()
+        DialogWindow(onCloseRequest = { manual = false }, title = "InkNotes manual", state = rememberDialogState(width = 900.dp, height = 800.dp)) {
+            Row(Modifier.fillMaxSize().background(PaperC)) {
+                Column(Modifier.width(220.dp).fillMaxHeight().background(Color(0xFFF3EEE2)).verticalScroll(rememberScrollState()).padding(8.dp)) {
+                    lines.forEachIndexed { i, l -> if (l.startsWith("## ")) Text(l.removePrefix("## "), Modifier.fillMaxWidth().clickable { sc.launch { list.animateScrollToItem(i) } }.padding(6.dp), fontSize = 13.sp) }
+                }
+                LazyColumn(Modifier.weight(1f).padding(16.dp), state = list) {
+                    items(lines.size) { i ->
+                        val l = lines[i]
+                        val txt = l.replace("**", "").replace("`", "").replace("\\\\", "\\")
+                        when {
+                            l.startsWith("# ") -> Text(txt.removePrefix("# "), fontFamily = Hand, fontSize = 34.sp, color = Accent)
+                            l.startsWith("## ") -> Text(txt.removePrefix("## "), fontWeight = FontWeight.Bold, fontSize = 19.sp, color = InkC, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+                            l.trimStart().startsWith("- ") -> Text((if (l.startsWith(" ")) "      ◦ " else "•  ") + txt.trimStart().removePrefix("- "), fontSize = 14.sp, modifier = Modifier.padding(vertical = 2.dp))
+                            else -> Text(txt, fontSize = 14.sp, modifier = Modifier.padding(vertical = 3.dp))
+                        }
                     }
                 }
             }
