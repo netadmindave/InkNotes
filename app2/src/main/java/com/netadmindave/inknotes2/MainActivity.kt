@@ -122,6 +122,8 @@ class MainActivity : ComponentActivity() {
 
     // ui
     var drawer by mutableStateOf(true)
+    var narrow = false
+    var showManual by mutableStateOf(false)
     var hasSel by mutableStateOf(false)
     var keepInk by mutableStateOf(false)
     var busy by mutableStateOf<String?>(null)
@@ -194,6 +196,8 @@ class MainActivity : ComponentActivity() {
                 "src" to "Styled text with x^2 + 1 = y inside", "style" to jo("font" to "serif", "size" to 1.3, "bold" to true, "color" to "#2563eb", "align" to "center"))) }
             "pdfpick" -> {}
             "main" -> {}
+            "manual" -> showManual = true
+            "drawer" -> { drawer = true }
             "views" -> showViews = "experiment"
             "calendar" -> showCalendar = true
             "new" -> showNew = true
@@ -296,6 +300,7 @@ class MainActivity : ComponentActivity() {
         if (h == 0L) { toast("Couldn't open that note"); return }
         notePath = path
         OpenNote.path = path
+        if (narrow && drawer) drawer = false
         MediaPath.noteDir = store.vault.dir(path)
         lastSavedJson = json
         lastSavedMtime = store.vault.file(path, Vault.INK).lastModified()
@@ -827,9 +832,10 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun Root() {
-        Box(Modifier.fillMaxSize().background(Desk).systemBarsPadding()) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(Desk).systemBarsPadding()) {
+            narrow = maxWidth < 720.dp
             Row(Modifier.fillMaxSize()) {
-                if (drawer) Sidebar()
+                if (drawer && !narrow) Sidebar()
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     TopBar()
                     ToolBar()
@@ -847,6 +853,12 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+            // phone: the side panel slides over the page; tap outside to close
+            if (drawer && narrow) {
+                Box(Modifier.fillMaxSize().background(Color(0x66000000)).clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { drawer = false; store.set("drawer", false) })
+                Surface(shadowElevation = 12.dp) { Sidebar() }
+            }
+            if (showManual) ManualDialog()
             editing?.let { ItemEditor(it) }
             if (training) Trainer()
             if (pdfChooser) PdfChooser()
@@ -906,6 +918,7 @@ class MainActivity : ComponentActivity() {
             Box {
                 IconButton(onClick = { more = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(more, { more = false }) {
+                    DropdownMenuItem(text = { Text("📖 Manual") }, onClick = { more = false; showManual = true })
                     DropdownMenuItem(text = { Text("Edit history…") }, onClick = { more = false; saveNow(); showHistory = true })
                     DropdownMenuItem(text = { Text("Move to folder…") }, onClick = { more = false; moving = true })
                     DropdownMenuItem(text = { Text(if (fieldsOpen) "Hide details" else "Show details (fields, tags)") }, onClick = { more = false; fieldsOpen = !fieldsOpen; store.set("fieldsOpen", fieldsOpen) })
