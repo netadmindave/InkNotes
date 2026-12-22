@@ -18,7 +18,8 @@ class SyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
         val r = Sync(store.vault, cfg, android.os.Build.MODEL).run()
         store.set("lastSyncMsg", r.toString()); store.set("lastSyncAt", System.currentTimeMillis())
         LabSessions(store.vault).push(cfg)
-        return if (r.error != null && r.error.startsWith("Offline")) Result.retry() else Result.success()
+        val err = r.error
+        return if (err != null && err.startsWith("Offline")) Result.retry() else Result.success()
     }
 
     companion object {
