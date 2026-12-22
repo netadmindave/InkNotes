@@ -197,7 +197,8 @@ class Vault(val root: File, private val tzMinutes: () -> Int = { java.util.TimeZ
         reindex(path)
     }
 
-    fun writeMarkdown(path: String, json: String = load(path) ?: return) {
+    fun writeMarkdown(path: String, given: String? = null) {
+        val json = given ?: load(path) ?: return
         val md = Core.util("toMarkdown", JSONObject().put("note", json).put("tz", tz())) as? String ?: return
         val f = File(dir(path), MD)
         val b = md.toByteArray()
@@ -300,7 +301,8 @@ class Vault(val root: File, private val tzMinutes: () -> Int = { java.util.TimeZ
     fun readVersion(v: Version): String = GZIPInputStream(v.file.inputStream()).use { it.readBytes().toString(Charsets.UTF_8) }
 
     /** Keep a snapshot of the note: forced (on close / before restore) or every 10 minutes while editing. */
-    fun snapshot(path: String, json: String = load(path) ?: return, force: Boolean = true) {
+    fun snapshot(path: String, given: String? = null, force: Boolean = true) {
+        val json = given ?: load(path) ?: return
         val vd = File(dir(path), VERSIONS)
         val list = versions(path)
         val hash = sha1(json.toByteArray()).take(10)

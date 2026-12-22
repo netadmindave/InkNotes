@@ -9,3 +9,4 @@ rootProject.name = "InkNotes"
 include ':app'
 include ':app2'
 include ':shared'
+include ':desktop'
