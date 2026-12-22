@@ -323,7 +323,7 @@ class Renderer(val ctx: Context) {
                 ItemBox(id, kind, RectF(x, y, x + dw * s, y + dh * s)) { c -> if (d != null) { c.save(); c.translate(x, y); c.scale(s, s); d.setBounds(0, 0, dw.toInt(), dh.toInt()); d.draw(c); c.restore() } }
             }
             "image" -> {
-                val f = File(File(ctx.filesDir, "media"), it.optString("file"))
+                val f = MediaPath.resolve(it.optString("file"))
                 val bm = image(f)
                 if (w <= 0) w = minOf(360f, pageW - x - MARGIN_R)
                 val cr = cropOf(it)
@@ -352,6 +352,41 @@ class Renderer(val ctx: Context) {
                     c.drawRect(x, y, x + tw, y + th, gridP)
                     var xx = x; for (k in 0 until ncols - 1) { xx += cw[k]; c.drawLine(xx, y, xx, y + th, gridP) }
                     yy = y; for (r in 0 until rows - 1) { yy += rh[r]; c.drawLine(x, yy, x + tw, yy, gridP) }
+                }
+            }
+            "stamp" -> {
+                // timestamp: a muted pill with a thin rule across the page
+                val label = it.optString("src")
+                val tp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF7A6A8E.toInt(); textSize = 15f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD) }
+                val tw = tp.measureText(label)
+                val rule = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x337A6A8E; strokeWidth = 1.2f }
+                val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x1F7A6A8E }
+                val right = pageW - MARGIN_R
+                ItemBox(id, kind, RectF(x, y, x + tw + 20f, y + 26f)) { c ->
+                    c.drawLine(x + tw + 26f, y + 13f, right, y + 13f, rule)
+                    c.drawRoundRect(RectF(x, y + 1f, x + tw + 20f, y + 25f), 12f, 12f, pill)
+                    c.drawText(label, x + 10f, y + 19f, tp)
+                }
+            }
+            "file" -> {
+                // attachment card: name and what tapping does
+                val name = it.optString("src").ifBlank { it.optString("file") }
+                val ext = it.optString("file").substringAfterLast('.', "").lowercase()
+                val hint = when (ext) { "csv", "tsv", "txt", "dat" -> "Tap to plot or preview"; "pdf" -> "Tap to open"; "png", "jpg", "jpeg", "gif", "webp" -> "Tap to view"; else -> "Tap to open" }
+                val f = MediaPath.resolve(it.optString("file"))
+                val sizeTxt = if (f.exists()) { val b = f.length(); if (b > 1_048_576) "%.1f MB".format(b / 1_048_576f) else "${(b + 1023) / 1024} KB" } else "missing — will arrive with sync"
+                val np = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = INK; textSize = 18f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD) }
+                val sp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF7A7263.toInt(); textSize = 13f }
+                val cw = (maxOf(np.measureText("📎 $name"), sp.measureText("$hint · $sizeTxt")) + 28f).coerceAtMost(pageW - x - MARGIN_R).coerceAtLeast(200f)
+                val card = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFF4EFE4.toInt() }
+                val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB9AE96.toInt(); style = Paint.Style.STROKE; strokeWidth = 1.2f }
+                ItemBox(id, kind, RectF(x, y, x + cw, y + 58f)) { c ->
+                    val r = RectF(x, y, x + cw, y + 58f)
+                    c.drawRoundRect(r, 10f, 10f, card); c.drawRoundRect(r, 10f, 10f, edge)
+                    c.save(); c.clipRect(r)
+                    c.drawText("📎 $name", x + 14f, y + 25f, np)
+                    c.drawText("$hint · $sizeTxt", x + 14f, y + 46f, sp)
+                    c.restore()
                 }
             }
             else -> {

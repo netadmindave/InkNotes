@@ -77,13 +77,36 @@ class MainActivity : ComponentActivity() {
 
     // note
     var h = 0L
-    var noteId by mutableStateOf<String?>(null)
+    var notePath by mutableStateOf<String?>(null)
     var title by mutableStateOf("")
     var canUndo by mutableStateOf(false)
     var canRedo by mutableStateOf(false)
     var pageNo by mutableStateOf(0)
     var pageCount by mutableStateOf(1)
-    var notes by mutableStateOf(listOf<NoteInfo>())
+    var notes by mutableStateOf(listOf<NoteEntry>())
+    var folders by mutableStateOf(listOf<Folder>())
+    var folder by mutableStateOf(".recent")
+    var noteKind by mutableStateOf("")
+    var fields by mutableStateOf(listOf<FieldV>())
+    var tags by mutableStateOf(listOf<String>())
+    var paperMeta by mutableStateOf<JSONObject?>(null)
+    var fieldsOpen by mutableStateOf(true)
+    var hits by mutableStateOf<List<Vault.Hit>?>(null)
+    var syncMsg by mutableStateOf("")
+    var syncing by mutableStateOf(false)
+    var showViews by mutableStateOf<String?>(null)
+    var showCalendar by mutableStateOf(false)
+    var showHistory by mutableStateOf(false)
+    var showNew by mutableStateOf(false)
+    var moving by mutableStateOf(false)
+    var preview by mutableStateOf<java.io.File?>(null)
+    var voiceText by mutableStateOf<String?>(null)
+    var dictating by mutableStateOf<String?>(null)
+    var toolbarHidden by mutableStateOf(setOf<String>())
+    var editedThisOpen = false
+    var lastSavedJson: String? = null
+    var lastSavedMtime = 0L
+    lateinit var dictation: Dictation
     var recordings by mutableStateOf(listOf<Pair<String, Long>>())
 
     // tools
@@ -133,6 +156,7 @@ class MainActivity : ComponentActivity() {
         render = Renderer(this)
         voice = Voice(this, store)
         ink = InkView(this, render)
+        dictation = Dictation(this)
         try { Class.forName("ru.noties.jlatexmath.JLatexMathAndroid").getMethod("init", android.content.Context::class.java).invoke(null, this) } catch (_: Throwable) {}
         loadPrefs()
         store.pref("hwSamples", "").takeIf { it.isNotEmpty() }?.let { Core.utilRaw("trainLoad", it) }
@@ -140,9 +164,13 @@ class MainActivity : ComponentActivity() {
         wireInk()
         lifecycleScope.launch { Recognizer.init() }
         lifecycleScope.launch(Dispatchers.Default) { FormulaModel.load(applicationContext) }
+        val moved = store.migrateOnce()
+        if (moved > 0) toast("Moved $moved notes into the new notebooks (old files kept as a backup)")
         refreshList()
-        val last = store.pref("lastNote", "")
-        if (last.isNotEmpty() && store.load(last) != null) openNote(last) else if (notes.isNotEmpty()) openNote(notes[0].id) else openNote(store.create())
+        val last = store.pref("lastPath", "")
+        if (last.isNotEmpty() && store.vault.exists(last)) openNote(last) else if (notes.isNotEmpty()) openNote(notes[0].path) else openNote(store.vault.create("Notes", ""))
+        SyncWorker.schedule(this); InkIndexWorker.schedule(this)
+        startWatching()
         handleIntent(intent)
         setContent { MaterialTheme(colorScheme = lightColorScheme(primary = Accent, secondary = InkC, surface = Paper, background = Desk)) { Root() } }
     }
@@ -177,7 +205,7 @@ class MainActivity : ComponentActivity() {
     fun startPdfQuestion() { if (recentPdfs().isEmpty()) pickPdfPicture.launch(arrayOf("application/pdf")) else pdfChooser = true }
     fun pdfForPicture(uri: Uri) {
         lifecycleScope.launch {
-            val name = withContext(Dispatchers.IO) { store.importMedia(uri, "pdf") } ?: return@launch toast("Couldn't open that PDF")
+            val name = withContext(Dispatchers.IO) { store.importMedia(uri, "pdf", cache = true) } ?: return@launch toast("Couldn't open that PDF")
             choosePage(name, displayName(uri)?.removeSuffix(".pdf") ?: "PDF")
         }
     }
@@ -188,6 +216,8 @@ class MainActivity : ComponentActivity() {
         eraserWhole = store.pref("eraserWhole", false); lassoRect = store.pref("lassoRect", false); fingerDraws = store.pref("fingerDraws", false); lock = store.pref("lock", true)
         font = store.pref("font", "caveat"); textScale = store.pref("textScale", 0.8f); autoMath = store.pref("autoMath", true)
         whitePaper = store.pref("whitePaper", false); pdfAsPicture = store.pref("pdfAsPicture", false); drawer = store.pref("drawer", true)
+        toolbarHidden = store.pref("toolbarHidden", "").split(',').filter { it.isNotBlank() }.toSet()
+        fieldsOpen = store.pref("fieldsOpen", true); folder = store.pref("folder", ".recent")
         render.font = font; render.textScale = textScale; render.autoMath = autoMath
         ink.fingerDraws = fingerDraws; ink.lock = lock; ink.whitePaper = whitePaper
     }
@@ -218,7 +248,11 @@ class MainActivity : ComponentActivity() {
             val arr = p?.optJSONArray("items")
             if (arr != null) for (k in 0 until arr.length()) if (arr.getJSONObject(k).optString("id") == id) {
                 val o = arr.getJSONObject(k)
-                if (o.optString("type") == "image") cropping = ItemEdit(pg, o) else editing = ItemEdit(pg, o)
+                when (o.optString("type")) {
+                    "image" -> cropping = ItemEdit(pg, o)
+                    "file" -> preview = store.media(o.optString("file"))
+                    else -> editing = ItemEdit(pg, o)
+                }
             }
         }
         ink.onSeek = { rec, ms -> playRecording(rec, ms) }
@@ -228,22 +262,48 @@ class MainActivity : ComponentActivity() {
 
     /* ---------- notes ---------- */
 
-    fun refreshList() { notes = store.list() }
+    fun refreshList() {
+        notes = store.vault.scan()
+        folders = store.vault.folders()
+    }
 
-    fun openNote(id: String) {
-        saveNow()
+    /** Open a note folder. The previous note is saved, stamped (if it was edited) and its history kept. */
+    fun openNote(path: String) {
+        closeNote()
         if (voice.recording) stopRecording()
         stopPlayback()
-        if (h != 0L) { ink.close(); Core.free(h); h = 0L }
-        val json = store.load(id) ?: return
+        val json = store.vault.load(path) ?: return toast("Couldn't open that note")
         h = Core.open(json)
         if (h == 0L) { toast("Couldn't open that note"); return }
-        noteId = id
-        store.set("lastNote", id)
+        notePath = path
+        OpenNote.path = path
+        MediaPath.noteDir = store.vault.dir(path)
+        lastSavedJson = json
+        lastSavedMtime = store.vault.file(path, Vault.INK).lastModified()
+        editedThisOpen = false
+        store.set("lastPath", path)
         pushTool()
         ink.open(h)
         hasSel = false
         refreshMeta()
+    }
+
+    /** Leaving a note: final save, "closed" timestamp if it was edited, history snapshot, folder follows the title. */
+    fun closeNote() {
+        val path = notePath ?: return
+        if (h == 0L) return
+        if (editedThisOpen) {
+            stampAt(closing = true)
+            LabSessions(store.vault).touch(path, title).also { if (noteKind == "day" || noteKind == "experiment" || path.startsWith("Lab/")) {} }
+        }
+        saveNow()
+        store.vault.snapshot(path, force = true)
+        val renamed = store.vault.renameToTitle(path, title)
+        ink.close(); Core.free(h); h = 0L
+        notePath = null; OpenNote.path = null
+        if (renamed != path) store.set("lastPath", renamed)
+        if (editedThisOpen) requestSync()
+        editedThisOpen = false
     }
 
     fun refreshMeta() {
@@ -251,11 +311,19 @@ class MainActivity : ComponentActivity() {
         title = m.optString("title"); canUndo = m.optBoolean("undo"); canRedo = m.optBoolean("redo"); pageCount = m.optInt("pages")
         val r = m.optJSONArray("recordings") ?: JSONArray()
         recordings = (0 until r.length()).map { r.getJSONObject(it).let { o -> o.optString("file") to o.optLong("ms") } }
+        val nm = Core.call(h, "noteMeta") as? JSONObject ?: return
+        noteKind = nm.optString("kind")
+        val fa = nm.optJSONArray("fields") ?: JSONArray()
+        fields = (0 until fa.length()).map { fa.getJSONObject(it).let { o -> FieldV(o.optString("k"), o.optString("v"), o.optString("t")) } }
+        val ta = nm.optJSONArray("tags") ?: JSONArray()
+        tags = (0 until ta.length()).map { ta.getString(it) }
+        paperMeta = nm.optJSONObject("paperMeta")
     }
 
     private var saveJob: kotlinx.coroutines.Job? = null
     fun changed() {
         refreshMeta()
+        editedThisOpen = true
         saveJob?.cancel()
         saveJob = lifecycleScope.launch { delay(700); saveNow() }
     }
@@ -264,18 +332,259 @@ class MainActivity : ComponentActivity() {
         if (!Core.takeDirty(h)) return
         val json = Core.call(h, "json") as? String ?: return
         val o = JSONObject(json); o.put("updated", System.currentTimeMillis())
-        noteId?.let { store.save(it, o.toString()) }
+        val path = notePath ?: return
+        val out = o.toString()
+        store.vault.save(path, out)
+        lastSavedJson = out
+        lastSavedMtime = store.vault.file(path, Vault.INK).lastModified()
         refreshList()
     }
-    override fun onPause() { super.onPause(); saveNow() }
+    override fun onPause() {
+        super.onPause()
+        saveNow()
+        notePath?.let { store.vault.snapshot(it, force = false) }
+        if (editedThisOpen) { notePath?.let { LabSessions(store.vault).touch(it, title) }; requestSync() }
+    }
 
-    fun newNote() { saveNow(); val id = store.create(); refreshList(); openNote(id) }
+    /** New page in a folder (kind follows the notebook), or from a template. */
+    fun newNote(folderPath: String = defaultFolder(), template: String? = null, kind: String? = null, title: String = "") {
+        saveNow()
+        val path = if (template != null) store.vault.createFromTemplate(template, folderPath, title.ifBlank { store.vault.entry(template)?.title ?: "" }) ?: return
+                   else store.vault.create(folderPath, title, kind, store.pref("paper", "lined"), store.pref("size", "letter"))
+        refreshList(); openNote(path)
+        fieldsOpen = fields.isNotEmpty()
+    }
 
-    fun deleteNote(id: String) {
-        store.delete(id)
-        if (id == noteId) { if (h != 0L) { ink.close(); Core.free(h); h = 0L }; noteId = null }
+    fun defaultFolder(): String = folder.takeIf { !it.startsWith(".") && it.isNotEmpty() } ?: notePath?.substringBeforeLast('/', "Notes") ?: "Notes"
+
+    fun openToday() { saveNow(); val p = store.vault.dayPage(); refreshList(); openNote(p) }
+
+    fun deleteNote(path: String) {
+        if (path == notePath) { if (h != 0L) { ink.close(); Core.free(h); h = 0L }; notePath = null; OpenNote.path = null }
+        store.vault.delete(path)
         refreshList()
-        if (noteId == null) { if (notes.isNotEmpty()) openNote(notes[0].id) else newNote() }
+        requestSync()
+        if (notePath == null) { if (notes.isNotEmpty()) openNote(notes[0].path) else newNote("Notes") }
+    }
+
+    fun moveNote(path: String, toFolder: String) {
+        val open = path == notePath
+        if (open) closeNote()
+        val np = store.vault.move(path, toFolder)
+        refreshList()
+        if (open) openNote(np)
+        requestSync()
+    }
+
+    /* ---------- sync ---------- */
+
+    fun requestSync() { if (store.cloud.ok) SyncWorker.now(this) }
+
+    /** Sync now in the foreground (from the sync button): the open note is saved first and merged after. */
+    fun syncNow() {
+        if (!store.cloud.ok) { settings = true; toast("Add your Nextcloud server in Settings first"); return }
+        if (syncing) return
+        saveNow()
+        syncing = true
+        lifecycleScope.launch {
+            val r = withContext(Dispatchers.IO) { Sync(store.vault, store.cloud, android.os.Build.MODEL).run() }
+            val calErr = withContext(Dispatchers.IO) { try { LabSessions(store.vault).push(store.cloud) } catch (e: Exception) { e.message } }
+            syncing = false
+            syncMsg = r.toString()
+            store.set("lastSyncMsg", syncMsg); store.set("lastSyncAt", System.currentTimeMillis())
+            refreshList()
+            checkOpenNoteChanged()
+            toast(syncMsg + (calErr?.let { " · calendar: $it" } ?: ""))
+        }
+    }
+
+    /** Background sync may change the open note's file: merge it with what's on screen. */
+    fun checkOpenNoteChanged() {
+        val path = notePath ?: return
+        val f = store.vault.file(path, Vault.INK)
+        if (!f.exists()) return
+        val m = f.lastModified()
+        if (m == lastSavedMtime) return
+        val theirs = f.readText()
+        if (theirs == lastSavedJson) { lastSavedMtime = m; return }
+        val ours = Core.call(h, "json") as? String ?: return
+        val base = lastSavedJson ?: ours
+        val merged = if (ours == base) theirs else (Core.util("merge3", jo("base" to base, "ours" to ours, "theirs" to theirs)) as? JSONObject)?.optString("note") ?: theirs
+        val page = pageNo
+        ink.close(); Core.free(h)
+        h = Core.open(merged)
+        pushTool(); ink.open(h); ink.scrollToPage(page)
+        if (merged != theirs) store.vault.save(path, merged)
+        lastSavedJson = merged
+        lastSavedMtime = f.lastModified()
+        refreshMeta(); refreshList()
+    }
+
+    private fun startWatching() {
+        lifecycleScope.launch {
+            while (true) {
+                delay(4000)
+                if (h != 0L && !syncing) try { checkOpenNoteChanged() } catch (_: Exception) {}
+                syncMsg = store.pref("lastSyncMsg", "")
+            }
+        }
+    }
+
+    /* ---------- note details: fields, tags, papers ---------- */
+
+    fun setFields(list: List<FieldV>) {
+        fields = list
+        Core.call(h, "setFields", jo("fields" to JSONArray(list.map { jo("k" to it.k, "v" to it.v, "t" to it.t) })))
+        changed()
+    }
+    fun setTags(list: List<String>) { tags = list; Core.call(h, "setTags", jo("tags" to JSONArray(list))); changed() }
+    fun setPaperMeta(m: JSONObject?) { paperMeta = m; Core.call(h, "setPaperMeta", jo("meta" to (m ?: JSONObject.NULL))); changed() }
+
+    /* ---------- timestamps ---------- */
+
+    fun nowLabel(): String = Core.util("fmtLocal", jo("ms" to System.currentTimeMillis(), "tz" to store.vault.tz())) as? String ?: ""
+
+    /** Tap-to-stamp (where you are on the page) or the closing stamp (below the last thing written). */
+    fun stampAt(closing: Boolean = false) {
+        if (h == 0L) return
+        val page = if (closing) pageCount - 1 else pageNo
+        val bottom = (Core.call(h, "contentBottom", jo("page" to page)) as? Double)?.toFloat() ?: 0f
+        val (vp, vx, vy) = ink.visibleSpot()
+        val label = (if (closing) "Closed " else "⏱ ") + nowLabel()
+        val y = if (closing || vp != page) bottom + LINE * 0.5f else maxOf(vy, 0f)
+        val (pw, ph) = ink.pageSize(page)
+        if (y + LINE > ph - 40f) { if (closing) return }
+        Core.call(h, "upsertItem", jo("page" to page, "item" to jo("id" to newItemId(), "type" to "stamp", "x" to MARGIN_L.toDouble(),
+            "y" to (Math.ceil(y / LINE.toDouble()) * LINE), "w" to 0, "src" to label)))
+        ink.sync()
+        if (!closing) changed() else Core.takeDirty(h).let { if (h != 0L) { Core.call(h, "commit") } }
+    }
+
+    /* ---------- voice ---------- */
+
+    private val dictPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { if (!it) toast("Microphone permission is needed for dictation") }
+    fun micOk(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) return true
+        dictPerm.launch(Manifest.permission.RECORD_AUDIO); return false
+    }
+
+    /** Hands-free voice note: speak, then it lands on the page with the time. */
+    fun startVoiceNote() {
+        if (!micOk()) return
+        voiceText = ""
+        dictation.start(true, { voiceText = it }, { t -> voiceText = null; if (t.isNotBlank()) placeVoiceNote(t) }, { e -> voiceText = null; toast(e) })
+    }
+    fun stopVoiceNote() = dictation.stop()
+
+    fun placeVoiceNote(text: String) {
+        if (h == 0L) return
+        val page = pageNo
+        val bottom = (Core.call(h, "contentBottom", jo("page" to page)) as? Double)?.toFloat() ?: 0f
+        var y = Math.ceil((bottom + LINE * 0.5f) / LINE.toDouble()).toFloat() * LINE
+        if (y < LINE * 3) y = LINE * 3
+        Core.call(h, "upsertItem", jo("page" to page, "item" to jo("id" to newItemId(), "type" to "stamp", "x" to MARGIN_L.toDouble(), "y" to y.toDouble(), "w" to 0, "src" to "🎙 " + nowLabel()), "noCommit" to true))
+        Core.call(h, "upsertItem", jo("page" to page, "item" to jo("id" to newItemId(), "type" to "text", "x" to MARGIN_L.toDouble(), "y" to (y + LINE).toDouble(), "w" to 0, "src" to text)))
+        ink.sync(); changed()
+    }
+
+    /** Dictate into a text field (fields panel, text editor): `put` receives the running text. */
+    fun dictateInto(key: String, put: (String) -> Unit) {
+        if (dictating == key) { dictation.stop(); return }
+        if (!micOk()) return
+        dictating = key
+        dictation.start(false, { put(it) }, { t -> dictating = null; if (t.isNotBlank()) put(t) }, { e -> dictating = null; toast(e) })
+    }
+
+    /* ---------- attachments ---------- */
+
+    val pickAttachment = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> attachFile(u) } }
+
+    fun attachFile(uri: Uri) {
+        val name = displayName(uri) ?: "file"
+        val saved = store.importMedia(uri, name.substringAfterLast('.', "bin"), name = name) ?: return toast("Couldn't add that file")
+        val (pg, x, y) = ink.visibleSpot()
+        Core.call(h, "upsertItem", jo("page" to pg, "item" to jo("id" to newItemId(), "type" to "file", "x" to x.toDouble(), "y" to y.toDouble(), "w" to 0, "file" to saved, "src" to saved)))
+        ink.sync(); changed()
+        if (saved.lowercase().endsWith(".csv") || saved.lowercase().endsWith(".tsv")) preview = store.media(saved)
+    }
+
+    fun openExternally(f: java.io.File) {
+        try {
+            val uri = FileProvider.getUriForFile(this, "com.netadmindave.inknotes2.files", f)
+            val type = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "*/*"
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), f.name))
+        } catch (e: Exception) { toast("No app can open ${f.name}") }
+    }
+
+    /** "Send to AI": the note as Markdown (with its text and fields) to any app, e.g. Claude. */
+    fun sendToAi() {
+        saveNow()
+        val path = notePath ?: return
+        val md = store.vault.file(path, Vault.MD).takeIf { it.exists() }?.readText() ?: return
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/markdown").putExtra(Intent.EXTRA_TEXT, md)
+            .putExtra(Intent.EXTRA_SUBJECT, title.ifBlank { "Note" }), "Send to AI or another app"))
+    }
+
+    /* ---------- papers ---------- */
+
+    fun lookupDoi(doi: String) {
+        busy = "Looking up the paper…"
+        lifecycleScope.launch {
+            val m = withContext(Dispatchers.IO) { try { Papers.lookup(doi) } catch (e: Exception) { null } }
+            busy = null
+            if (m == null) { toast("Couldn't find that DOI (check the connection)"); return@launch }
+            setPaperMeta(m)
+            if (title.isBlank() || title.startsWith("Note ") || title == "PDF") { val t = m.optString("title"); if (t.isNotBlank()) { Core.call(h, "title", jo("title" to t)); changed() } }
+            toast("Found: ${m.optString("title").take(60)}")
+        }
+    }
+
+    /** A paper PDF → a new page in Papers with the PDF to write on, details filled from its DOI when found. */
+    fun importPaper(uri: Uri) {
+        busy = "Importing paper…"
+        lifecycleScope.launch {
+            val name = displayName(uri) ?: "paper.pdf"
+            saveNow()
+            val path = store.vault.create("Papers", name.removeSuffix(".pdf"), "paper")
+            refreshList(); openNote(path)
+            val saved = withContext(Dispatchers.IO) { store.importMedia(uri, "pdf", name = name) }
+            val f = saved?.let { store.media(it) }
+            val info = if (f != null) withContext(Dispatchers.IO) { render.pdfInfo(f) } else emptyList()
+            busy = null
+            if (saved == null || info.isEmpty()) { toast("Couldn't open that PDF"); return@launch }
+            // page 1 stays as the notes page (fields above it); the paper's pages follow to write on
+            op("addPdf", jo("pdf" to saved, "pages" to JSONArray(info.map { JSONArray().put(it.first.toDouble()).put(it.second.toDouble()) }), "now" to System.currentTimeMillis(), "replaceBlank" to false))
+            ink.sync(true); refreshMeta()
+            fieldsOpen = true
+            val doi = withContext(Dispatchers.IO) { Papers.doiInPdf(f!!) }
+            if (doi != null) { setPaperMeta(JSONObject().put("doi", doi)); lookupDoi(doi) } else toast("${info.size} pages added — enter the DOI above to fill in the details")
+        }
+    }
+    val pickPaper = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> importPaper(u) } }
+
+    private var pendingBib: String? = null
+    private val saveBib = registerForActivityResult(ActivityResultContracts.CreateDocument("application/x-bibtex")) { u ->
+        val data = pendingBib; pendingBib = null
+        if (u != null && data != null) lifecycleScope.launch(Dispatchers.IO) { contentResolver.openOutputStream(u)?.use { it.write(data.toByteArray()) } }
+    }
+    fun exportBibtex(paths: List<String>? = null) {
+        saveNow()
+        val bib = store.vault.bibtexAll(paths)
+        if (bib.isBlank()) return toast("No paper details yet — look up a DOI on a paper page first")
+        pendingBib = bib
+        saveBib.launch("references.bib")
+    }
+
+    /* ---------- history ---------- */
+
+    fun restoreVersion(v: Version) {
+        val path = notePath ?: return
+        saveNow()
+        if (h != 0L) { ink.close(); Core.free(h); h = 0L }
+        store.vault.restore(path, v)
+        notePath = null
+        openNote(path)
+        toast("Restored the version from " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(v.time)))
     }
 
     fun op(name: String, arg: JSONObject = JSONObject()) { Core.call(h, name, arg); ink.sync(); changed() }
@@ -338,18 +647,19 @@ class MainActivity : ComponentActivity() {
     fun importPdf(uri: Uri, asNewNote: Boolean) {
         busy = "Importing PDF…"
         lifecycleScope.launch {
-            val name = withContext(Dispatchers.IO) { store.importMedia(uri, "pdf") }
+            val dn = displayName(uri) ?: "document.pdf"
+            if (asNewNote) { saveNow(); val p = store.vault.create(defaultFolder(), dn.removeSuffix(".pdf")); refreshList(); openNote(p) }
+            val name = withContext(Dispatchers.IO) { store.importMedia(uri, "pdf", name = dn) }
             val info = if (name != null) withContext(Dispatchers.IO) { render.pdfInfo(store.media(name)) } else emptyList()
             busy = null
             if (name == null || info.isEmpty()) { toast("Couldn't open that PDF"); return@launch }
-            if (asNewNote) { saveNow(); val id = store.create(displayName(uri)?.removeSuffix(".pdf") ?: "PDF"); openNote(id) }
             op("addPdf", jo("pdf" to name, "pages" to JSONArray(info.map { JSONArray().put(it.first.toDouble()).put(it.second.toDouble()) }), "now" to System.currentTimeMillis(), "replaceBlank" to asNewNote))
             ink.sync(true)
             refreshMeta()
             toast("${info.size} page${if (info.size == 1) "" else "s"} added")
         }
     }
-    private fun displayName(uri: Uri): String? = try {
+    fun displayName(uri: Uri): String? = try {
         contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
     } catch (_: Exception) { null }
 
@@ -404,15 +714,18 @@ class MainActivity : ComponentActivity() {
         if (u == null) return@registerForActivityResult
         busy = "Restoring…"
         lifecycleScope.launch {
-            val n = withContext(Dispatchers.IO) { try { store.importBackup(contentResolver.openInputStream(u)!!.bufferedReader().readText()) } catch (e: Exception) { -1 } }
+            val n = withContext(Dispatchers.IO) {
+                try {
+                    val zip = contentResolver.getType(u)?.contains("zip") == true || (displayName(u) ?: "").endsWith(".zip")
+                    if (zip) store.importZip(contentResolver.openInputStream(u)!!) else store.importBackup(contentResolver.openInputStream(u)!!.bufferedReader().readText())
+                } catch (e: Exception) { -1 }
+            }
             busy = null; refreshList()
             toast(if (n < 0) "That isn't an InkNotes backup" else "Imported $n note${if (n == 1) "" else "s"}")
         }
     }
-    private var pendingBackup: String? = null
-    private val saveBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u ->
-        val data = pendingBackup; pendingBackup = null
-        if (u != null && data != null) lifecycleScope.launch(Dispatchers.IO) { contentResolver.openOutputStream(u)?.use { it.write(data.toByteArray()) } }
+    private val saveBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { u ->
+        if (u != null) { busy = "Saving backup…"; lifecycleScope.launch { withContext(Dispatchers.IO) { contentResolver.openOutputStream(u)?.use { store.exportZip(it) } }; busy = null; toast("Backup saved") } }
     }
     private var pendingPdf: File? = null
     private val savePdf = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { u ->
@@ -439,7 +752,7 @@ class MainActivity : ComponentActivity() {
     }
     fun importTraining() = pickTrainingSet.launch(arrayOf("application/json", "*/*"))
 
-    fun backup() { saveNow(); pendingBackup = store.exportBackup(true); saveBackup.launch("InkNotes-backup-${java.text.SimpleDateFormat("yyyy-MM-dd").format(Date())}.json") }
+    fun backup() { saveNow(); saveBackup.launch("InkNotes-backup-${java.text.SimpleDateFormat("yyyy-MM-dd").format(Date())}.zip") }
 
     fun pdfFile(): File? = try {
         saveNow()

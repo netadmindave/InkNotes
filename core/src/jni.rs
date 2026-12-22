@@ -4,7 +4,7 @@
 use crate::doc::Doc;
 use crate::ink::{self, Geometry};
 use crate::model::{new_id, page_size, Item, Note, Page, PageBg, Recording, Rect, Stroke};
-use crate::{asciimath, cleanup, dollarp, mathtext, recognize};
+use crate::{asciimath, cleanup, dollarp, mathtext, recognize, vault};
 use jni::objects::{JClass, JFloatArray, JString};
 use jni::sys::{jboolean, jfloatArray, jint, jlong, jstring, JNI_FALSE, JNI_TRUE};
 use jni::JNIEnv;
@@ -136,6 +136,34 @@ pub fn call(d: &mut Doc, op: &str, a: &Value) -> Value {
         "undo" => { d.undo(); }
         "redo" => { d.redo(); }
         "title" => { d.note.title = st("title"); d.commit(); }
+        "contentBottom" => {
+            // lowest ink or item on a page (items count one line tall), for placing stamps and voice notes below
+            let Some(pg) = d.note.pages.get(i("page") as usize) else { return Value::Null };
+            let mut y = 0f32;
+            for s in &pg.strokes { let b = s.bounds(); if !b.is_empty() { y = y.max(b.y1); } }
+            for it in &pg.items { y = y.max(it.y + it.h.max(32.0)); }
+            return json!(y);
+        }
+        "noteMeta" => {
+            return json!({ "kind": d.note.kind, "fields": d.note.fields, "tags": d.note.tags, "paperMeta": d.note.paper_meta,
+                "created": d.note.created, "updated": d.note.updated });
+        }
+        "setFields" => { if let Ok(v) = serde_json::from_value(a["fields"].clone()) { d.note.fields = v; d.commit(); } }
+        "setKind" => { d.note.kind = st("kind"); d.commit(); }
+        "setTags" => { if let Ok(v) = serde_json::from_value(a["tags"].clone()) { d.note.tags = v; d.commit(); } }
+        "inkStale" => {
+            // pages whose handwriting changed since it was last read for search
+            return json!(d.note.pages.iter().enumerate().filter(|(_, p)| !p.strokes.is_empty() && d.note.ink_seen.get(&p.id) != Some(&p.strokes.len()))
+                .map(|(i, _)| i).collect::<Vec<_>>());
+        }
+        "setInkText" => {
+            if let Some(p) = d.note.pages.get(i("page") as usize) {
+                let (id, n) = (p.id.clone(), p.strokes.len());
+                d.note.ink_text.insert(id.clone(), st("text"));
+                d.note.ink_seen.insert(id, n);
+            }
+        }
+        "setPaperMeta" => { d.note.paper_meta = serde_json::from_value(a["meta"].clone()).ok(); d.commit(); }
         "paper" => { d.note.paper = st("paper"); for p in 0..d.note.pages.len() { d.versions[p] += 1; } d.commit(); }
         "size" => { d.set_size(&st("size")); }
         "addPage" => { let at = (i("at") as usize).min(d.note.pages.len()); d.add_page(at, i("now")); }
@@ -236,7 +264,11 @@ pub fn util(op: &str, raw: &str) -> Value {
             Value::String(n.to_json())
         }
         "preview" => Note::parse(raw).map(|n| json!({ "id": n.id, "title": n.title, "updated": n.updated, "created": n.created, "preview": n.preview(),
-            "pages": n.pages.len(), "pinned": n.pinned, "tags": n.tags })).unwrap_or(Value::Null),
+            "pages": n.pages.len(), "pinned": n.pinned, "tags": n.tags, "kind": n.kind,
+            "fields": n.fields.iter().map(|f| (f.k.clone(), Value::String(f.v.clone()))).collect::<serde_json::Map<String, Value>>(),
+            "paper": n.paper_meta.as_ref().map(|m| json!({"title": m.title, "authors": m.authors, "year": m.year, "key": m.key, "doi": m.doi})),
+            "files": n.pages.iter().flat_map(|p| p.items.iter().filter(|i| !i.file.is_empty()).map(|i| i.file.clone())
+                .chain(p.bg.iter().map(|b| b.pdf.clone()))).chain(n.recordings.iter().map(|r| r.file.clone())).collect::<Vec<_>>() })).unwrap_or(Value::Null),
         "migrate" => Note::parse(raw).map(|n| Value::String(n.to_json())).unwrap_or(Value::Null),
         "tex" => Value::String(asciimath::to_tex(raw)),
         #[cfg(feature = "inkmath")]
@@ -298,6 +330,53 @@ pub fn util(op: &str, raw: &str) -> Value {
         "trainClear" => { let k = st("sym"); dollarp::clear(if k.is_empty() { None } else { Some(&k) }); Value::Bool(true) }
         "classify" => { let ss = strokes("strokes"); json!(dollarp::classify(&ss.iter().collect::<Vec<_>>()).into_iter().take(5).collect::<Vec<_>>()) }
         "geom" => { let mut v = vec![]; pack(&strokes("strokes"), &mut v); json!(v) }
+        // ---- vault: Markdown, merge, search, CSV, papers, calendar
+        "toMarkdown" => {
+            let Ok(n) = Note::parse(&st("note")) else { return Value::Null };
+            let ink: std::collections::HashMap<usize, String> = a["ink"].as_object().map(|o| o.iter()
+                .filter_map(|(k, v)| Some((k.parse().ok()?, v.as_str()?.to_string()))).collect()).unwrap_or_default();
+            Value::String(vault::to_markdown(&n, a["tz"].as_i64().unwrap_or(0) as i32, &ink))
+        }
+        "fromMarkdown" => Value::String(vault::from_markdown(&st("md"), a["now"].as_i64().unwrap_or(0), &st("stem")).to_json()),
+        "frontMatter" => json!(vault::front_matter(raw).0),
+        "merge3" => {
+            let (Ok(b), Ok(o), Ok(t)) = (Note::parse(&st("base")), Note::parse(&st("ours")), Note::parse(&st("theirs"))) else { return Value::Null };
+            let (m, c) = vault::merge3(&b, &o, &t);
+            json!({ "note": m.to_json(), "conflicts": c })
+        }
+        "inkStaleOf" => Note::parse(raw).map(|n| json!(n.pages.iter().enumerate()
+            .filter(|(_, p)| !p.strokes.is_empty() && n.ink_seen.get(&p.id) != Some(&p.strokes.len())).map(|(i, _)| i).collect::<Vec<_>>())).unwrap_or(json!([])),
+        "pageStrokesOf" => Note::parse(&st("note")).ok().and_then(|n| n.pages.get(a["page"].as_u64().unwrap_or(0) as usize).map(|p| json!(p.strokes))).unwrap_or(Value::Null),
+        "setInkTextOf" => {
+            let Ok(mut n) = Note::parse(&st("note")) else { return Value::Null };
+            if let Some(o) = a["texts"].as_object() {
+                for (k, v) in o {
+                    let Ok(pi) = k.parse::<usize>() else { continue };
+                    if let Some(p) = n.pages.get(pi) {
+                        let (id, c) = (p.id.clone(), p.strokes.len());
+                        n.ink_text.insert(id.clone(), v.as_str().unwrap_or("").to_string());
+                        n.ink_seen.insert(id, c);
+                    }
+                }
+            }
+            Value::String(n.to_json())
+        }
+        "searchText" => Note::parse(raw).map(|n| Value::String(vault::search_text(&n))).unwrap_or(Value::Null),
+        "searchMatch" => vault::search_match(&st("text"), &st("q")).map(Value::String).unwrap_or(Value::Null),
+        "csvPlot" => {
+            let ys: Vec<usize> = a["ys"].as_array().map(|v| v.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect()).unwrap_or_default();
+            vault::csv_plot(&st("text"), a["x"].as_i64().unwrap_or(0), &ys, a["max"].as_u64().unwrap_or(1500) as usize)
+        }
+        "findDoi" => vault::find_doi(raw).map(Value::String).unwrap_or(Value::Null),
+        "crossref" => serde_json::from_str::<Value>(raw).map(|v| json!(vault::crossref_meta(&v))).unwrap_or(Value::Null),
+        "bibtex" => serde_json::from_str::<crate::model::PaperMeta>(raw).map(|m| Value::String(vault::bibtex(&m))).unwrap_or(Value::Null),
+        "citeKey" => serde_json::from_str::<crate::model::PaperMeta>(raw).map(|m| Value::String(vault::cite_key(&m))).unwrap_or(Value::Null),
+        "ics" => Value::String(vault::ics_event(&st("uid"), a["start"].as_i64().unwrap_or(0), a["end"].as_i64().unwrap_or(0),
+            &st("summary"), &st("description"), &st("url"), a["now"].as_i64().unwrap_or(0))),
+        "defaultFields" => json!(vault::default_fields(raw.trim_matches('"'))),
+        "safeName" => Value::String(vault::safe_name(raw)),
+        "fmtLocal" => Value::String(vault::fmt_local(a["ms"].as_i64().unwrap_or(0), a["tz"].as_i64().unwrap_or(0) as i32)),
+        "fmtDay" => Value::String(vault::fmt_day(a["ms"].as_i64().unwrap_or(0), a["tz"].as_i64().unwrap_or(0) as i32)),
         _ => json!({ "error": format!("unknown util {op}") }),
     }
 }

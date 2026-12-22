@@ -611,7 +611,7 @@ class InkView(context: Context, val render: Renderer) : View(context) {
         if (bg != null) {
             c.drawColor(Color.WHITE)
             val px = if (export) 2600 else (p.w * scale).toInt()
-            render.drawPdf(c, render.ctx.let { File(File(it.filesDir, "media"), bg.optString("pdf")) }, bg.optInt("page"), p.w, p.hgt, px, export)
+            render.drawPdf(c, MediaPath.resolve(bg.optString("pdf")), bg.optInt("page"), p.w, p.hgt, px, export)
         } else render.drawPaper(c, p.w, p.hgt, if (export && p.paper == "lined") "lined" else p.paper, whitePaper || export && p.paper == "plain")
         for (b in p.items) {
             if (!export && b.id == dragId && i == dragPage) {
