@@ -1,0 +1,37 @@
+name: Build InkNotes for Windows
+
+on:
+  push:
+    branches: [ v3-lab ]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Engine (inkcore.dll)
+        working-directory: core
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo build --release
+          New-Item -ItemType Directory -Force -Path ..\desktop\resources\windows-x64 | Out-Null
+          Copy-Item target\release\inkcore.dll ..\desktop\resources\windows-x64\inkcore.dll
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Package installer
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon :desktop:packageMsi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InkNotes-windows
+          path: desktop/build/compose/binaries/main/msi/*.msi
