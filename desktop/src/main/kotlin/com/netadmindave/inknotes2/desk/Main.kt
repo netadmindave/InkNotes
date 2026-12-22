@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package com.netadmindave.inknotes2.desk
 
 import androidx.compose.foundation.*
@@ -436,7 +438,7 @@ class DeskApp(val vault: Vault) {
             val f = org.scilab.forge.jlatexmath.TeXFormula(Core.tex(src))
             val icon = f.createTeXIcon(org.scilab.forge.jlatexmath.TeXConstants.STYLE_DISPLAY, 26f)
             val img = java.awt.image.BufferedImage(maxOf(1, icon.iconWidth), maxOf(1, icon.iconHeight), java.awt.image.BufferedImage.TYPE_INT_ARGB)
-            val g = img.createGraphics(); icon.foreground = java.awt.Color(0x1d, 0x35, 0x57); icon.paintIcon(null, g, 0, 0); g.dispose()
+            val g = img.createGraphics(); icon.setForeground(java.awt.Color(0x1d, 0x35, 0x57)); icon.paintIcon(null, g, 0, 0); g.dispose()
             img.toComposeImageBitmap()
         } catch (e: Exception) { null }
     }
