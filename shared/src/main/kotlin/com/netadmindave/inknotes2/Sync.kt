@@ -124,7 +124,7 @@ class Sync(private val vault: Vault, private val cfg: CloudConfig, private val d
                 val relp = URLDecoder.decode(path.removePrefix(rootPath).trimEnd('/').replace("+", "%2B"), "UTF-8")
                 if (relp == rel) continue
                 val isDir = e.getElementsByTagNameNS("DAV:", "collection").length > 0
-                val etag = e.getElementsByTagNameNS("DAV:", "getetag").item(0)?.textContent?.trim('"') ?: ""
+                val etag = e.getElementsByTagNameNS("DAV:", "getetag").item(0)?.textContent?.let { clean(it) } ?: ""
                 out[relp] = Remote(etag, isDir)
             }
             return out
@@ -179,9 +179,18 @@ class Sync(private val vault: Vault, private val cfg: CloudConfig, private val d
         val r = req(rel).put(f.asRequestBody("application/octet-stream".toMediaType())).header("X-OC-Mtime", (f.lastModified() / 1000).toString()).build()
         exec(r).use { resp ->
             if (!resp.isSuccessful) throw IOException("Upload of $rel failed (${resp.code})")
-            return (resp.header("OC-ETag") ?: resp.header("ETag") ?: "").trim('"')
+            return clean(resp.header("OC-ETag") ?: resp.header("ETag") ?: "").ifEmpty { etagOf(rel) }
         }
     }
+
+    private fun clean(e: String) = e.removePrefix("W/").trim('"')
+
+    /** The server's etag for one file (when an upload answer doesn't include it). */
+    private fun etagOf(rel: String): String = try {
+        exec(req(rel).method("PROPFIND", PROPFIND.toRequestBody(Net.xml)).header("Depth", "0").build()).use { resp ->
+            if (resp.code != 207) "" else Net.parseXml(resp.body!!.string()).getElementsByTagNameNS("DAV:", "getetag").item(0)?.textContent?.let { clean(it) } ?: ""
+        }
+    } catch (e: Exception) { "" }
 
     private fun download(rel: String, to: File): String {
         exec(req(rel).get().build()).use { resp ->
@@ -190,7 +199,7 @@ class Sync(private val vault: Vault, private val cfg: CloudConfig, private val d
             val tmp = File(to.parentFile, to.name + ".tmp")
             resp.body!!.byteStream().use { i -> tmp.outputStream().use { i.copyTo(it) } }
             if (!tmp.renameTo(to)) { to.delete(); tmp.renameTo(to) }
-            return (resp.header("OC-ETag") ?: resp.header("ETag") ?: "").trim('"')
+            return clean(resp.header("OC-ETag") ?: resp.header("ETag") ?: "")
         }
     }
 
