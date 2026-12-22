@@ -120,6 +120,7 @@ class DeskApp(val vault: Vault) {
         refresh()
         val last = Prefs["lastPath"]
         open(if (last.isNotEmpty() && vault.exists(last)) last else notes.firstOrNull()?.path ?: vault.create("Notes", ""))
+        refresh()
         scope.launch { while (true) { delay(5 * 60_000L); sync(quiet = true) } }
         scope.launch { while (true) { delay(4000); checkChanged() } }
         scope.launch { delay(1500); sync(quiet = true) }
@@ -365,8 +366,9 @@ class DeskApp(val vault: Vault) {
         Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             var t by remember(path) { mutableStateOf(title) }
             BasicTextField(t, { t = it; Core.call(h, "title", jo("title" to it)); changed() }, Modifier.weight(1f), singleLine = true,
-                textStyle = TextStyle(fontFamily = Hand, fontSize = 28.sp, color = InkC))
-            for ((k, g) in listOf("pen" to "✒️", "pencil" to "✏️", "hl" to "🖍️", "eraser" to "🧽", "text" to "🅣"))
+                textStyle = TextStyle(fontFamily = Hand, fontSize = 28.sp, color = InkC),
+                decorationBox = { inner -> Box { if (t.isEmpty()) Text("Title", fontFamily = Hand, fontSize = 28.sp, color = Color(0xFFB8B1A0)); inner() } })
+            for ((k, g) in listOf("pen" to "✒️", "pencil" to "✏️", "hl" to "🖍️", "eraser" to "🧽", "text" to "T"))
                 Box(Modifier.padding(2.dp).clip(RoundedCornerShape(8.dp)).background(if (tool == k) Color(0xFFDCCFEA) else Color.Transparent).clickable { tool = k; pushTool() }.padding(8.dp)) { Text(g, fontSize = 16.sp) }
             for (c in COLORS) Box(Modifier.padding(3.dp).size(if (color == c) 26.dp else 20.dp).clip(CircleShape).background(Color(java.lang.Long.parseLong(c.drop(1), 16) or 0xFF000000)).clickable { color = c; if (tool !in listOf("pen", "pencil", "hl")) tool = "pen"; pushTool() })
             TextButton(onClick = { stamp() }) { Text("⏱ Stamp") }
