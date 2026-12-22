@@ -21,11 +21,11 @@ object Core {
     external fun version(h: Long, page: Int): Long
     external fun takeDirty(h: Long): Boolean
     external fun call(h: Long, op: String, arg: String): String
-    external fun util(op: String, arg: String): String
+    @JvmName("util") external fun utilJ(op: String, arg: String): String
 
     fun call(h: Long, op: String, arg: JSONObject = JSONObject()): Any? = parse(call(h, op, arg.toString()))
-    fun util(op: String, arg: Any): Any? = parse(util(op, if (arg is String) arg else arg.toString()))
-    fun utilRaw(op: String, raw: String): Any? = parse(util(op, raw))
+    fun util(op: String, arg: Any): Any? = parse(utilJ(op, if (arg is String) arg else arg.toString()))
+    fun utilRaw(op: String, raw: String): Any? = parse(utilJ(op, raw))
 
     private fun parse(s: String): Any? = try {
         when {
