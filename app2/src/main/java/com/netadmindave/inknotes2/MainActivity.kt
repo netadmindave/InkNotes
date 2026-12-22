@@ -294,7 +294,7 @@ class MainActivity : ComponentActivity() {
         if (h == 0L) return
         if (editedThisOpen) {
             stampAt(closing = true)
-            LabSessions(store.vault).touch(path, title).also { if (noteKind == "day" || noteKind == "experiment" || path.startsWith("Lab/")) {} }
+            if (path.startsWith("Lab/") || noteKind == "day" || noteKind == "experiment") LabSessions(store.vault).touch(path, title)
         }
         saveNow()
         store.vault.snapshot(path, force = true)
@@ -343,7 +343,7 @@ class MainActivity : ComponentActivity() {
         super.onPause()
         saveNow()
         notePath?.let { store.vault.snapshot(it, force = false) }
-        if (editedThisOpen) { notePath?.let { LabSessions(store.vault).touch(it, title) }; requestSync() }
+        if (editedThisOpen) { notePath?.takeIf { it.startsWith("Lab/") }?.let { LabSessions(store.vault).touch(it, title) }; requestSync() }
     }
 
     /** New page in a folder (kind follows the notebook), or from a template. */
@@ -457,7 +457,7 @@ class MainActivity : ComponentActivity() {
         Core.call(h, "upsertItem", jo("page" to page, "item" to jo("id" to newItemId(), "type" to "stamp", "x" to MARGIN_L.toDouble(),
             "y" to (Math.ceil(y / LINE.toDouble()) * LINE), "w" to 0, "src" to label)))
         ink.sync()
-        if (!closing) changed() else Core.takeDirty(h).let { if (h != 0L) { Core.call(h, "commit") } }
+        if (!closing) changed()
     }
 
     /* ---------- voice ---------- */
@@ -752,6 +752,9 @@ class MainActivity : ComponentActivity() {
     }
     fun importTraining() = pickTrainingSet.launch(arrayOf("application/json", "*/*"))
 
+    fun pickPdfNewPublic() = pickPdfNew.launch(arrayOf("application/pdf"))
+    fun restorePublic() = pickBackup.launch(arrayOf("application/zip", "application/json", "*/*"))
+
     fun backup() { saveNow(); saveBackup.launch("InkNotes-backup-${java.text.SimpleDateFormat("yyyy-MM-dd").format(Date())}.zip") }
 
     fun pdfFile(): File? = try {
@@ -811,10 +814,12 @@ class MainActivity : ComponentActivity() {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     TopBar()
                     ToolBar()
+                    FieldsPanel()
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         AndroidView(factory = { ink }, modifier = Modifier.fillMaxSize().clipToBounds())
                         if (hasSel) SelectionBar(Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
                         Column(Modifier.align(Alignment.BottomCenter).padding(10.dp)) {
+                            voiceText?.let { VoiceBar(it) }
                             if (recMs >= 0) RecordBar()
                             if (playIdx >= 0) PlayBar()
                         }
@@ -831,55 +836,17 @@ class MainActivity : ComponentActivity() {
             review?.let { ReviewDialog(it) }
             if (styling) StyleDialog()
             if (settings) Settings()
+            showViews?.let { ViewsDialog(it) }
+            if (showCalendar) CalendarDialog()
+            if (showHistory) HistoryDialog()
+            if (showNew) NewPageDialog()
+            if (moving) MoveDialog()
+            preview?.let { FilePreview(it) }
             if (askModel) AlertDialog(onDismissRequest = { askModel = false },
                 title = { Text("Handwriting model") },
                 text = { Text(when (Recognizer.state) { "unavailable" -> "Handwriting recognition isn't available on this device."; "downloading" -> "Downloading… try again in a moment."; else -> "Converting handwriting needs Google's on-device English model (about 20 MB, downloaded once, then works offline). Download it now?" }) },
                 confirmButton = { TextButton(onClick = { askModel = false; lifecycleScope.launch { toast("Downloading handwriting model…"); toast(if (Recognizer.download()) "Model ready" else "Download failed — check the connection") } }) { Text("Download") } },
                 dismissButton = { TextButton(onClick = { askModel = false }) { Text("Not now") } })
-        }
-    }
-
-    @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
-    @Composable
-    fun Sidebar() {
-        var menuFor by remember { mutableStateOf<String?>(null) }
-        Column(Modifier.width(290.dp).fillMaxHeight().background(Color(0xFFF3EEE2)).padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("InkNotes", fontFamily = Hand, fontSize = 34.sp, color = Accent)
-                Spacer(Modifier.weight(1f))
-                IconButton(onClick = { newNote() }) { Icon(Icons.Filled.Add, "New note") }
-            }
-            OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), placeholder = { Text("Search notes") }, singleLine = true,
-                leadingIcon = { Icon(Icons.Filled.Search, null) })
-            Spacer(Modifier.height(8.dp))
-            val q = search.trim().lowercase()
-            LazyColumn(Modifier.weight(1f)) {
-                items(notes.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.preview.lowercase().contains(q) }, key = { it.id }) { n ->
-                    Box {
-                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(if (n.id == noteId) Color(0xFFE6DCC6) else Color.Transparent)
-                            .combinedClickable(onClick = { openNote(n.id) }, onLongClick = { menuFor = n.id }).padding(10.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (n.pinned) Text("📌 ", fontSize = 12.sp)
-                                Text(n.title.ifBlank { "Untitled" }, fontFamily = Hand, fontSize = 22.sp, color = InkC, maxLines = 1)
-                            }
-                            Text(listOf(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(n.updated)), "${n.pages} pg", n.preview).filter { it.isNotBlank() }.joinToString(" · "),
-                                fontSize = 12.sp, color = Color(0xFF7A7263), maxLines = 1)
-                        }
-                        DropdownMenu(expanded = menuFor == n.id, onDismissRequest = { menuFor = null }) {
-                            DropdownMenuItem(text = { Text(if (n.pinned) "Unpin" else "Pin to top") }, onClick = { menuFor = null; saveNow(); store.setPinned(n.id, !n.pinned); if (n.id == noteId) { openNote(n.id) }; refreshList() })
-                            DropdownMenuItem(text = { Text("Delete", color = Color(0xFFB91C1C)) }, onClick = { menuFor = null; deleteNote(n.id) })
-                        }
-                    }
-                }
-            }
-            HorizontalDivider()
-            FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { if (pdfAsPicture) startPdfQuestion() else pickPdfNew.launch(arrayOf("application/pdf")) }) { Text("Import PDF") }
-                TextButton(onClick = { training = true }) { Text("Train") }
-                TextButton(onClick = { backup() }) { Text("Backup") }
-                TextButton(onClick = { pickBackup.launch(arrayOf("application/json", "*/*")) }) { Text("Restore") }
-                TextButton(onClick = { settings = true }) { Text("Settings") }
-            }
         }
     }
 
@@ -889,7 +856,7 @@ class MainActivity : ComponentActivity() {
         var more by remember { mutableStateOf(false) }
         Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { drawer = !drawer; store.set("drawer", drawer) }) { Icon(Icons.Filled.Menu, "Notes") }
-            var t by remember(noteId) { mutableStateOf(title) }
+            var t by remember(notePath) { mutableStateOf(title) }
             BasicTextField(t, { t = it; Core.call(h, "title", jo("title" to it)); changed() }, Modifier.weight(1f).padding(horizontal = 6.dp),
                 singleLine = true, textStyle = TextStyle(fontFamily = Hand, fontSize = 28.sp, color = InkC),
                 decorationBox = { inner -> Box { if (t.isEmpty()) Text("Title", fontFamily = Hand, fontSize = 28.sp, color = Color(0xFFB8B1A0)); inner() } })
@@ -908,7 +875,10 @@ class MainActivity : ComponentActivity() {
                     DropdownMenuItem(text = { Text("Picture") }, onClick = { insert = false; pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) })
                     DropdownMenuItem(text = { Text("Question from PDF (one page, crop)") }, onClick = { insert = false; startPdfQuestion() })
                     DropdownMenuItem(text = { Text("PDF pages to write on") }, onClick = { insert = false; pickPdfHere.launch(arrayOf("application/pdf")) })
-                    DropdownMenuItem(text = { Text("Voice recording") }, onClick = { insert = false; startRecording() })
+                    DropdownMenuItem(text = { Text("Voice recording (synced to ink)") }, onClick = { insert = false; startRecording() })
+                    DropdownMenuItem(text = { Text("Voice note (speech to text)") }, onClick = { insert = false; startVoiceNote() })
+                    DropdownMenuItem(text = { Text("Timestamp") }, onClick = { insert = false; stampAt() })
+                    DropdownMenuItem(text = { Text("Attach file (CSV, data, any file)") }, onClick = { insert = false; pickAttachment.launch(arrayOf("*/*")) })
                     HorizontalDivider()
                     DropdownMenuItem(text = { Text("New page after this one") }, onClick = { insert = false; op("addPage", jo("at" to pageNo + 1, "now" to System.currentTimeMillis())); ink.scrollToPage(pageNo + 1) })
                     DropdownMenuItem(text = { Text("New page at the end") }, onClick = { insert = false; op("addPage", jo("at" to 9999, "now" to System.currentTimeMillis())); ink.scrollToPage(pageCount - 1) })
@@ -917,6 +887,11 @@ class MainActivity : ComponentActivity() {
             Box {
                 IconButton(onClick = { more = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(more, { more = false }) {
+                    DropdownMenuItem(text = { Text("Edit history…") }, onClick = { more = false; saveNow(); showHistory = true })
+                    DropdownMenuItem(text = { Text("Move to folder…") }, onClick = { more = false; moving = true })
+                    DropdownMenuItem(text = { Text(if (fieldsOpen) "Hide details" else "Show details (fields, tags)") }, onClick = { more = false; fieldsOpen = !fieldsOpen; store.set("fieldsOpen", fieldsOpen) })
+                    DropdownMenuItem(text = { Text("Send to AI / share as Markdown") }, onClick = { more = false; sendToAi() })
+                    HorizontalDivider()
                     DropdownMenuItem(text = { Text("Tidy text & smooth handwriting") }, onClick = { more = false; tidyAllText() })
                     DropdownMenuItem(text = { Text("Select everything on this page") }, onClick = { more = false; tool = "lasso"; pushTool(); Core.call(h, "selectAll", jo("page" to pageNo)); ink.refreshSelection() })
                     HorizontalDivider()
@@ -945,7 +920,7 @@ class MainActivity : ComponentActivity() {
         var lassoPop by remember { mutableStateOf(false) }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             val tools = listOf("pen" to "✒️", "pencil" to "✏️", "hl" to "🖍️", "eraser" to "🧽", "lasso" to (if (lassoRect) "⬚" else "➰"), "text" to "🅣")
-            for ((k, g) in tools) {
+            for ((k, g) in tools.filter { it.first !in toolbarHidden || tool == it.first }) {
                 Box {
                     ToolChip(g, tool == k) {
                         if (tool == k && k == "eraser") eraserPop = true
@@ -981,7 +956,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             VerticalDivider(Modifier.height(28.dp).padding(horizontal = 6.dp))
-            for (c in COLORS) {
+            if ("colors" !in toolbarHidden) for (c in COLORS) {
                 val col = Color(android.graphics.Color.parseColor(c))
                 Box(Modifier.padding(3.dp).size(if (color == c) 30.dp else 24.dp).clip(CircleShape).background(col)
                     .border(if (color == c) 3.dp else 0.dp, Color.White, CircleShape).clickable {
@@ -990,9 +965,11 @@ class MainActivity : ComponentActivity() {
                     })
             }
             VerticalDivider(Modifier.height(28.dp).padding(horizontal = 6.dp))
-            ToolChip("◇ Shapes", shapes) { shapes = !shapes; pushTool(); toast(if (shapes) "Lines and shapes straighten automatically (or pause at the end of a stroke)" else "Pause at the end of a stroke to straighten it") }
-            ToolChip("☝ Finger draws", fingerDraws) { fingerDraws = !fingerDraws; ink.fingerDraws = fingerDraws; store.set("fingerDraws", fingerDraws) }
-            ToolChip(if (lock) "🔒 2-finger scroll" else "🔓 1-finger scroll", lock) { lock = !lock; ink.lock = lock; store.set("lock", lock) }
+            if ("shapes" !in toolbarHidden) ToolChip("◇ Shapes", shapes) { shapes = !shapes; pushTool(); toast(if (shapes) "Lines and shapes straighten automatically (or pause at the end of a stroke)" else "Pause at the end of a stroke to straighten it") }
+            if ("finger" !in toolbarHidden) ToolChip("☝ Finger draws", fingerDraws) { fingerDraws = !fingerDraws; ink.fingerDraws = fingerDraws; store.set("fingerDraws", fingerDraws) }
+            if ("scroll" !in toolbarHidden) ToolChip(if (lock) "🔒 2-finger scroll" else "🔓 1-finger scroll", lock) { lock = !lock; ink.lock = lock; store.set("lock", lock) }
+            VerticalDivider(Modifier.height(28.dp).padding(horizontal = 6.dp))
+            QuickActions()
             if (recordings.isNotEmpty()) {
                 VerticalDivider(Modifier.height(28.dp).padding(horizontal = 6.dp))
                 recordings.forEachIndexed { i, r ->
@@ -1192,6 +1169,8 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment = Alignment.CenterVertically) { Switch(whitePaper, { whitePaper = it; ink.whitePaper = it; store.set("whitePaper", it); ink.invalidate() }); Text("  White paper") }
                     Row(verticalAlignment = Alignment.CenterVertically) { Switch(fingerDraws, { fingerDraws = it; ink.fingerDraws = it; store.set("fingerDraws", it) }); Text("  Finger writes (for phones)") }
                     Row(verticalAlignment = Alignment.CenterVertically) { Switch(lock, { lock = it; ink.lock = it; store.set("lock", it) }); Text("  Two fingers to move the page") }
+                    CloudSettings()
+                    ToolbarSettings()
                     Text("Handwriting model: " + when (Recognizer.state) { "ready" -> "ready (offline)"; "missing" -> "not downloaded"; "downloading" -> "downloading…"; "unavailable" -> "unavailable"; else -> "checking" }, Modifier.padding(top = 12.dp))
                     if (Recognizer.state == "missing") TextButton(onClick = { lifecycleScope.launch { toast(if (Recognizer.download()) "Model ready" else "Download failed") } }) { Text("Download now") }
                     Text("Personal dictionary: ${store.userWords.size} words", Modifier.padding(top = 8.dp), fontSize = 13.sp)
