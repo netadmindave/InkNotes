@@ -15,7 +15,7 @@ class SyncTest {
     private fun vault() = Vault(Files.createTempDirectory("vault").toFile())
 
     private fun edit(v: Vault, path: String, f: (JSONObject) -> Unit) {
-        val j = JSONObject(v.load(path)!!); f(j); j.put("updated", System.currentTimeMillis()); v.save(path, j.toString())
+        val j = JSONObject(v.load(path)!!); if (!j.has("fields")) println("no fields in ${v.root}: $j"); f(j); j.put("updated", System.currentTimeMillis()); v.save(path, j.toString())
         // file times have 1 s resolution on some systems: make the change visible to the sync
         File(v.dir(path), Vault.INK).setLastModified(System.currentTimeMillis() + 2000)
     }
@@ -29,7 +29,12 @@ class SyncTest {
         val p = a.create("Lab/Experiments", "Warm-up", "experiment")
         val ra = Sync(a, cfg(folder), "A").run(); assertNull(ra.error, ra.error)
         val rb = Sync(b, cfg(folder), "B").run(); assertNull(rb.error, rb.error)
+        println("A sync: $ra; B sync: $rb (down ${rb.downloaded})")
+        println("A files: " + a.root.walkTopDown().filter { it.isFile }.map { it.relativeTo(a.root).path }.toList())
+        println("B files: " + b.root.walkTopDown().filter { it.isFile }.map { it.relativeTo(b.root).path }.toList())
+        println("A ink: " + File(a.dir(p), Vault.INK).readText().take(400))
         assertTrue("B received the note", b.exists(p))
+        assertTrue("B has ink.json", File(b.dir(p), Vault.INK).exists())
         assertTrue(File(b.dir(p), Vault.MD).readText().contains("kind: experiment"))
 
         // both edit the same note offline: A writes text, B sets a field
