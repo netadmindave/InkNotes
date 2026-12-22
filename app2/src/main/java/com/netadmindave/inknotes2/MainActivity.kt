@@ -432,13 +432,13 @@ class MainActivity : ComponentActivity() {
 
     /* ---------- note details: fields, tags, papers ---------- */
 
-    fun setFields(list: List<FieldV>) {
+    fun updateFields(list: List<FieldV>) {
         fields = list
         Core.call(h, "setFields", jo("fields" to JSONArray(list.map { jo("k" to it.k, "v" to it.v, "t" to it.t) })))
         changed()
     }
-    fun setTags(list: List<String>) { tags = list; Core.call(h, "setTags", jo("tags" to JSONArray(list))); changed() }
-    fun setPaperMeta(m: JSONObject?) { paperMeta = m; Core.call(h, "setPaperMeta", jo("meta" to (m ?: JSONObject.NULL))); changed() }
+    fun updateTags(list: List<String>) { tags = list; Core.call(h, "setTags", jo("tags" to JSONArray(list))); changed() }
+    fun updatePaperMeta(m: JSONObject?) { paperMeta = m; Core.call(h, "setPaperMeta", jo("meta" to (m ?: JSONObject.NULL))); changed() }
 
     /* ---------- timestamps ---------- */
 
@@ -533,7 +533,7 @@ class MainActivity : ComponentActivity() {
             val m = withContext(Dispatchers.IO) { try { Papers.lookup(doi) } catch (e: Exception) { null } }
             busy = null
             if (m == null) { toast("Couldn't find that DOI (check the connection)"); return@launch }
-            setPaperMeta(m)
+            updatePaperMeta(m)
             if (title.isBlank() || title.startsWith("Note ") || title == "PDF") { val t = m.optString("title"); if (t.isNotBlank()) { Core.call(h, "title", jo("title" to t)); changed() } }
             toast("Found: ${m.optString("title").take(60)}")
         }
@@ -557,7 +557,7 @@ class MainActivity : ComponentActivity() {
             ink.sync(true); refreshMeta()
             fieldsOpen = true
             val doi = withContext(Dispatchers.IO) { Papers.doiInPdf(f!!) }
-            if (doi != null) { setPaperMeta(JSONObject().put("doi", doi)); lookupDoi(doi) } else toast("${info.size} pages added — enter the DOI above to fill in the details")
+            if (doi != null) { updatePaperMeta(JSONObject().put("doi", doi)); lookupDoi(doi) } else toast("${info.size} pages added — enter the DOI above to fill in the details")
         }
     }
     val pickPaper = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> importPaper(u) } }
