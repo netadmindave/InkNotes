@@ -75,6 +75,28 @@ jobs:
         env:
           WEBDAV_SERVER: http://127.0.0.1:8088
         run: gradle --no-daemon :shared:test -Dinkcore.dir=$PWD/core/target/release
+      - name: Desktop app smoke run (Linux, virtual screen)
+        if: always()
+        run: |
+          sudo apt-get install -y -qq xvfb imagemagick > /dev/null
+          mkdir -p desktop/resources/linux-x64 shots
+          cp core/target/release/libinkcore.so desktop/resources/linux-x64/
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1600x1000x24 &
+          sleep 2
+          (timeout 150 gradle --no-daemon :desktop:run > shots/desktop-run.log 2>&1 || true) &
+          sleep 120
+          import -window root shots/desktop.png || true
+          sleep 32
+          grep -iE "exception|error" shots/desktop-run.log | head -40 || true
+      - name: Publish desktop screenshot
+        if: always()
+        run: |
+          cd shots
+          git init -q -b ci-desktop
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "desktop smoke ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-desktop
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
