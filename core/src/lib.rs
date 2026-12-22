@@ -10,4 +10,5 @@ pub mod mathtext;
 pub mod cleanup;
 #[cfg(feature = "inkmath")]
 pub mod inkmath;
+pub mod vault;
 pub mod jni;

@@ -3,9 +3,12 @@ package com.netadmindave.inknotes2
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The Rust engine (libinkcore.so). */
+/** The Rust engine (libinkcore.so on Android, inkcore.dll on Windows). */
 object Core {
-    init { System.loadLibrary("inkcore") }
+    init {
+        val explicit = System.getProperty("inkcore.path")
+        if (explicit != null) System.load(explicit) else System.loadLibrary("inkcore")
+    }
 
     external fun open(json: String): Long
     external fun free(h: Long)

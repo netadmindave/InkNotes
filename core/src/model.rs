@@ -183,6 +183,56 @@ pub struct Note {
     /// InkNotes 1.0–1.0.8 stored a stack of blocks instead of pages
     #[serde(default, skip_serializing)]
     pub blocks: Option<Vec<Value>>,
+    /// what this page is: "" general, "homework", "day" (lab day), "experiment", "paper"
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub kind: String,
+    /// typed fields shown above the page (project, status, setup, sample, ...), in display order
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fields: Vec<Field>,
+    /// research-paper details (Papers notebooks)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paper_meta: Option<PaperMeta>,
+    /// words read from each page's handwriting (page id → text), only for search; ink is never changed
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub ink_text: std::collections::BTreeMap<String, String>,
+    /// stroke count per page when ink_text was made, so the indexer knows what is stale
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub ink_seen: std::collections::BTreeMap<String, usize>,
+}
+
+/// One typed field: key, value, and how it is edited ("text" | "choice:a|b|c" | "date" | "multiline").
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Default)]
+pub struct Field {
+    pub k: String,
+    #[serde(default)]
+    pub v: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub t: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Default)]
+pub struct PaperMeta {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub doi: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub authors: Vec<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub year: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub journal: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub volume: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub pages: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub url: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub key: String,
+    /// raw BibTeX from doi.org when it was available (kept verbatim for export)
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub bibtex: String,
 }
 
 fn default_paper() -> String {
@@ -287,6 +337,11 @@ impl Note {
             tags: vec![],
             pinned: false,
             blocks: None,
+            kind: String::new(),
+            fields: vec![],
+            paper_meta: None,
+            ink_text: Default::default(),
+            ink_seen: Default::default(),
         }
     }
 
