@@ -296,23 +296,23 @@ fun MainActivity.FieldsPanel() {
                 if (isDay) DayBlock(path)
                 // the fields
                 fields.forEachIndexed { i, f ->
-                    FieldEditor(f, onChange = { nv -> setFields(fields.mapIndexed { j, x -> if (j == i) x.copy(v = nv) else x }) },
-                        onRemove = { setFields(fields.filterIndexed { j, _ -> j != i }) })
+                    FieldEditor(f, onChange = { nv -> updateFields(fields.mapIndexed { j, x -> if (j == i) x.copy(v = nv) else x }) },
+                        onRemove = { updateFields(fields.filterIndexed { j, _ -> j != i }) })
                 }
                 // tags + add field
                 var newTag by remember(path) { mutableStateOf("") }
                 var addField by remember(path) { mutableStateOf(false) }
                 FlowRow(verticalArrangement = Arrangement.Center) {
-                    for (t in tags) InputChip(true, { setTags(tags - t) }, { Text("#$t") }, Modifier.padding(2.dp), trailingIcon = { Icon(Icons.Filled.Close, "Remove tag", Modifier.size(14.dp)) })
+                    for (t in tags) InputChip(true, { updateTags(tags - t) }, { Text("#$t") }, Modifier.padding(2.dp), trailingIcon = { Icon(Icons.Filled.Close, "Remove tag", Modifier.size(14.dp)) })
                     OutlinedTextField(newTag, { v ->
-                        if (v.endsWith(" ") || v.endsWith(",")) { val t = v.trim(' ', ',', '#'); if (t.isNotEmpty() && t !in tags) setTags(tags + t); newTag = "" } else newTag = v
+                        if (v.endsWith(" ") || v.endsWith(",")) { val t = v.trim(' ', ',', '#'); if (t.isNotEmpty() && t !in tags) updateTags(tags + t); newTag = "" } else newTag = v
                     }, Modifier.width(150.dp).padding(2.dp), singleLine = true, placeholder = { Text("+ tag", fontSize = 13.sp) }, textStyle = androidx.compose.ui.text.TextStyle(fontSize = 13.sp),
                         keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
-                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { val t = newTag.trim(' ', ',', '#'); if (t.isNotEmpty() && t !in tags) setTags(tags + t); newTag = "" }))
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { val t = newTag.trim(' ', ',', '#'); if (t.isNotEmpty() && t !in tags) updateTags(tags + t); newTag = "" }))
                     TextButton(onClick = { addField = true }) { Text("+ field", fontSize = 13.sp) }
                     if (fields.isEmpty() && noteKind.isNotEmpty()) TextButton(onClick = {
                         val d = Core.util("defaultFields", noteKind) as? JSONArray ?: JSONArray()
-                        setFields((0 until d.length()).map { d.getJSONObject(it).let { o -> FieldV(o.optString("k"), o.optString("v"), o.optString("t")) } })
+                        updateFields((0 until d.length()).map { d.getJSONObject(it).let { o -> FieldV(o.optString("k"), o.optString("v"), o.optString("t")) } })
                     }) { Text("Standard ${kindLabel(noteKind).lowercase()} fields", fontSize = 13.sp) }
                 }
                 if (addField) {
@@ -323,7 +323,7 @@ fun MainActivity.FieldsPanel() {
                             OutlinedTextField(k, { k = it }, singleLine = true, label = { Text("Name, e.g. Wavelength") })
                             Row { for ((t, l) in listOf("" to "Short", "multiline" to "Long", "date" to "Date")) FilterChip(kind == t, { kind = t }, { Text(l) }, Modifier.padding(2.dp)) }
                         } },
-                        confirmButton = { TextButton(onClick = { if (k.isNotBlank() && fields.none { it.k == k.trim() }) setFields(fields + FieldV(k.trim(), "", kind)); addField = false }) { Text("Add") } },
+                        confirmButton = { TextButton(onClick = { if (k.isNotBlank() && fields.none { it.k == k.trim() }) updateFields(fields + FieldV(k.trim(), "", kind)); addField = false }) { Text("Add") } },
                         dismissButton = { TextButton(onClick = { addField = false }) { Text("Cancel") } })
                 }
             }

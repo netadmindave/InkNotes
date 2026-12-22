@@ -244,8 +244,8 @@ class DeskApp(val vault: Vault) {
     fun today() { save(); val p = vault.dayPage(); refresh(); open(p) }
     fun defaultFolder() = folder.takeIf { !it.startsWith(".") } ?: path?.substringBeforeLast('/', "Notes") ?: "Notes"
 
-    fun setFields(l: List<Triple<String, String, String>>) { fields = l; Core.call(h, "setFields", jo("fields" to JSONArray(l.map { jo("k" to it.first, "v" to it.second, "t" to it.third) }))); changed() }
-    fun setTags(l: List<String>) { Core.call(h, "setTags", jo("tags" to JSONArray(l))); changed() }
+    fun updateFields(l: List<Triple<String, String, String>>) { fields = l; Core.call(h, "setFields", jo("fields" to JSONArray(l.map { jo("k" to it.first, "v" to it.second, "t" to it.third) }))); changed() }
+    fun updateTags(l: List<String>) { Core.call(h, "setTags", jo("tags" to JSONArray(l))); changed() }
 
     fun attach() {
         val fd = java.awt.FileDialog(null as java.awt.Frame?, "Attach a file", java.awt.FileDialog.LOAD)
@@ -412,14 +412,14 @@ class DeskApp(val vault: Vault) {
                     var v by remember(path, f.first) { mutableStateOf(f.second) }
                     Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(f.first, Modifier.width(110.dp), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                        if (f.third.startsWith("choice:")) Row { for (o in f.third.removePrefix("choice:").split('|')) FilterChip(v == o, { v = if (v == o) "" else o; setFields(fields.mapIndexed { j, x -> if (j == i) x.copy(second = v) else x }) }, { Text(o, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) }
-                        else OutlinedTextField(v, { v = it; setFields(fields.mapIndexed { j, x -> if (j == i) x.copy(second = it) else x }) }, Modifier.weight(1f), singleLine = f.third != "multiline", textStyle = TextStyle(fontSize = 14.sp))
+                        if (f.third.startsWith("choice:")) Row { for (o in f.third.removePrefix("choice:").split('|')) FilterChip(v == o, { v = if (v == o) "" else o; updateFields(fields.mapIndexed { j, x -> if (j == i) x.copy(second = v) else x }) }, { Text(o, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) }
+                        else OutlinedTextField(v, { v = it; updateFields(fields.mapIndexed { j, x -> if (j == i) x.copy(second = it) else x }) }, Modifier.weight(1f), singleLine = f.third != "multiline", textStyle = TextStyle(fontSize = 14.sp))
                     }
                 }
                 var nt by remember(path) { mutableStateOf("") }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    for (t in tags) InputChip(true, { setTags(tags - t) }, { Text("#$t ✕") }, Modifier.padding(2.dp))
-                    OutlinedTextField(nt, { if (it.endsWith(" ")) { val x = it.trim().trim('#'); if (x.isNotEmpty()) setTags(tags + x); nt = "" } else nt = it }, Modifier.width(160.dp), singleLine = true, placeholder = { Text("+ tag") })
+                    for (t in tags) InputChip(true, { updateTags(tags - t) }, { Text("#$t ✕") }, Modifier.padding(2.dp))
+                    OutlinedTextField(nt, { if (it.endsWith(" ")) { val x = it.trim().trim('#'); if (x.isNotEmpty()) updateTags(tags + x); nt = "" } else nt = it }, Modifier.width(160.dp), singleLine = true, placeholder = { Text("+ tag") })
                 }
             }
         }
