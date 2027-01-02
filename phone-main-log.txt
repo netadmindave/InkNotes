@@ -1,0 +1,14 @@
+V/SplashScreenExceptionList(  520): SplashScreen checking exception for package com.netadmindave.inknotes2 (target sdk:34) -> false
+V/GraphicsEnvironment( 3313): com.netadmindave.inknotes2 is not listed in per-application setting
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+D/ConnectivityService(  520): requestNetwork for uid/pid:10192/3313 activeRequest: null callbackRequest: 90 [NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  520): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.netadmindave.inknotes2 UnderlyingNetworks: Null] ]
+W/InputManager-JNI(  520): Input channel object '7a1bee0 Splash Screen com.netadmindave.inknotes2 (client)' was disposed without first being removed with the input manager!
+I/GoogleInputMethodService( 1462): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.netadmindave.inknotes2 fieldId=0 fieldName=null extras=null}, false)
+I/GoogleInputMethodService( 1462): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.netadmindave.inknotes2 fieldId=0 fieldName=null extras=null}, false)
+E/JobScheduler.JobStatus(  520): App com.netadmindave.inknotes2 became active but still in NEVER bucket
+I/BlockstoreStorage( 1516): Clearing Blockstore Data for package com.netadmindave.inknotes2 [CONTEXT service_id=258 ]
