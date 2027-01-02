@@ -110,6 +110,12 @@ How it behaves:
 - Not on Windows yet: lasso, handwriting conversion and voice.
 - **⋮ → Copy as Markdown (for AI)** copies the page for pasting into an AI chat; **Show note folder** opens the page's folder.
 
+## Updates
+- InkNotes checks GitHub for a newer build when it starts (at most twice a day) and offers it: **Update**, **Later** or **Skip this one**.
+- Check any time: ⋮ → **Check for updates**, or **Settings → Check for updates**.
+- **Android:** the first time, Android asks you to allow InkNotes to install apps — allow it, come back and tap **Update** again. The new version installs over this one; notes are not touched.
+- **Windows:** **Update and restart** downloads the installer, saves your page, closes InkNotes and runs the installer.
+
 ## Troubleshooting
 - **Sync says it was refused** — the user name or app password is wrong; make a new app password.
 - **"Offline — will sync when the server is reachable"** — nothing is lost; it retries.

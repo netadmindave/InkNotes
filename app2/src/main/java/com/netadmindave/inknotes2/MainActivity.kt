@@ -124,6 +124,8 @@ class MainActivity : ComponentActivity() {
     var drawer by mutableStateOf(true)
     var narrow = false
     var showManual by mutableStateOf(false)
+    var update by mutableStateOf<Updates.Release?>(null)
+    var updateProgress by mutableStateOf<Float?>(null)
     var hasSel by mutableStateOf(false)
     var keepInk by mutableStateOf(false)
     var busy by mutableStateOf<String?>(null)
@@ -172,6 +174,7 @@ class MainActivity : ComponentActivity() {
         val last = store.pref("lastPath", "")
         if (last.isNotEmpty() && store.vault.exists(last)) openNote(last) else if (notes.isNotEmpty()) openNote(notes[0].path) else openNote(store.vault.create("Notes", ""))
         SyncWorker.schedule(this); InkIndexWorker.schedule(this)
+        if (System.currentTimeMillis() - store.pref("updateCheckedAt", 0L) > 12 * 3600_000L) checkForUpdates(manual = false)
         startWatching()
         handleIntent(intent)
         setContent { MaterialTheme(colorScheme = lightColorScheme(primary = Accent, secondary = InkC, surface = Paper, background = Desk)) { Root() } }
@@ -859,6 +862,7 @@ class MainActivity : ComponentActivity() {
                 Surface(shadowElevation = 12.dp) { Sidebar() }
             }
             if (showManual) ManualDialog()
+            update?.let { UpdateDialog(it) }
             editing?.let { ItemEditor(it) }
             if (training) Trainer()
             if (pdfChooser) PdfChooser()
@@ -919,6 +923,7 @@ class MainActivity : ComponentActivity() {
                 IconButton(onClick = { more = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(more, { more = false }) {
                     DropdownMenuItem(text = { Text("📖 Manual") }, onClick = { more = false; showManual = true })
+                    DropdownMenuItem(text = { Text("Check for updates") }, onClick = { more = false; checkForUpdates(manual = true) })
                     DropdownMenuItem(text = { Text("Edit history…") }, onClick = { more = false; saveNow(); showHistory = true })
                     DropdownMenuItem(text = { Text("Move to folder…") }, onClick = { more = false; moving = true })
                     DropdownMenuItem(text = { Text(if (fieldsOpen) "Hide details" else "Show details (fields, tags)") }, onClick = { more = false; fieldsOpen = !fieldsOpen; store.set("fieldsOpen", fieldsOpen) })

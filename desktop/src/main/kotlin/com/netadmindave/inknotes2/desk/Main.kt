@@ -110,6 +110,10 @@ class DeskApp(val vault: Vault) {
     var plot by mutableStateOf<File?>(null)
     var message by mutableStateOf<String?>(null)
     var manual by mutableStateOf(false)
+    var update by mutableStateOf<Updates.Release?>(null)
+    var updateProgress by mutableStateOf<Float?>(null)
+    val version: String = System.getProperty("jpackage.app-version") ?: "dev"
+    val buildNo: Int = version.substringAfterLast('.').toIntOrNull() ?: 0
     var edited = false
     var lastSaved: String? = null
     var lastMtime = 0L
@@ -125,6 +129,7 @@ class DeskApp(val vault: Vault) {
         scope.launch { while (true) { delay(5 * 60_000L); sync(quiet = true) } }
         scope.launch { while (true) { delay(4000); checkChanged() } }
         scope.launch { delay(1500); sync(quiet = true) }
+        scope.launch { delay(5000); checkUpdates(manual = false) }
     }
 
     fun toast(s: String) { message = s; scope.launch { delay(3500); if (message == s) message = null } }
@@ -309,6 +314,7 @@ class DeskApp(val vault: Vault) {
             views?.let { ViewsDialog(it) }
             plot?.let { PlotDialog(it) }
             if (manual) ManualDialog()
+            update?.let { UpdateDialog(it) }
         }
     }
 
@@ -382,6 +388,7 @@ class DeskApp(val vault: Vault) {
                 IconButton(onClick = { more = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(more, { more = false }) {
                     DropdownMenuItem(text = { Text("📖 Manual") }, onClick = { more = false; manual = true })
+                    DropdownMenuItem(text = { Text("Check for updates") }, onClick = { more = false; scope.launch { checkUpdates(manual = true) } })
                     DropdownMenuItem(text = { Text("Edit history…") }, onClick = { more = false; save(); history = true })
                     DropdownMenuItem(text = { Text("New page at the end") }, onClick = { more = false; op("addPage", jo("at" to 9999, "now" to System.currentTimeMillis())) })
                     DropdownMenuItem(text = { Text("Copy as Markdown (for AI)") }, onClick = {
@@ -612,6 +619,10 @@ class DeskApp(val vault: Vault) {
         fun store() { Prefs["ncServer"] = server.trim(); Prefs["ncUser"] = user.trim(); Prefs["ncPassword"] = pass.trim(); Prefs["ncFolder"] = dir.trim().ifBlank { "InkNotes" }; Prefs["ncCalendar"] = cal }
         DialogWindow(onCloseRequest = { store(); settings = false }, title = "Settings", state = rememberDialogState(width = 600.dp, height = 640.dp)) {
             Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("InkNotes for Windows $version", fontSize = 12.sp, color = Muted)
+                    TextButton(onClick = { scope.launch { checkUpdates(manual = true) } }) { Text("Check for updates") }
+                }
                 Text("Nextcloud sync", fontWeight = FontWeight.Bold)
                 Text("Notes are kept in ${vault.root.path} and work offline; they sync with this Nextcloud folder. Use an app password.", fontSize = 12.sp, color = Muted)
                 OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Server") })
@@ -722,6 +733,50 @@ class DeskApp(val vault: Vault) {
                             else -> Text(txt, fontSize = 14.sp, modifier = Modifier.padding(vertical = 3.dp))
                         }
                     }
+                }
+            }
+        }
+    }
+
+    /** Ask GitHub for a newer Windows build (tags win-3.0.N). */
+    suspend fun checkUpdates(manual: Boolean) {
+        if (manual) toast("Checking for updates…")
+        val r = withContext(Dispatchers.IO) { try { Result.success(Updates.latest("win-3.0.", ".msi")) } catch (e: Exception) { Result.failure(e) } }
+        val rel = r.getOrNull()
+        when {
+            r.isFailure -> if (manual) toast("Couldn't check for updates: " + (r.exceptionOrNull()?.message ?: "no connection"))
+            rel == null || buildNo == 0 || rel.number <= buildNo -> if (manual) toast(if (buildNo == 0) "Update check works in the installed app" else "InkNotes $version is the newest version")
+            !manual && Prefs["updateSkip"] == rel.tag -> {}
+            else -> update = rel
+        }
+    }
+
+    @Composable
+    fun UpdateDialog(r: Updates.Release) {
+        val p = updateProgress
+        DialogWindow(onCloseRequest = { if (p == null) update = null }, title = "Update InkNotes", state = rememberDialogState(width = 520.dp, height = 380.dp)) {
+            Column(Modifier.fillMaxSize().padding(16.dp)) {
+                Text("InkNotes for Windows 3.0.${r.number} is available", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Text("You have $version. Download %.0f MB. Your notes stay as they are.".format(r.size / 1_048_576f), fontSize = 13.sp, color = Muted)
+                if (r.notes.isNotBlank()) Text(r.notes.take(1200), Modifier.weight(1f).padding(top = 8.dp).verticalScroll(rememberScrollState()), fontSize = 13.sp) else Spacer(Modifier.weight(1f))
+                if (p != null) { LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth()); Text(if (p >= 1f) "Starting the installer…" else "Downloading… ${(p * 100).toInt()}%", fontSize = 12.sp) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    if (p == null) {
+                        TextButton(onClick = { Prefs["updateSkip"] = r.tag; update = null }) { Text("Skip this one") }
+                        TextButton(onClick = { update = null }) { Text("Later") }
+                    }
+                    Button(enabled = p == null, onClick = {
+                        updateProgress = 0f
+                        scope.launch {
+                            val f = File(System.getProperty("java.io.tmpdir"), r.assetName)
+                            val err = withContext(Dispatchers.IO) { try { Updates.download(r, f) { v -> scope.launch { updateProgress = v } }; null } catch (e: Exception) { e.message ?: "Download failed" } }
+                            if (err != null) { updateProgress = null; toast(err); return@launch }
+                            // save everything, start the installer, and close so it can replace the app
+                            closeNote()
+                            try { ProcessBuilder("msiexec", "/i", f.absolutePath).start(); delay(1500); kotlin.system.exitProcess(0) }
+                            catch (e: Exception) { updateProgress = null; toast("Couldn't start the installer: ${e.message}") }
+                        }
+                    }) { Text("Update and restart") }
                 }
             }
         }

@@ -1,5 +1,6 @@
 <paths>
     <cache-path name="share" path="share/" />
+    <cache-path name="updates" path="updates/" />
     <files-path name="vault" path="vault/" />
     <files-path name="media" path="media/" />
 </paths>

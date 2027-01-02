@@ -45,6 +45,7 @@ jobs:
           target_commitish: v3-lab
           name: InkNotes for Windows 3.0.${{ github.run_number }} (test build)
           files: desktop/build/compose/binaries/main/msi/*.msi
+          body: ${{ github.event.head_commit.message }}
           prerelease: true
           make_latest: false
 

@@ -789,7 +789,11 @@ fun MainActivity.CloudSettings() {
     var status by remember { mutableStateOf("") }
     fun saveCfg() { store.set("ncServer", server.trim()); store.set("ncUser", user.trim()); store.set("ncPassword", pass.trim()); store.set("ncFolder", dir.trim().ifBlank { "InkNotes" }); store.set("ncCalendar", cal) }
     Text("InkNotes ${appVersion()}", Modifier.padding(top = 14.dp), fontSize = 12.sp, color = Muted)
-    TextButton(onClick = { showManual = true }, contentPadding = PaddingValues(0.dp)) { Text("📖 Open the manual") }
+    Row {
+        TextButton(onClick = { showManual = true }, contentPadding = PaddingValues(horizontal = 0.dp)) { Text("📖 Open the manual") }
+        Spacer(Modifier.width(16.dp))
+        TextButton(onClick = { checkForUpdates(manual = true) }, contentPadding = PaddingValues(horizontal = 0.dp)) { Text("⬆ Check for updates") }
+    }
     Text("Nextcloud sync", Modifier.padding(top = 6.dp), fontWeight = FontWeight.Bold)
     Text("Everything stays on this device and works offline; it syncs with this Nextcloud folder when online. Use an app password (Nextcloud → Settings → Security).", fontSize = 12.sp, color = Muted)
     OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Server, e.g. https://cloud.example.com") })
@@ -895,5 +899,74 @@ object Manual {
                 else -> { append(t[i]); i++ }
             }
         }
+    }
+}
+
+
+/* ============================================================== updates */
+
+fun MainActivity.versionCode(): Long = try {
+    val pi = packageManager.getPackageInfo(packageName, 0)
+    if (android.os.Build.VERSION.SDK_INT >= 28) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
+} catch (e: Exception) { 0L }
+
+/** Ask GitHub for a newer InkNotes build. Quiet (no messages) when run at start-up. */
+fun MainActivity.checkForUpdates(manual: Boolean) {
+    if (manual) toast("Checking for updates…")
+    lifecycleScope.launch {
+        val r = withContext(Dispatchers.IO) { try { Result.success(Updates.latest("v3.0.", ".apk")) } catch (e: Exception) { Result.failure(e) } }
+        store.set("updateCheckedAt", System.currentTimeMillis())
+        val rel = r.getOrNull()
+        when {
+            r.isFailure -> if (manual) toast("Couldn't check for updates: " + (r.exceptionOrNull()?.message ?: "no connection"))
+            rel == null || rel.number <= versionCode() -> if (manual) toast("InkNotes ${appVersion()} is the newest version")
+            !manual && store.pref("updateSkip", "") == rel.tag -> {}
+            else -> update = rel
+        }
+    }
+}
+
+@Composable
+fun MainActivity.UpdateDialog(r: Updates.Release) {
+    val p = updateProgress
+    AlertDialog(onDismissRequest = { if (p == null) update = null },
+        title = { Text("InkNotes 3.0.${r.number} is available") },
+        text = {
+            Column {
+                Text("You have ${appVersion()}. Download size %.0f MB.".format(r.size / 1_048_576f), fontSize = 14.sp)
+                if (r.notes.isNotBlank()) Text(r.notes.take(1200), Modifier.padding(top = 8.dp).heightIn(max = 220.dp).verticalScroll(rememberScrollState()), fontSize = 13.sp, color = Muted)
+                if (p != null) {
+                    LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+                    Text(if (p >= 1f) "Opening the installer…" else "Downloading… ${(p * 100).toInt()}%", fontSize = 12.sp, color = Muted)
+                } else Text("Your notes stay as they are; the new version installs over this one.", Modifier.padding(top = 8.dp), fontSize = 12.sp, color = Muted)
+            }
+        },
+        confirmButton = { Button(onClick = { installUpdate(r) }, enabled = p == null) { Text("Update") } },
+        dismissButton = {
+            if (p == null) Row {
+                TextButton(onClick = { store.set("updateSkip", r.tag); update = null }) { Text("Skip this one") }
+                TextButton(onClick = { update = null }) { Text("Later") }
+            }
+        })
+}
+
+fun MainActivity.installUpdate(r: Updates.Release) {
+    if (android.os.Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+        toast("Allow InkNotes to install updates, then tap Update again")
+        try { startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName"))) } catch (_: Exception) {}
+        return
+    }
+    saveNow()
+    updateProgress = 0f
+    lifecycleScope.launch {
+        val f = File(cacheDir, "updates/InkNotes-update.apk")
+        val err = withContext(Dispatchers.IO) { try { Updates.download(r, f) { v -> lifecycleScope.launch { updateProgress = v } }; null } catch (e: Exception) { e.message ?: "Download failed" } }
+        if (err != null) { updateProgress = null; toast(err); return@launch }
+        try {
+            val uri = androidx.core.content.FileProvider.getUriForFile(this@installUpdate, "com.netadmindave.inknotes2.files", f)
+            startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: Exception) { toast("Couldn't open the installer: ${e.message}") }
+        updateProgress = null; update = null
     }
 }
